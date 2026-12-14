@@ -1,0 +1,1053 @@
+                                                                      Information Systems 133 (2025) 102570
+
+
+                                                                    Contents lists available at ScienceDirect
+
+
+                                                                       Information Systems
+                                                              journal homepage: www.elsevier.com/locate/is
+
+
+
+
+SMUTF: Schema Matching Using Generative Tags and Hybrid Features
+Yu Zhang a             ,1 , Di Mei b ,1 , Haozheng Luo b ,1 , Chenwei Xu b , Richard Tzong-Han Tsai a,c ,∗
+a
+    Department of Computer Science and Information Engineering, National Central University, No. 300, Zhongda Rd, Zhongli District, 320, Taoyuan, Taiwan
+b
+    Department of Computer Science, Northwestern University, 633 Clark St, 60208, Evanston, IL, USA
+c Center for Geographic Information Science, Research Center for Humanities and Social Sciences, Academia Sinica, 128 Academia Road, 115201, Taipei, Taiwan
+
+
+
+
+ARTICLE                 INFO                               ABSTRACT
+
+Dataset link: https://github.com/fireindark707             We introduce SMUTF (Schema Matching Using Generative Tags and Hybrid Features), a unique approach
+/Python-Schema-Matching/tree/hxl_tag                       for large-scale tabular data schema matching (SM), which assumes that supervised learning does not affect
+                                                           performance in open-domain tasks, thereby enabling effective cross-domain matching. This system uniquely
+Keywords:
+Schema matching
+                                                           combines rule-based feature engineering, pre-trained language models, and generative large language models.
+Large language model                                       In an innovative adaptation inspired by the Humanitarian Exchange Language, we deploy "generative tags" for
+Tabular data                                               each data column, enhancing the effectiveness of SM. SMUTF exhibits extensive versatility, working seamlessly
+Data merging                                               with any pre-existing pre-trained embeddings, classification methods, and generative models.
+                                                               Recognizing the lack of extensive, publicly available datasets for SM, we have created and open-sourced
+                                                           the HDXSM dataset from the public humanitarian data. We believe this to be the most exhaustive SM dataset
+                                                           currently available. In evaluations across various public datasets and the novel HDXSM dataset, SMUTF
+                                                           demonstrated exceptional performance, surpassing existing state-of-the-art models in terms of accuracy and
+                                                           efficiency, and improving the F1 score by 11.84% and the AUC of ROC by 5.08%. Code is available at GitHub.
+
+
+
+1. Introduction                                                                                our experimental results. Though many contemporary works, especially
+                                                                                               those employing deep learning algorithms [7–12], have adopted pre-
+    Open Data, characterized by its accessibility, exploitability, and                         trained transformer-based models supervised fine-tuned on matched
+shareability, is seen as an effective means for governments and Non-                           data pairs when addressing the problem, they are limited to many
+Governmental Organizations (NGOs) to enhance public services and                               issues from real-world data processing situations like varying column
+accountability. Despite the promising potential, challenges abound due                         formats and matches between less-relevant tables or confusing columns.
+to the distributed and heterogeneous nature of data environments and                           For instance, it is really hard to differentiate ‘‘price_1’’ (price at pur-
+the diversity in data handling methodologies. Dataset discovery, a key                         chase) from ‘‘price_2’’ (sales price) in Fig. 1 purely based on their names
+component of the data integration process [1] in today’s intricate data                        and values, and this requires a more complex matching mechanism
+environment, hinges on schema matching (SM) [2] — a technique                                  exploring as well as involving different types of table information to
+for unraveling the relationships between columns (elements) under                              overcome the challenge. The well-designed integration of text embed-
+different tabular schemas. The effectiveness of SM plays a critical role                       dings, rule-based features and generated descriptive tags proposed by
+in determining the quality of dataset discovery, which in turn affects                         our approach can eliminate these obstacles.
+the performance of further data analysis.
+                                                                                                   SMUTF combines the strength of Pretrained Language Models (PLM)
+    This paper introduces a novel approach to SM, termed as SMUTF
+                                                                                               [13–16] to generate descriptive tags of data under each column and
+(Schema Matching Using Generative Tags and Hybrid Features).
+                                                                                               semantic embeddings on textual information. Further, similarity mea-
+SMUTF is designed to perform SM on any type of tabular data with
+                                                                                               sures between schemas are computed considering various factors such
+improved accuracy. Most traditional SM approaches [2–6] are sensitive
+                                                                                               as dataset values, column names, generated tags, etc. These combined
+to ad hoc SM scenarios, and they are inclined to depend on either
+                                                                                               features are used within a gradient-boosting model, XGBoost [17], to
+the schema-related information (column names, descriptions, etc.) or
+                                                                                               predict column matches across datasets.
+the column values (column instances), as shown in Fig. 1. In contrast
+                                                                                                   Also, one prevalent issue in the SM field is the scarcity of non-
+to them, SMUTF utilizes supervised learning, thereby enhancing the
+robustness of SM under various conditions, a claim substantiated by                            synthetic open-sourced evaluation datasets [18]. Some open-sourced
+
+
+     ∗ Corresponding author.
+         E-mail address: thtsai@g.ncu.edu.tw (R.T.-H. Tsai).
+     1
+         These authors contributed equally to this work.
+
+https://doi.org/10.1016/j.is.2025.102570
+Received 16 April 2024; Received in revised form 2 April 2025; Accepted 2 May 2025
+Available online 17 May 2025
+0306-4379/© 2025 Published by Elsevier Ltd.
+Y. Zhang et al.                                                                                                                Information Systems 133 (2025) 102570
+
+
+
+
+                                           Fig. 1. Schema matching aims to discover relationships between columns.
+
+
+SM datasets are not intact, with only either the schema information               Table 1
+                                                                                  Schema Matching Component [2], in which CN represents Column Name.
+or the attribute values; others, though complete in terms of their
+contents, are not complex enough for nowadays’ SM evaluations since                Matcher        Focuses        Two columns are related          Corresponding
+                                                                                   type           on             when...                          component in
+they only contain few tables, attributes and values. Thus, we have                                                                                SMUTF
+taken the initiative to create the HDXSM dataset. The data used in this
+                                                                                   Attribute      CN             A syntactic overlap above a      Column Name
+dataset is derived from the Humanitarian Data Exchange (HDX) and is                Overlap                       given threshold                  Feature
+annotated with existing HXL tags [19]. The annotation process involves                                                                            Extraction
+extensive manual checks and verification to ensure dataset’s validity              Value          Values         Corresponding value sets         –
+[20]. As far as we are aware, the HDXSM dataset represents the most                Overlap                       significantly overlap
+comprehensive resource currently available in this field.                          Semantic       CN, Values     A significant overlap between    HXL-style Tag
+    Experiments performed using SMUTF demonstrate significant im-                  Overlap                       the derived labels using an      Generation
+provements over existing techniques. Our results indicate enhance-                                               external knowledge base
+ments of 11.84% and 5.08% in the model’s F1 and AUC scores, respec-                Data Type      Values         Share same data type (integer,   Value Feature
+tively.                                                                                                          string, etc.)                    Extraction
+
+    The primary contributions of our paper are summarized:                         Distribution   Values         Share similar distributions      Value Feature
+                                                                                                                                                  Extraction
+    1. The development of SMUTF, a novel SM system outperforming                   Embeddings     CN, Values     Similarity of the embeddings     Deep Embedding
+       current state-of-the-art SM methods.                                                                      is high                          Cosine Similarity
+    2. An exhaustive evaluation showing the ability of supervised
+       learning with hybrid features and generated tags to strengthen
+       SM across a wide variety of domains.                                       Models (PLMs) for entity matching by employing a fine-tuned BERT
+    3. The demonstration of generative language models’ beneficial use            model to process pairs of records and predict their match likelihood.
+       to improve the performance of SM.                                          DITTO’s use of domain-specific augmentations and task-specific pre-
+    4. The creation of HDXSM dataset, a new and comprehensive SM
+                                                                                  training highlights the potential of PLMs to adapt to structured and
+       dataset.
+                                                                                  semi-structured data. While SMUTF shares similarities with DITTO,
+   The paper subsequently presents a review of related work, provides             such as leveraging PLMs for semantic understanding, our work extends
+a detailed introduction of our approach, showcases the experimental               beyond pairwise matching by incorporating HXL-style tags and hybrid
+results, and concludes with potential future directions for this line of          features for schema alignment across datasets.
+research.
+                                                                                  2.2. Text embedding with PLM
+2. Related work
+
+                                                                                      In recent years, Transformer-based PLMs have achieved significant
+   Our research is interlinked with three main fields: Schema Matching
+                                                                                  success in various Natural Language Processing (NLP) tasks [26–28].
+(SM), Text Embedding with Pretrained Language Models (PLM), and
+                                                                                  These models utilize self-supervised learning methods during the pre-
+Metadata Generation with Large Language Models (LLM).
+                                                                                  training phase, including the Cloze task, where the model is trained to
+                                                                                  predict masked parts of a sentence. However, our study primarily fo-
+2.1. Schema matching
+                                                                                  cuses on text embedding using subword tokenization and sentence em-
+    SM and data integration critically depend on measuring similarity             bedding. We opt for sentence embeddings as they encapsulate sentence-
+and understanding data diffusion across systems, as explored in Fer-              level semantics and reduce the dimensionality, offering efficient train-
+nandez’s study of ‘‘data seeping’’ [21] and its role in SM efficiency.            ing and quicker inference time compared to word embeddings. Rather
+Melnik’s work [4] on similarity measures and Madhavan’s universal SM              than utilizing traditional bag-of-words (BoW) models [29] or the skip-
+model [3] have advanced the field, but evolving schemas and database              thought model [30], our research employs transformer-based models
+complexities present ongoing challenges. Traditional machine learning             for sentence embedding. These models [31–33] exploit positional en-
+and hashing methods often struggle with complex matchings, as seen                coding in the attention mechanism [34], which aids in understanding
+in Courps’ [22] focus on simple attribute alignment. Recent efforts               the interrelationships between words in a sentence. This feature is
+have incorporated neural networks [11,12,23–25], using pre-trained                crucial in comprehending sentence-level semantics. Furthermore, the
+models and LSTM architectures for SM, yet these approaches can                    self-attention mechanism within these models assigns weight to each
+falter with variable-length sequences and long-distance relationships             word in a sentence based on its relationship with other words, enabling
+within data. For example, DITTO [24] leverages Pretrained Language                the transformer to capture the sentence’s meaning more accurately.
+
+                                                                              2
+Y. Zhang et al.                                                                                                           Information Systems 133 (2025) 102570
+
+
+2.3. LLM-based approaches for tabular data                                        3.1. Problem definitions
+
+    Large Language Models (LLMs) represent an exciting frontier for                   Our primary objective is to devise an SM methodology that can
+tabular data understanding [35–38]. Table-GPT [38], for instance,                 independently establish the relationship between two distinct schemas,
+investigates how GPT-style models can process tabular data directly for           aligning their respective columns with the assistance of machine learn-
+tasks like table completion and semantic type annotation. CoA [35]                ing models. The proposed method does not require any external knowl-
+introduces a chain-of-thought approach for processing tabular data                edge base to assist the SM process and it consists of two fundamental
+and generating answers to questions derived from the provided data.               tasks: generating HXL-style tags and calculating similarity scores.
+While most of LLM-based tabular methods [38,39] primarily focus                       We perceive our schema-matching task as a problem of similarity
+on table reasoning and completion, SMUTF integrates LLMs to gener-                matching (as illustrated in Fig. 2) involving two schemas 𝑆 = ⟨𝐶, 𝑉 ⟩. In
+                                                                                  this context, a schema is made up of column names 𝐶 = {𝑐1 , 𝑐2 , … , 𝑐𝑛 }
+ate domain-specific annotations, demonstrating their utility in schema
+                                                                                  and corresponding values 𝑉 = {𝑣𝑖,1 , 𝑣𝑖,2 , … , 𝑣𝑖,𝑚 } for the 𝑖th column
+alignment.
+                                                                                  where 𝑖 ≤ 𝑛. Essentially, the names and values of each column are
+                                                                                  viewed as a sequence labeling problem, for which the Large Language
+2.4. Metadata generation with LLM                                                 Model (LLM) generates HXL-style tags. These tags are merged with
+                                                                                  other column features and then merged features are fed into a gradient-
+     Large Language Models (LLM) have become pivotal in NLP and                   boosting method, XGBoost, to perform classification. This results in
+machine learning research due to their multifaceted applications. Most            the prediction of the similarity score between two columns. For every
+of works [40–43] are designed to generate accurate descriptions of                column set, either from the source 𝑆𝑠𝑟𝑐 or the target schema 𝑆𝑡𝑎𝑟 , the
+given inputs and have been used in a range of tasks, including question-          model’s outcome is a similarity score matrix 𝑂 ∈ R𝑛1 ×𝑛2 and pairs of
+answering, summarization, content creation, and translation. Despite              matched columns 𝑃 ∈ R𝑚𝑖𝑛(𝑛1 ,𝑛2 ) . Here, 𝑛1 and 𝑛2 represent the number
+these advancements, the potential of LLMs in summarizing and describ-             of columns in the two schemas respectively.
+ing tabular data remains relatively unexplored. Our approach aims to
+fill this gap by utilizing LLMs to understand provided data such as col-          3.2. Schema matching components
+umn names and values. Subsequently, we leverage the auto-regressive
+property of Transformers to generate descriptive, Humanitarian Ex-                    Table 1 showcases six common SM types [2]. In this section, we
+change Language style (HXL-style) tags for the columns. These tags                will detail the key components of SMUTF: HXL-Style Tag Generation,
+offer a high-level synopsis or classification of the assigned data, thereby       Rule-Based Feature Extraction (which is subdivided into Column Name
+allowing for a succinct understanding of the data’s content. Our inno-            Features and Value Features), and Deep Embedding Feature Extraction. In
+vative application of LLMs demonstrates their potential in the realm of           the context of previous SM or data discovery approaches [9,10,49–56],
+tabular data summarization and description.                                       the common practice is to employ 1 to 3 types of matchers. Differing
+                                                                                  from these traditional approaches, our proposed SMUTF system inte-
+                                                                                  grates five matchers, excluding the Value Overlap Matcher, as described
+2.5. Semantic type detection and table understanding
+                                                                                  in Table 1 and illustrated in Fig. 2. We consciously forgo the Value
+                                                                                  Overlap Matcher as its application is limited to a specific SM scenario:
+    Semantic type detection [44–46] and table understanding [47,48]               when two columns are joinable. Although this condition frequently
+are foundational tasks for schema matching and column annotation.                 occurs in practical situations, an excessive reliance on value overlap
+These tasks aim to infer the semantic meaning of columns in tabular               could unintentionally restrict the matching system’s adaptability to
+data, providing critical insights that facilitate schema alignment and            various scenarios. A clear illustration of this limitation is the SM of
+integration.                                                                      event reports from different years (e.g., 2018 and 2019), where fields
+    Sherlock [45] combines handcrafted statistical features, pre-trained          related to dates show no overlap. However, it is noteworthy that the
+embeddings, and neural networks to classify columns into a fixed                  distribution of values can to some extent substitute the role of value
+set of semantic types. Sherlock’s capability to identify types such as            overlap. Therefore, SMUTF opts to use the Data Type Matcher and
+‘‘Location’’, ‘‘Date’’, or ‘‘Currency’’ is particularly useful for schema         Distribution Matcher, which will be elaborated on in the subsequent
+matching, as it provides structured labels that assist in aligning columns        sections. The combination of different types of matchers guarantees
+across disparate schemas. Unlike Sherlock, SMUTF’s tagging approach               that the proposed system is robust even if the given schemas are not
+is more adaptable and capable of generating tags for open-domain and              complete (e.g. column names only or values only). This claim was
+humanitarian-specific data. Other works in semantic table annotation,             justified in our ablation study shown in Section 5.5.
+such as TabNet [48] and TURL [47], emphasize the integration of                       The Humanitarian Exchange Language (HXL), a standard of tags
+schema-level information with data-level signals. These approaches                developed to annotate the properties and content of column data, was
+use transformer-based architectures to extract context-sensitive repre-           originally proposed by the United Nations Office for the Coordination
+sentations of column data, improving the precision of column type                 of Humanitarian Affairs [57]. This initiative aimed to enhance the
+inference.                                                                        efficiency and accuracy of data sharing related to humanitarian efforts.
+    SMUTF builds on these advancements by integrating semantic type               Currently, it is predominantly employed within the Humanitarian Data
+detection into its hybrid approach. By generating HXL-style tags that             Exchange (HDX), a platform dedicated to the exchange of datasets.
+combine semantic understanding with domain-specific annotations,                      Within SMUTF, we took the official HXL tag as a reference when
+                                                                                  creating HXL-style tags, utilizing them to increase interoperability and
+SMUTF enhances column annotation and improves schema matching
+                                                                                  standardization among different datasets, which in turn refined our
+performance across diverse datasets.
+                                                                                  approach to SM.
+                                                                                      HXL tags have two primary components: hashtags and attributes.
+3. SMUTF methodology                                                              Based on column data’s content and formatting features, hashtags
+                                                                                  serve the purpose of delineating the primary categories of data, while
+   The SM strategy proposed in this paper, termed SMUTF (Schema                   attributes function as supplementary tags. A given column should
+Matching Using Generative Tags and Hybrid Features), consists of four             possess only one hashtag, yet it may incorporate multiple attributes.
+components: HXL-style tags generation, rule-based feature extraction, deep        For example, a column named ISO-3, comprising country codes such
+embedding similarity, and similarity score prediction using XGBoost.              as USA, SSD, GBR, and so on, corresponds to an HXL tag set denoted
+
+                                                                              3
+Y. Zhang et al.                                                                                                                          Information Systems 133 (2025) 102570
+
+
+
+
+Fig. 2. The basic design of SMUTF comprises two primary elements: the generation of HXL-style tags and the calculation of similarity. Four additional computations are employed
+for measuring similarity. The outcome of these computations, the similarity score, is then used to predict if two columns are a match.
+
+
+as ‘‘#country+code+iso3’’ where ‘‘country’’ is the hashtag and ‘‘code’’                    Also, the few-shot prompt helps generative models to understand our
+and ‘‘iso3’’ are attributes.                                                               instruction to create tags.
+    In contrast to the original HXL tags, our HXL-style tags can in-                           Below, we offer an example of a few-shot prompt used to generate
+clude new hashtags to annotate data beyond the humanitarian field,                         HXL-style tags:
+providing a more flexible and extensible way of tagging data.
+    We employed Pre-trained Language Models (PLM), specifically GPT-
+4 [58] and mt0-xl [59], which acted as teacher model and student                             I need help with p r e d i c t i n g HXL−s t y l e t a g s ,
+model respectively, to automatically generate HXL-style tags. This ap-                       which a n n o t a t e t a b u l a r data and c o n s i s t o f
+proach captured the description of each column and its corresponding                         h a s h t a g s f o r primary c a t e g o r i e s and a t t r i b u t e s
+values to conduct a sequence-to-sequence task: essentially transforming                      f o r a d d i t i o n a l t ag g i ng , based on the data ’ s
+one sequence of data (the raw data) into another (the tagged data).                          c o n t e n t and format . Unlike s t a n d a r d HXL t a g s ,
+    One of the challenges we faced was the lack of datasets that came                        HXL−s t y l e a l l o w s f o r c r e a t i n g new h a s h t a g s
+with pre-annotated HXL-style tags. We have tried using data from                             t a i l o r e d t o v a r i o u s t o p i c s , but the #meta
+HDX, which includes HXL tags, as training data to train a model for                          hashtag should be avoided .
+generating HXL-style tags. However, the results were unsatisfactory.
+The primary reason is that HDX is a dataset from the humanitarian                             Each column i s a s s i g n e d a s i n g l e hashtag and can
+sector, where the data types and topics are too constrained. Once such                        have s e v e r a l a t t r i b u t e s . For example , a column
+a trained model is applied to open-domain datasets, it tends to generate                      t i t l e d " ISO −3" c o n t a i n i n g country codes l i k e
+erroneous HXL-style tags when encountering unfamiliar data.                                   " USA ’ , " SSD ’ , "GBR" would be tagged as
+    To be specific, the HXL standard itself is designed for humanitarian                      "# country+code+i s o 3 " , where "# country "
+workers, and its main hashtag categories are: (1) Places (2) Surveys and                      i s the hashtag and "+ code " and
+assessments (3) Responses and other operations (4) Cash and finance                           "+ i s o 3 " a r e i t s a t t r i b u t e s . Hashtags begin
+(5) Crises, incidents, and events (6) Metadata. Clearly, categories (2) to                    with a # and a t t r i b u t e s with a +.
+(5) are tailored for humanitarian assessments, disasters, and organiza-
+tional operations. Unfortunately, data of other content types in reality
+are likely to all fall under the Metadata category (#meta), leading                            We provided five manually verified examples of HXL-style tag an-
+to a serious limitation in the generated tags. Strictly speaking, HXL                      notations, and the GPT-4 model learns to generate HXL-style tags in
+tags offer limited textual information for open-domain data processing,                    the context of these examples. We tested 1-shot, 5-shot and 10-shot
+necessitating HXL-style tags that adhere to the basic HXL principles yet                   examples within the prompt to generate HXL-style tags and asked two
+are capable of handling open-domain data.                                                  professional annotators, who both have a computer science-related
+    To overcome the challenge, we used the concept of in-context                           master degree and own at least 3 years of academic experiences in
+learning [60], a machine learning approach where the model learns                          natural language processing, to manually evaluate their generation
+from the sequence of interactions during the dialogue, without being                       qualities on 200 tag generation cases. Prompts with the 5-shot and
+explicitly trained on a fixed dataset. For in-context learning, such a                     10-shot examples presented the best and similar generation accuracy,
+sequence of interactions can be formatted into a few-shot prompt given                     while the 5-shot generation was faster than the 10-shot generation.
+to any generative model.                                                                   Some examples of HXL-style tags generated are listed in Table 2.
+                                                                                           To evaluate the effectiveness of tag generation, we also conducted
+3.3. HXL-style tags generation                                                             a manual review of the generated HXL-style tags. Two professional
+                                                                                           human annotators with the background mentioned before assessed a
+    In in-context learning, the initial step involved the formulation of                   column sample (about 200 columns) and their corresponding HXL-style
+training examples (𝑥𝑖 , 𝑦𝑖 ) in a format that mapped inputs to labels using                tags with aspects of Accuracy, Semantic Structuring, and Consistency.
+intuitive templates. The 𝑛 training examples were integrated into a                        It is worth emphasizing that this was only evaluated to check the
+sequence as Eq. (1):                                                                       effectiveness of HXL-style tag generation results, and we did not make
+                                                                                           manual corrections, which would consume a lot of time and cost in
+𝑃 = 𝜋{𝑥1 , 𝑦1 } ⊗ 𝜋{𝑥2 , 𝑦2 } ⊗ ⋯ ⊗                                                        practical applications.
+                                                                                               Accuracy checks whether the tags correctly describe the associated
+{𝑥𝑛 , 𝑦𝑛 } ⊗ 𝜋{𝑥𝑝𝑟𝑒𝑑𝑖𝑐𝑡 , ∗}                                                    (1)
+                                                                                           data content or not. Semantic Structuring examines if the tags are
+where 𝜋 signifies a template-based transformation, and ⊗ represents                        appropriately structured in terms of class and attribute assignment,
+the operation of concatenation. 𝑥𝑝𝑟𝑒𝑑𝑖𝑐𝑡 is the input we want to label.                    reflecting the intended semantics of the data. For the class signified
+
+                                                                                       4
+Y. Zhang et al.                                                                                                               Information Systems 133 (2025) 102570
+
+
+
+
+                                                       Fig. 3. Generating HXL-style tags using mt0-xl model.
+
+
+Table 2                                                                              3.4. Rule-based feature extraction
+HXL-style Tag Examples.
+ Column name         Column values                    Generated HXL-style tag            To apply machine learning on SM has been studied in various
+ color               #FF0026, #FFFFFF, #FFFFFF        #color+hex                     works [63,64]. The initial step in this process requires feature engineer-
+ article_url         https://www.dcard.tw/...         #url+article
+                                                                                     ing, which involves the extraction of distinct descriptors that represent
+ like                4123, 281842, 13                 #like+count
+ col4                $199, $91, $66                   #value+usd
+                                                                                     the attributes of column names and values. The goal is to facilitate
+                                                                                     comparison and differentiation between columns, thereby providing an
+                                                                                     estimate of their similarity or dissimilarity. Features can be classified
+                                                                                     based on columns’ textual representation, especially the column names;
+by ‘‘#’’, it should represent the primary category or the essence of                 they can also be categorized according to the values that columns
+the data point. For the attribute indicated by ‘‘+’’, it should function             correspond to, since features for numerical data, dates, and text would
+as a modifier to provide additional context or specificity to the class.             differ significantly. In this section, we describe the features we used,
+Consistency means that the same data or concept should be consistently               including those derived from column names and those derived from
+represented by the same tags across the whole sample set.                            values.
+     Each human annotator made a binary judgment on each data point,
+deciding whether the corresponding HXL-style tag was acceptable with                 Column name features. The Column Name Features were calculated
+respect to the given aspect. In terms of assessment results, the aver-               through pairwise comparisons between columns, where we employed
+age acceptability for Accuracy, Semantic Structuring, and Consistency                various metrics to measure string similarity.
+were 98.37%, 95.38%, and 89.67% respectively. The inter-annotator
+                                                                                        • BLEU Score: This metric computes the Bilingual Evaluation Un-
+reliability (Cohen’s kappa coefficient) for the three aspects was 0.66,
+                                                                                          derstudy score [65] between two column names. Given that
+0.69, and 0.59, respectively. This indicates that the tags generated by
+                                                                                          BLEU is traditionally used for evaluating the similarity between
+the GPT-4 methodology exhibited relatively good performance. The
+                                                                                          machine-translated and human-translated texts, it can effectively
+lower acceptability for Consistency was primarily due to the dominant
+                                                                                          measure the similarity between column names, especially when
+effect of column names on GPT-4, leading to inconsistent granularity
+                                                                                          considering semantic nuances.
+judgments. For example, for a column named ‘‘media_thumbnail’’ that
+                                                                                        • Edit Distance: This metric computes the Damerau Levenshtein
+contains image links, the generated result was ‘‘#media+thumbnail’’,
+                                                                                          distance [66], which measures the edit distance between two
+but a similar column with a meaningless name like ‘‘col3’’ yielded the
+                                                                                          strings with substitutions, insertions, deletions, and transposi-
+corresponding result of ‘‘#url+image’’.
+                                                                                          tions. The Damerau–Levenshtein distance acknowledges the hu-
+     Next, we used the generated tags to fine-tune the mt0-xl model [61],
+                                                                                          man tendency to make certain typos [67], such as transpositions,
+a sequence-to-sequence text generation model with 3.7 billion pa-
+                                                                                          making it a versatile measure for comparing column names.
+rameters. We used the parameter-efficient fine-tuning methodology,
+                                                                                        • Longest Common Subsequence Ratio: This metric represents
+LoRA [62], to adapt the model to our task of generating HXL-style
+                                                                                          the Longest Common Subsequence ratio between two column
+tags. This helps us create a powerful model capable of understanding
+                                                                                          names. This helps gauge how many continuous letters of one
+and generating HXL-style tags effectively within the computational
+                                                                                          column name appears in another, which can be a potent signal
+constraints of our GPU capacity. The generation process is shown in
+                                                                                          when the columns have long descriptive names.
+Fig. 3.
+                                                                                        • One-In-One Occurrence: The feature 𝑜𝑖,𝑗 is a binary indica-
+     In SMUTF, We calculated the matching score of HXL tags between
+                                                                                          tor demonstrating whether the name of one column is included
+the source and target columns. We computed 𝐡i,j , which is a concate-
+                                                                                          within another. Here, 𝑐𝑖 and 𝑐𝑗 refer to the names of the columns.
+nation of the exact match score (Etag 𝑖, 𝑗) on hashtag and the Jaccard
+                                                                                          The presence of one column name within another can indicate a
+similarity score (jactag 𝑖,𝑗 ) on attributes, to reflect this metric. Eq. (2)
+                                                                                          sub-category or related attribute.
+provides the formulas used for calculating the HXL tags matching score.                          {
+       [                     ]                                                                    1 if 𝑐𝑖 ∈ 𝑐𝑗 ∨ 𝑐𝑗 ∈ 𝑐𝑖 ,
+𝐡i,j = Etag 𝑖,𝑗 ; jactag 𝑖,𝑗                                              (2)             𝑜𝑖,𝑗 =                                                         (3)
+                                                                                                  0 otherwise.
+
+                                                                                 5
+Y. Zhang et al.                                                                                                                          Information Systems 133 (2025) 102570
+
+
+     • Cosine Similarity in Semantic Embedding The similarity is                                     we can make initial assessments about the nature of the column
+       calculated as the cosine similarity score [68] between the se-                                — for instance, a column with a unique-to-length ratio near 1
+       mantic embeddings, 𝐬𝐢 and 𝐬𝐣 , of two column names. Details                                   might indicate unique identifiers.
+       of the semantic embedding process will be expounded in the
+       following section. This is especially useful when names might not                                – Mean, Minimum, Maximum: Describe the central ten-
+       be lexically similar, but they convey related concepts.                                            dency and range of the numerical values.
+                                                                                                        – Variance and CV: Assess the variability and relative disper-
+   Consequently, we derive the formula (4) to compute the feature                                         sion of the numerical values.
+score 𝐥𝐬i,j of the column names 𝑐𝑖 and 𝑐𝑗 .                                                             – Unique to Length Ratio: Compute the ratio of unique
+                                                                                                          values to the total number of values, reflecting the tendency
+        ⎡ 𝐬 ⋅𝐬                                                            ⎤
+                                                                                                          of potential outliers over common values.
+𝐥𝐬i,j = ⎢            ; bleu(𝑐𝑖 , 𝑐𝑗 ); lev(𝑐𝑖 , 𝑐𝑗 ); lcs(𝑐𝑖 , 𝑐𝑗 ); 𝑜𝑖,𝑗 ⎥
+            𝐢    𝐣
+                                                                              (4)
+               |
+        ⎢ |𝐬 | |𝐬 ||                                                      ⎥
+        ⎣ | 𝐢| | 𝐣|                                                       ⎦                        • Text Features: These features analyze the structure and seman-
+   In this formula, 𝑖 and 𝑗 represent the indices of the source column                               tics of non-numerical data. The textual nature of data holds valu-
+and the target column, respectively. lev and lcs refer to the edit distance                          able information. Understanding patterns in whitespace, punc-
+and longest common sub-sequence ratio respectively.                                                  tuation, and other character types can hint at the structure,
+                                                                                                     composition, and complexity of the data.
+Value features. The value features were derived by analyzing the
+characteristics of the values, such as data type and numerical distribu-                                – Mean and CV of Whitespace, Punctuation, Special Char-
+tion. As they represented the distribution or type features of individual                                 acter, and Numeric Ratios: Compute the mean and CV of
+columns, they could not explicitly reflect the similarity between the                                     the ratio of different special characters in the data string. In
+values of two columns. To address this, we introduced a normalization                                     the ablation experiments, this part of the text features that
+formula to calculate the similarity score between the value features of                                   do not involve semantics is called character features.
+two columns 𝑖 and 𝑗:                                                                                    – Semantic Embedding: Reveal the underlying contextual
+         |        |                                                                                       meanings and relationships between data strings, computed
+         |𝐟𝐢 − 𝐟𝐣 |
+𝐥𝐯i,j = |         |                                                   (5)                                 as the average embedding of 20 randomly selected textual
+       𝐟𝐢 + 𝐟𝐣 + 𝜖                                                                                        values.
+    In this formula, 𝐟𝐢 and 𝐟𝐣 refer to the computed value features of the
+𝑖th and 𝑗th columns, respectively. 𝜖 is an error term of small number in
+order to avoid a zero denominator. Here, the division is element-wise
+division. The resulting score captures the relative difference between                  3.5. Deep embedding similarity
+the two sets of column value features, effectively serving as a similarity
+measure. This score is aptly suited for subsequent learning using the                      Every column, either from the source or the target column set, was
+gradient boosting algorithm.                                                            transformed into deep embeddings. These consisted of a column name
+                                                                                        embedding, 𝐬, and a textual value embedding, 𝐭 (only for columns
+     • Data Type Features: These are applicable to all types of data,                   with text features). For each column name and textual value set,
+       and make use of one-hot encoding to convert categorical data to                  we employed a fine-tuned multilingual pre-trained language model,
+       a binary format. By identifying the inherent type of the data, we                MPNet [31,69,70], to construct semantic embeddings. This involved
+       can have an initial grasp of what kind of information the column                 tokenizing each column name and value set and then passing them
+       might be conveying, and this can also aid downstream processes                   through the model individually. The embeddings for an entire column
+       that might handle different types in different ways. They include:               were computed by aggregating the output of the model for each token.
+                                                                                        As validated by Table 7, the multilingual MPNet displayed superior
+             – URL Indicator: A binary feature indicating whether the                   performance on a variety of sentence-pair tasks, especially semantic
+               data is a URL.                                                           textual similarity, aligning well with our objective of assessing the
+             – Numeric Indicator: A binary feature indicating whether                   similarity between two deep embeddings of column names.
+               the data is numeric.
+             – Date Indicator: A binary feature indicating whether the                  3.6. Similarity score prediction using xgboost
+               data is a date.
+             – String Indicator: A binary feature indicating whether the                   An ultimate hybrid similarity feature 𝐥i,j is obtained from the 𝐥𝐬i,j (see
+               data is a string.                                                        Eq. (4)), 𝐡𝐢,𝐣 (see Eq. (2)), cosine similarity of textual value embeddings
+                                                                                          𝐭𝐢 ⋅𝐭𝐣
+                                                                                        |𝐭 |||𝐭 ||
+                                                                                                     and value feature score 𝐥𝐯𝐢,𝐣 (see Eq. (5)). A classifier takes 𝐥𝐢,𝐣 as
+     • Length Features: These features give an overview of the variety                  | 𝐢 || 𝐣 |
+       and complexity of the data, applicable to all types. These give a                an input to predict if 𝑐𝑖 and 𝑐𝑗 are matched.
+       snapshot of the richness and diversity of the data. For example,                        ⎡                                     ⎤
+                                                                                                                 𝐭𝐢 ⋅ 𝐭𝐣
+       a column with a high variance in length might indicate free-text                 𝐥𝐢,𝐣 = ⎢𝐥𝐬𝐢,𝐣 ; 𝐥𝐯𝐢,𝐣 ;               ; 𝐡𝐢,𝐣 ⎥                                    (6)
+       inputs, while one with a low variance could indicate fixed-form                         ⎢                |𝐭𝐢 | ||𝐭𝐣 ||        ⎥
+                                                                                               ⎣                | || |               ⎦
+       data.
+                                                                                            The similarity score prediction was framed as a binary classifi-
+             – Mean, Minimum, Maximum Length: Indicate the central                      cation task, and the SM system was not bounded with any specific
+               tendency and range of data string lengths.                               machine learning model; instead, every existing binary classification
+             – Variance and Coefficient of Variation (CV): Measure the                  model could be deployed here. We used an XGBoost classifier, a scal-
+               diversity and consistency of the data string lengths.                    able and high-performing tree boosting system, to predict a matched
+             – Unique Length to Data Length Ratio: Quantify the rich-                   pair given the hybrid similarity feature. The motivation to use XGBoost
+               ness and uniqueness of data string lengths.                              is that it delivers a more impressive prediction on SM than other
+                                                                                        machine learning techniques like neural networks or LightGBM, as
+     • Numerical Features: These features focus on the numerical as-                    shown in Table 8, where other models’ predictions are evaluated.
+       pects of the data, applicable only to numerical data. By under-                      The output of the XGBoost models was a match score, indicating
+       standing the distribution and characteristics of numerical data,                 the probability that two columns are matched. While default thresholds
+
+                                                                                    6
+Y. Zhang et al.                                                                                                                     Information Systems 133 (2025) 102570
+
+Table 3
+Statistics of training dataset.
+ No.         Data source 1             Data source 2              # Column          # Matched col pairs        Language(Columns)    Language(Values)       Theme
+ 1           Sinyi Realty              Eastern Realty                 15, 14                         12        Chinese              Chinese                Real Estate
+ 2           Atmovies                  Yahoo Kimo Movies                4, 6                          3        Chinese              Chinese, English       Movie
+ 3           Bahamut Forum             PTT-C_Chat                       4, 4                          4        Chinese, English     Chinese                Anime
+ 4           RT-Mart                   Carrefour                        5, 4                          4        Chinese, English     Chinese                Retailers
+ 5           TVBS News                 UDN News                         4, 5                          4        Chinese              Chinese                News
+ 6           Liberty Times             Reddit                           5, 6                          5        English              English, Chinese       News Forum
+ 7           Bahamut Animation         bilibili                         6, 7                          5        English              Chinese                Danmaku
+ 8           Baidu Baijia              Wanxiang Patent                  4, 5                          4        Chinese              Chinese, English       cosmetic
+ 9           PChome                    Shopee                           3, 4                          3        English              Chinese                E-commerce
+ 10          kkday                     klook                            9, 9                          8        English              Chinese                Tourism
+ 11          PChome                    MOMOshop                         7, 5                          5        English              Chinese                E-commerce
+ 12          cosme                     wastsons                         5, 5                          5        Chinese              Chinese                cosmetic
+ 13          Dcard-part time           PTT-part time                    4, 5                          4        English              Chinese                Job
+ 14          Webtoon                   kuaikanmanhua                    7, 6                          5        English              Chinese                Comics
+ 15          Dcard                     PTT Forum                        4, 6                          4        English              Chinese                Politics
+ 16          IMDb                      Rotten Tomatoes                  3, 4                          3        English              English                Movie
+ 17          Scopus-articles           Scopus-author                    7, 8                          3        English              English                Academic
+ 18          TPC-H                     TPC-H                            6, 6                          6        English              English                Customer
+ 19          Altermidya                Pagina12                       10, 10                         10        English              English, Spanish       News
+
+Each table includes a minimum of 20 values.
+Only the first 16 pairs were used for training the model, while the remaining data was solely used for testing and evaluation.
+
+
+were computed, users could define custom thresholds for deciding a                          over each table pair individually, reaching consensus before finalizing
+match. The default threshold of SMUTF is chosen based on the best                           their decisions. During this process, care was taken to ensure that each
+performance on the evaluation portion of the training dataset, so it is                     annotator comprehended the content of the websites, as well as the data
+influenced by the training dataset. The threshold typically falls within                    within the table pairs, ensuring a unanimous agreement was reached
+the range of 0.1 to 0.15, although this value may vary depending on                         without dispute.
+the feature selection and the specific training data used.                                      It is important to note that none of the topics in the training
+    We aimed to enhance the robustness of our model training by                             data appeared in the evaluation data. The only exception to this was
+employing a multi-model training strategy. Our data was partitioned                         pair number 16, where there were some overlaps between the IMDb
+into 16 subsets, where each subset was used as a validation set once,                       website in our training data and the MovieLens-IMDB in the evaluation
+with the remaining 15 subsets serving as the training set during that                       data. However, even though both involved the IMDb website, the
+iteration. This partitioning resulted in the creation of 16 distinct XG-                    columns used were different. The training dataset used a minority of
+Boost models, each with its own trained weights and hyper-parameters                        columns related to movie ratings from IMDb, while MovieLens-IMDB
+determined by its assigned training and validation set.                                     involved aspects such as movie classification, theme, etc., which were
+    To consolidate the predictions from all 16 models, we applied a                         not present in the training data.
+soft voting fusion mechanism. The majority vote from these models                               Simultaneously, the volatility of online data conferred pattern
+was then used as the final matching decision. Additionally, for the                         matching value on these contents. For example, the same scoring metric
+composite similarity score, we computed the average of the scores                           might have been named ‘‘rating_star’’ on website A, while website
+generated by all individual models.                                                         B might have named it ‘‘review_star’’. In addition, to increase the
+    This approach not only mitigates data bias caused by dataset parti-                     complexity of pattern matching and prevent the model from simply
+                                                                                            deducing inter-column relationships via column names, we manually
+tioning but also enhances the stability of predictions, leading to a more
+                                                                                            modified certain columns. The main modification methods included
+reliable similarity score. By integrating deep embedding similarity with
+                                                                                            language translation or masking. Language translation involved con-
+the XGBoost-based similarity score prediction, our method effectively
+                                                                                            verting original Chinese column names into English, while masking
+supports multilingual semantic similarities and provides adaptability
+                                                                                            changed meaningful column names into nonsensical codenames like
+with custom thresholds.
+                                                                                            ‘‘col3’’.
+                                                                                                Ultimately, the majority of websites we collected featured content in
+4. Datasets
+                                                                                            either Chinese or a mixture of Chinese and English. This implicated the
+                                                                                            multilingual embedding component within SMUTF. Multilingual data
+   In this section, we will introduce the training dataset used for
+                                                                                            could enhance the model’s robustness when facing datasets from other
+SMUTF, the proposed HDXSM Dataset used for schema matching (SM)
+                                                                                            domains. Moreover, if our system had been trained primarily on Chi-
+evaluation, and other publicly available evaluation datasets proposed                       nese datasets and could demonstrate effective results in English domain
+by previous research studies.                                                               data without additional training or fine-tuning, it would provide further
+                                                                                            evidence of our system’s performance in an open-domain scenario.
+4.1. Training dataset                                                                           To enrich the complexity of the data, our dataset not only contained
+                                                                                            text-based information but also a significant volume of identifiers,
+    Table 3 presents the sources of our training dataset, the column                        values, dates, URLs, and other forms of data. Such diversity of data
+count for each table, along with the corresponding languages and                            types is common in pattern-matching tasks. By integrating different
+topics, etc. We primarily obtained data from various popular websites                       data forms, our model was expected to capture more complex patterns
+through web scraping. Since the data was publicly available on the                          and achieve better, demonstrating a broader applicability to a variety
+internet, the content was diverse in themes, including movies, real                         of real-world data scenarios.
+estate, animation, online shopping, cosmetics, and more. To create
+ground truths of the training dataset, we explored every pair of tables                     4.2. HDXSM dataset
+belonging to the same theme, and then columns with potential matches
+were subjected to manual alignment. This manual alignment process                              Although SM has been an established research area for decades, it
+was undertaken by a team of four human annotators who deliberated                           always suffers from a lack of publicly available, large-scale, real-world
+
+                                                                                        7
+Y. Zhang et al.                                                                                                                Information Systems 133 (2025) 102570
+
+
+datasets. Current studies have predominantly relied on datasets that are        Table 4
+                                                                                Statistics of benchmark datasets.
+automatically generated based on specific rules, or they have employed
+small-scale real-world datasets for method evaluation. Furthermore,              Dataset               # Table pairs      Avg # Rows     # Cols     # Matched Cols
+
+most high-quality, real-world evaluation datasets from industry may              WikiData                            4          9489       120                   40
+                                                                                 MovieLens-IMDB                      2          1000        23                    5
+not be accessible to the public due to privacy concerns. Recognizing
+                                                                                 Monitor                            20           406      1582                  584
+these limitations, we developed a larger-scale, real-world SM dataset.           Camera                             20           793      1465                  567
+This new dataset, named HDXSM, used data from the Humanitarian
+                                                                                 HDXSM                              204          100      9394                 2635
+Data Exchange (HDX) and was annotated with existing HXL tags and
+extensive manual checks.
+    As of May 2023, the HDX had amassed a repository of 20,881
+datasets, of which 8652 had been adorned with HXL tags. Our research            by manually generating new column pairs from a single table. To be
+specifically focused on data delineated in tabular form; hence, we              specific, a unionable dataset is created by horizontally partitioning the
+confined our analysis to datasets in CSV, XLS, and XLSX formats, which          table with different percentages of row overlap, and a view-unionable
+involves 8640 datasets. It is important to note that each dataset may           dataset is made by splitting a table both horizontally and vertically with
+comprise multiple tables.                                                       no row overlap but various column overlap. A pair of joinable tables
+    In line with the premise that HXL provides an accurate represen-            should have at least one column in common and a large row overlap.
+tation of column names and value data, we posited that two columns              The semantically-joinable dataset is similar to the joinable one, except
+featuring identical HXL tags (including both hashtags and attributes)           that their column names are noisy (semantic variations). In addition,
+                                                                                all values under different types of datasets are manually made noisy.
+were eligible for matching. This led us to the inherent challenge of
+                                                                                WikiData has 4 schema pairs, and each table has 13–20 columns. The
+dataset selection for SM. The objective of our methodology was to
+                                                                                maximum row number can be above 10,000.
+faithfully replicate or mirror the practical requirements of humanitar-
+                                                                                    The second publicly available dataset was obtained from two public
+ian workers. Given this context, random pairwise matching of datasets
+                                                                                movie databases, MovieLens3 and IMDB.4 These two databases are
+was often impractical. For instance, cross-matching a food price dataset        commonly used to create schema pairs since their columns are similar
+from Zimbabwe with a population dataset from Vietnam was devoid of              to each other, like rating vs. averageRating or title vs. originalTitle. The
+tangible significance. Humanitarian work generally entails long-term            MovieLens-IMDB dataset has been widely used in the field of SM [6,11],
+commitment in specific regions, which necessitates the frequent linkage         but there is not a standard version of it. Our MovieLens-IMDB dataset
+and analysis of data within a confined area (e.g., a particular country).       has 2 pairs of schemas and each schema has 1000 rows. Its column
+Additionally, the data slated for linkage should originate from identical       number varies from 4 to 10.
+or overlapping domains. Fortunately, HDX provides a wealth of meta-                 The final pair of datasets, Monitor and Camera, originate from
+data for each dataset. Our methodology chiefly harnessed ‘‘groups’’             the DI2KG Benchmark datasets.5 DI2KG is acknowledged as a com-
+(indicating the countries involved in the dataset) and ‘‘theme tags’’           prehensive data integration benchmark that comes with a mediated
+(representing the thematic or domain-specific aspects addressed in the          schema. These datasets encompass product specifications scraped from
+dataset, such as COVID-19, funding, etc.).                                      a wide range of eCommerce platforms such as ebay and walmart. We
+    During the assembly of the HDXSM dataset, our process initially             utilize their mediated schema for precise schema matching, linking
+involved traversing all datasets for each country. A pair of datasets           source attributes (e.g., ‘‘producer name’’ from eBay) to target attributes
+was deemed suitable for matching if both pertained to the same coun-            (e.g., ‘‘brand’’). This process ensures data consistency across diverse
+try and their theme tags yielded a Jaccard similarity exceeding 0.4.            eCommerce platforms by matching attributes under a closed-world
+Subsequently, all tables from the two datasets were extracted and the           assumption, exemplified in our creation of 20 table pairs with de-
+HXL tags of each column were juxtaposed. However, certain datasets              tailed matches. This meticulous alignment allows for structured data
+                                                                                integration, facilitating comparisons and analysis within our research.
+exhibited a high degree of similarity, potentially attributed only to
+                                                                                A distinctive attribute of the Monitor and Camera datasets is the
+differing data collection timelines, especially among regular observa-
+                                                                                prevalence of numerous many-to-many correspondences; here, a unique
+tional datasets. These datasets resulted in an abundance of duplicate
+                                                                                column may find matches across multiple columns within a disparate
+matches. We circumvented this redundancy by discarding repetitive
+                                                                                table, an intricacy brought forth by the application of the mediated
+matches, retaining only those pairings that showcased unique attributes
+                                                                                schema.
+in terms of column name and HXL tags. A subsequent review of the data               The basic statistics of all the benchmark datasets including HDXSM
+revealed values of erroneous matching. These inaccuracies, unrelated            are given in Table 4.
+to our methodology, were ascribed to pre-existing HXL tags annotation
+errors within the HDX datasets, such as values of reverse annotation of         5. Experiments
+HXL tags for two columns. Therefore, we instigated a comprehensive
+manual annotation check of the entire HDXSM dataset. Ultimately, the               We evaluated the performance of SMUTF across four distinct
+HDXSM dataset incorporated a total of 204 table pairs. Each table               datasets and six benchmark approaches. Our evaluation utilizes macro-
+contained a maximum of 100 rows, with the aggregate of columns                  F1 and macro-AUC scores to compare the performance of our method
+across all tables amounting to 9394. Notably, out of these, 2635 column         with the benchmarks.
+pairs were matched.
+                                                                                5.1. Evaluation metrics
+4.3. Publicly available datasets
+                                                                                   Every dataset is made up of schema pairs, and each of them rep-
+                                                                                resents an SM task to be solved. Initially, we determine an F1 and an
+   We incorporated four public available datasets into our experiment.          AUC score of ROC for each schema pair. Following that, we compute
+The WikiData dataset comed from Valentine.2 [2] It was collected from           the average F1 and AUC score across all the schema pairs contained in
+real-world data and re-organized into different types of schema pairs.          the dataset. We refer to these average scores as the macro metrics of
+Given a tabular schema, Valentine suggests splitting it horizontally to         the dataset (macro-F1 and macro-AUC).
+create unionable pairs, vertically to make joinable pairs, or in both
+ways. This methodology helps resolve the limited data sources for SM
+                                                                                  3
+                                                                                    https://grouplens.org/datasets/movielens/
+                                                                                  4
+                                                                                    https://www.imdb.com/interfaces/
+  2                                                                               5
+      https://delftdata.github.io/valentine/                                        http://di2~kg.inf.uniroma3.it/datasets.html
+
+
+                                                                            8
+Y. Zhang et al.                                                                                                            Information Systems 133 (2025) 102570
+
+
+5.2. Benchmarking methods                                                          5.2.3. Hybrid matching
+                                                                                       A hybrid SM involving the consideration of both schema-related
+                                                                                   information and value-oriented features. EmbDI [71] is an approach
+   Benchmarking SM approaches evaluated in experiments can be
+                                                                                   for data integration by creating relational embeddings upon column
+tentatively categorized into three types: schema-based, value-based and
+                                                                                   names and values. These embeddings are trained from scratch and
+hybrid matching.                                                                   external knowledge such as synonym dictionaries is involved. Our
+                                                                                   proposed model, SMUTF, is also an hybrid matching-based model, since
+                                                                                   it not only builds semantic embeddings on column names but also
+5.2.1. Schema-based matching
+                                                                                   compute value features when comparing two columns. The integration
+    A schema-based matching employs schema-related information,                    of schema-based information and column values is supposed to present
+which includes column names, description, inter-column relationships,              a more robust performance upon SM than matching techniques with a
+etc, to find out matched pairs within two different schemas.                       single focus.
+                                                                                       Furthermore, the SMUTF framework’s generation of HXL-style tags
+Cupid. The Cupid [3] framework represents an initial effort of this
+                                                                                   can be regarded as a semantic annotation technique identifying data
+approach, encompassing linguistic matching of column names, which                  types, which enriches the landscape of SM strategies. Within this con-
+calculates similarity through synonyms and hypernyms, and structural               text, we have incorporated Sherlock [45] into our suite of benchmark
+matching that examines the hierarchy between columns, considering                  methods. Sherlock operates through an elaborate supervised learning
+their containment relationships. Column matches are determined by a                paradigm, processing an extensive corpus of tabular datasets. It adeptly
+weighted combination of these linguistic and structural similarities.              derives a diverse array of features from both columnar nomenclature
+                                                                                   and cell contents, subsequently assigning these to different types of
+Similarity flooding . Similarity flooding [4] is a schema matching                 semantic data, such as Location, Name, or Year. In the application
+method that uses graph representations to assess relationships between             within the SM domain, we match columns that Sherlock identifies as
+columns, initiating with a string matcher that identifies potential col-           being of the same data type.
+umn matches through common prefixes and suffixes. This method then
+expands the search for matches by propagating similarities; if two                 5.3. Benchmark results and discussion
+columns from different schemas are similar, their neighboring columns’
+similarity is also increased. Like Cupid, similarity flooding heavily relies           The inference results for various datasets were displayed in Table
+on the linguistic resemblance of column names.                                     5 and Fig. 4. To assess the versatility of our model across different
+                                                                                   domains, we ensured that the domains of inference datasets differed
+COMA. COMA [5] introduces a system that flexibly integrates mul-                   from those of the training dataset.
+tiple schema matchers to evaluate column similarity across different                   Wikidata provided by valentine had different types of datasets based
+schemas. Schemas are modeled as rooted directed acyclic graphs, with               on four table-splitting strategies (see Fig. 4). Though our model’s
+each column represented by a path from the root. COMA employs                      macro-F1 performance was the best one among other benchmarks (see
+various strategies to aggregate the similarity scores provided by dif-             Fig. 4), its individual evaluation on the joinable dataset (F1 85.71%)
+ferent matchers, such as taking the average or maximum, and it uses                was worse than the Jaccard-Levenshtein method (F1 100%). In a
+specific criteria to select matching column pairs, like those exceeding            joinable pair of schemas, there was a large overlap of rows. Since the
+a similarity threshold or ranking in the top-K. Experimental results in-           Jaccard-Levenshtein method is a naive approach matching columns
+dicate that while individual matchers might be flawed, their combined              based on the row-value distribution from each schema, it was not
+use can enhance matching performance. COMA has evolved to include                  surprising that given a large number of rows in each schema (more
+                                                                                   than 5000), this model could do a perfect SM. This observation was also
+instance-based matching, leading to two variants: COMA-Schema for
+                                                                                   found in the performance comparison between schema-based (COMA,
+schema-centric matching and COMA-Instance, which adopts a hybrid
+                                                                                   Cupid, similarity flooding) and value-based (distribution-based,
+matching approach.
+                                                                                   Jaccard-Levenshtein) methods, where data-oriented methods did a
+                                                                                   better job on the WikiData than the schema-based methods. In addition,
+                                                                                   as mentioned in the Method section, we did not include a value
+5.2.2. Value-based matching
+                                                                                   overlap matcher in SMUTF. This was also the reason for the poorer
+    A value-based matching is data-oriented, focusing on utilizing statis-
+                                                                                   performance.
+tical measures to explore relationships between values under different                 Compared to the Jaccard-Levenshtein method that purely focuses on
+columns.                                                                           values, SMUTF considered the semantic variations of column names. As
+                                                                                   a result, in the sem-joinable dataset, the Jaccard-Levenshtein method’s
+Distribution-based. A distribution-based schema matcher [6] utilizes
+                                                                                   F1 score (82.35%) was less than SMUTF’s (94.12%). We also noticed
+the Earth Mover’s Distance (EMD) to measure how much effort is
+                                                                                   that without the addition of HXL-style tags (see Table 5), our model’s
+required to transform one column’s set of values into another, focusing
+                                                                                   performance was compromised under most datasets (except MovieLens-
+on their rankings. Initially, it clusters columns using pairwise EMD               IMDB). This indicated the semantic enrichment given by additional
+calculations. Next, clusters are broken down into matched pairs using              attributes for the column names, which were HXL-style tags, and this
+the intersection EMD, a metric grounded in two principles: columns                 improvement helped our model achieve the best macro-F1 and AUC
+sharing many values are likely related, and columns with minimal                   performance over other benchmarks.
+intersection are matched if they both significantly overlap with a third               Compared to the public datasets, the HDXSM dataset contained
+column.                                                                            significantly fewer values per schema. As a result, schema-based models
+                                                                                   like COMA, Cupid, and Similarity Flooding achieved higher F1/AUC
+Jaccard-levenshtein. The Jaccard-Levenshtein method [2] is a value-                scores     than    the    distribution-based,   value-embedded,      and
+based SM technique that applies the Jaccard similarity index to evalu-             Jaccard-Levenshtein models, which rely more heavily on column val-
+ate the relatedness between pairs of columns, considering two values as            ues.
+identical if their Levenshtein distance falls below a predefined thresh-               In the case of the DI2KG dataset for Monitor and Camera cate-
+old. This approach offers a direct and uncomplicated way to compare                gories, the performance of nearly all existing SM methodologies was
+the distribution of values in columns to ascertain matches.                        suboptimal. Even the best-performing method, SMUTF, achieved an F1
+
+                                                                               9
+Y. Zhang et al.                                                                                                                          Information Systems 133 (2025) 102570
+
+                  Table 5
+                  The effectiveness of SMUTF is evaluated against other benchmarks. The metrics employed for assessment in the experiment are the macro-F1
+                  and AUC. The one in bold is the top-ranked result, while the result underlined comes in as the second best.
+                   Method                                                                 Datasets (F1/AUC)
+                                            Avg Score          WikiData           MovieLens-IMDB         Monitor           Camera             HDXSM
+                   Cupid [3]                58.27/85.83        66.76/88.52        83.33/98.65            34.31/75.97       35.22/77.90        71.73/88.11
+                   Similar Flood [4]        53.73/90.62        68.89/92.25        61.91/98.20            32.32/82.57       35.26/86.96        70.27/93.10
+                   COMA-Schema [5]          57.71/80.60        67.18/85.89        83.33/90.99            35.50/65.58       39.82/72.68        62.70/87.88
+                   COMA-Instance [5]        62.56/84.57        88.10/98.13        74.07/91.44            43.91/68.94       42.60/73.32        64.13/91.01
+                   Distribution [6]         44.67/72.20        72.80/89.71        90.00/89.60            15.22/60.04       10.80/54.14        34.51/67.53
+                   EmbDI [71]               46.33/74.22        72.62/93.88        68.57/81.37            26.93/63.41       21.53/60.11        41.98/72.32
+                   Jaccard Leven [2]        56.42/81.27        89.27/96.90        80.00/92.23            30.05/69.19       30.16/63.39        52.61/84.63
+                   Sherlock [45]            31.73/61.35        56.45/70.36        53.57/54.16            7.02/51.65        7.11/57.89         34.51/72.71
+                   SMUTF w/o tag            71.64/95.65        85.47/98.78        100.00/100.00          44.03/89.88       49.80/92.08        78.92/97.52
+                   SMUTF                    74.40/95.70        91.39/99.53        100.00/100.00          45.15/89.44       52.40/91.32        83.04/98.20
+
+
+
+
+        Fig. 4. Performance of different methods upon different schema pairs of WikiData is explored. The metrics employed for assessment in the experiment is the F1.
+
+
+
+
+                                                    Fig. 5. Row Number Impact on Performance of Value-Based Methods.
+
+
+score of merely 52.4 on the Camera dataset, and on Monitor, its F1                        example, an ‘‘image resolution’’ attribute from Website A might be
+score was further reduced to 45.15. This underwhelming performance                        matched to ‘‘megapixels’’ attribute on Website B, but when Website
+is attributable to a confluence of factors. On the one hand, the Monitor                  C presents an "image resolution" attribute or a similar one, it may
+and Camera datasets embody the most complex and in-depth technical                        not be flagged as a match. Previous studies have also identified the
+attributes among all datasets examined. The datasets include numerous                     issue of duplicate attributes within the DI2KG dataset, necessitating
+specialized concepts related to equipment, with corresponding data                        regularized preprocessing to mitigate such complications [72]. It is
+points that are extremely similar in nature and thus complicates dis-                     possible that the challenges associated with the DI2KG dataset stem
+cernment without prior domain knowledge. For instance, within the                         from its annotation process, as human annotators, when faced with
+Camera category, there are three distinct types of resolution: ‘‘im-                      a vast number of domain-specific tables, are unlikely to conduct a
+age resolution’’, ‘‘video resolution’’, and ‘‘sensor resolution’’ (often                  detailed inspection and judgment for each potential correspondence.
+indicated in Megapixels). They all pertain to resolution and share                        Dataset creators may have resorted to automated methods for selection
+similar data formats and values, represented either by dimensions or                      and preprocessing, yet the dataset currently lacks a detailed public
+pixel count. Their close resemblance presents significant challenges for                  disclosure of the annotation process and guidelines. Unfortunately,
+match prediction based on column names or values alone, highlighting                      although the Monitor and Camera datasets are significant challenges
+the inherent limitations of such an approach. On the other hand, issues                   in the field of SM, whether the reasons for poor SM performance stem
+inherent to the DI2KG dataset itself, particularly concerning the me-                     from dataset quality issues or not is still unclear.
+diated schema with instances of incorrect or incomplete matches, may                          We also conducted an experiment on WikiData to assess the ro-
+contribute to the poor performance. Taking resolution as an illustrative                  bustness of various value-based methods to changes in row count. For
+
+                                                                                     10
+Y. Zhang et al.                                                                                                                                Information Systems 133 (2025) 102570
+
+       Table 6                                                                                         set (referenced in Table 6). Additionally, we applied TPE to refine the
+       The group of hyperparameters employed in the Tree-structured Parzen
+                                                                                                       hyperparameters of our baseline models, aligning with the configura-
+       Estimator search.
+                                                                                                       tions from Valentine research [2] to improve result quality. While the
+         Hyperparameter                             Group
+                                                                                                       previously reported outcomes were obtained using a uniform config-
+         learning_rate                              [0.1, 0.08, 0.05, 0.03]
+                                                                                                       uration, fine-tuning the parameters for specific tasks has significantly
+         max_depth                                  [3, 4, 5, 6, 7, 8, 9, 10]
+         num_round                                  [100, 200, 300, 400, 500, 600, 700]
+                                                                                                       improved the results.
+
+                                                                                                       5.5. Ablation studies
+       Table 7
+       Evaluating the performance of various sentence embedding models using
+       the WikiData dataset.
+                                                                                                           In the ablation study, our goal is to examine how gradient boosting
+         Model                       Precision       Recall        F1           AUC
+                                                                                                       methods and sentence embedding technologies affect the performance
+                                                                                                       of SM.
+         Multilingual USE            83.83           92.08         87.16        99.55
+         Multilingual MiniLM         82.64           98.75         89.32        99.70
+         Multilingual MPNet          84.72           100.00        91.39        99.53                  5.5.1. The influence of the sentence embedding model
+                                                                                                           We investigated the influence of various sentence embedding meth-
+                                                                                                       ods on our SM technique, comparing three pre-trained language mod-
+Table 8
+Evaluating the performance of various machine learning models using the WikiData
+                                                                                                       els: Sentence Encoder [74], MiniLM [75], MPNet [70]. After applying
+dataset.                                                                                               knowledge distillation and training from the [69] research team, we
+ Model                   Precision               Recall              F1                   AUC          deployed the multilingual iterations of the models, with the findings
+ GaussianNB              72.38                   64.17               66.08                91.49
+                                                                                                       detailed in Table 7. MPNet outshone other multilingual embeddings,
+ MLP                     84.38                   93.13               87.71                99.54        likely because of its sophisticated architecture that merges features of
+ LightGBM                84.38                   95.63               89.09                99.44        both Masked and Permuted Language Models. Hence, MPNet was the
+ XGBoost                 84.72                   100.00              91.39                99.53        chosen model for incorporation into SMUTF.
+
+                                                                                                       5.5.2. The influence of the machine learning classification model
+each sampled table from WikiData, we varied the row count from                                             The comparative evaluation of machine learning models on the
+10 to 4000 and reran our pattern-matching experiment. As shown                                         WikiData dataset in Table 8 reveals XGBoost as the frontrunner, deliv-
+in Fig. 5, the performance of the three methods, Jaccard-Levenshtein                                   ering the highest precision and recall, which implies the best F1 score.
+method, distribution-based approach, and EmbDI, significantly deteri-                                  Notably, MLP with the highest AUC and LightGBM exhibit competitive
+orated when the row count was reduced to less than 100, indicating less                                precision. However, MLP falls short for the recall and F1 score. These
+robustness to row count variations. COMA-Instance also demonstrated                                    results highlight XGBoost’s exceptional ability to accurately predict
+satisfactory and stable results; however, in the majority of F1 scores                                 relevant columns, positioning it as the optimal model for this dataset.
+and across all AUC metrics, SMUTF remained more robust than COMA-
+Instance. In experiments with over 1000 rows, SMUTF’s performance in                                   5.5.3. The influence of feature components
+terms of F1 scores exhibited some fluctuations. This occurred because                                      Table 9 provides an analysis focusing on the effect of different com-
+SMUTF, in its most vital part of column values’ deep embedding, calcu-                                 ponents of SMUTF on SM performance, as evaluated on the WikiData
+lates only a random selection of 20 values per column. Consequently, a                                 dataset. In particular, we considered two main categories of features:
+substantial increase in row count only affects other rule-based features.                              Column Name Features and Value Features, both of which were eval-
+The observed fluctuations are due to the randomness inherent in the                                    uated using rule-based methods and embedding models. Additionally,
+row sampling process within the experiments.                                                           we examined the influence of our novel HXL-style tagging system.
+    Compared to other benchmarks, similarity flooding has relatively                                       In the results, our observations indicate that the ablation of any
+high AUC scores over all datasets, and this indicates its good prob-                                   component within SMUTF precipitates a decline in its efficacy, signi-
+abilistic capture of all matched pairs over non-matched pairs. The                                     fying the contributory importance of each feature. The most significant
+basic goal of similarity flooding is to compute the inter-node similarity                              impact arises from the removal of the Deep Embedding component
+between two graphs of database schema. Its core similarity propagation                                 within the Value Features category, with the F1 score plummeting
+mechanism, where columns of two distinct graphs are similar when                                       to a mere 67.32. This substantial decrease underscores the criticality
+their adjacent columns are similar, helps the algorithm efficiently gain                               of value-based methods in SM and the insufficiency of relying solely
+a global sense over all columns. Such a general focus may not result                                   on rule-based features for comprehensive value comparison. On the
+in a good F1 since the threshold value is hard to be chosen, but its                                   contrary, the component with the minimal influence is the Data Type
+AUC score that measures its general pair prediction capability is more
+                                                                                                       Features, also within the Value Features category. The exclusion of
+impressive than others.
+                                                                                                       this component results in a marginal F1 score reduction of 1.32, and
+    In a nutshell, our hybrid model that uses generative tags consistently
+                                                                                                       intriguingly, the AUC exhibits a slight increase. This phenomenon can
+outperformed traditional approaches in schema matching (SM) across
+                                                                                                       be primarily attributed to the relatively straightforward and superficial
+various scenarios, surpassing schema-based methods by not relying
+                                                                                                       nature of data type judgments, which can be inferred through other
+solely on the linguistic similarity of names. Leveraging a pre-trained
+                                                                                                       rule-based and deep embedding features, as well as HXL-style tagging.
+language model (PLM) encoder, our model automates textual similarity
+calculations without manually labeled tags. It outshines value-based
+methods by including schema information, making it more effective                                      6. Conclusion and future work
+for schemas with fewer values in columns. The combination of schema
+and value features in our model strikes a balance, leading to superior                                     We introduced SMUTF, a new method for SM in tabular data,
+performance in nearly all benchmark comparisons, as evidenced in                                       which discerns dataset relationships through a composite strategy:
+Table 5.                                                                                               creating HXL-style tags, rule-based feature extraction, deep embedding
+                                                                                                       similarity, and XGBoost for similarity score prediction. This multi-
+5.4. Hyperparameter tuning                                                                             faceted approach improves adaptability and schema alignment using
+                                                                                                       a pre-trained model. Additionally, we presented the HDXSM Dataset, a
+   We utilized the Tree Parzen Estimators (TPE) [73] method to opti-                                   substantial real-world SM dataset with 204 table pairs from the Human-
+mize the hyperparameters of the XGBoost classifier from our predefined                                 itarian Data Exchange. Our evaluations against six benchmark methods
+
+                                                                                                  11
+Y. Zhang et al.                                                                                                                           Information Systems 133 (2025) 102570
+
+Table 9
+Ablation studies on the components of SMUTF, which the dataset is WikiData and Camera. ‘‘Tag’’ means HXL-style Tag.
+ Column Name Features              Value Features                                                                                    Wikidata                 Camera
+                                                                                                                 HXL-style Tag
+ Rule-based       Embedding        Data Type        Length     Numerical      Character        Embedding                             F1           AUC         F1          AUC
+                  ✓                ✓                ✓          ✓              ✓                ✓                 ✓                   83.28        97.97       49.07       92.51
+ ✓                                 ✓                ✓          ✓              ✓                ✓                 ✓                   88.42        99.52       37.65       87.60
+ ✓                ✓                                 ✓          ✓              ✓                ✓                 ✓                   90.07        99.86       39.95       92.32
+ ✓                ✓                ✓                           ✓              ✓                ✓                 ✓                   88.76        99.52       51.32       93.13
+ ✓                ✓                ✓                ✓                         ✓                ✓                 ✓                   84.99        99.50       41.78       93.65
+ ✓                ✓                ✓                ✓          ✓                               ✓                 ✓                   78.57        97.66       38.3        87.99
+ ✓                ✓                ✓                ✓          ✓              ✓                                  ✓                   67.32        94.52       36.78       88.12
+ ✓                ✓                ✓                ✓          ✓              ✓                ✓                                     85.47        98.78       49.8        92.08
+ ✓                ✓                ✓                ✓          ✓              ✓                ✓                 ✓                   91.39        99.53       52.4        91.32
+
+
+
+showed that SMUTF has superior performance. Ablation studies con-                         References
+firmed the significant impact of each component on our method’s
+effectiveness, particularly the value features.                                            [1] A. Doan, A. Halevy, Z. Ives, Principles of Data Integration, Elsevier, 2012.
+                                                                                           [2] C. Koutras, G. Siachamis, A. Ionescu, K. Psarakis, J. Brons, M. Fragkoulis, C.
+    While SMUTF has demonstrated its strength as a system in SM                                Lofi, A. Bonifati, A. Katsifodimos, Valentine: Evaluating matching techniques
+tasks, we acknowledge that there are still many opportunities for                              for dataset discovery, in: 2021 IEEE 37th International Conference on Data
+improvement in the future work:                                                                Engineering, ICDE, 2020, pp. 468–479.
+                                                                                           [3] J. Madhavan, P.A. Bernstein, E. Rahm, Generic schema matching with cupid, in:
+                                                                                               Vldb, Vol. 1, 2001, pp. 49–58.
+     1. Improving Generative Tagging: Our novel introduction of genera-
+                                                                                           [4] S. Melnik, H. Garcia-Molina, E. Rahm, Similarity flooding: A versatile graph
+        tive tagging, inspired by the Humanitarian Exchange Language                           matching algorithm and its application to schema matching, in: Proceedings 18th
+        (HXL), proved beneficial to the SM process. We intend to further                       International Conference on Data Engineering, IEEE, 2002, pp. 117–128.
+        refine the tagging process by investigating more complex and dy-                   [5] H.H. Do, E. Rahm, COMA - A system for flexible combination of schema matching
+                                                                                               approaches, in: Very Large Data Bases Conference, 2002.
+        namic tagging mechanisms that can better capture the semantics
+                                                                                           [6] M. Zhang, M. Hadjieleftheriou, B.C. Ooi, C.M. Procopiuc, D. Srivastava, Au-
+        of columns in the data.                                                                tomatic discovery of attributes in relational databases, in: ACM SIGMOD
+     2. Multi-modal SM: SMUTF currently focuses on text-based tabular                          Conference, 2011.
+        data. However, as we move towards increasingly complex data                        [7] L. Traeger, A. Behrend, G. Karabatis, Collective scoping: Streamlining entity sets
+                                                                                               towards efficient and effective entity linkages, SN Comput. Sci. 6 (3) (2025)
+        environments, multi-modal data such as images and videos are
+                                                                                               1–15.
+        becoming more prevalent. Extending SMUTF to handle multi-                          [8] M.P. Miazga, D. Abitz, M. Täschner, E. Rahm, Automated configuration
+        modal data would increase its applicability.                                           of schema matching tools: A reinforcement learning approach, in: Daten-
+     3. Leveraging Graph-based Models: Our current methodology pri-                            banksysteme FÜr Business, Technologie Und Web, BTW 2025, Gesellschaft für
+                                                                                               Informatik, Bonn, 2025, pp. 331–354.
+        marily relies on rule-based features, pretrained language mod-
+                                                                                           [9] C. Ma, S. Chakrabarti, A. Khan, B. Molnár, Knowledge graph-based retrieval-
+        els and machine learning model. However, schemas can nat-                              augmented generation for schema matching, 2025, arXiv preprint arXiv:2501.
+        urally be represented as graphs, which allows for the use of                           08686.
+        recent advancements in graph neural networks for SM. Explor-                      [10] N. Seedat, M. van der Schaar, Matchmaker: Schema matching with self-
+                                                                                               improving compositional LLM programs, 2025, URL https://openreview.net/
+        ing graph-based models to improve SM could be a promising
+                                                                                               forum?id=vR2MWaZ3MG.
+        direction.                                                                        [11] Y. Zhang, A. Floratou, J. Cahoon, S. Krishnan, A.C. Müller, D. Banda, F. Psallidas,
+                                                                                               J.M. Patel, Schema matching using pre-trained language models, in: ICDE, IEEE,
+                                                                                               2023.
+CRediT authorship contribution statement                                                  [12] R. Shraga, A. Gal, PoWareMatch: a quality-aware deep learning approach to
+                                                                                               improve human schema matching, ACM J. Data Inf. Qual. (JDIQ) 14 (3) (2022)
+                                                                                               1–27.
+    Yu Zhang: Writing – review & editing, Writing – original draft, Visu-                 [13] J.D.M.-W.C. Kenton, L.K. Toutanova, Bert: Pre-training of deep bidirectional
+alization, Software, Methodology, Data curation, Conceptualization. Di                         transformers for language understanding, in: Proceedings of NaacL-HLT, Vol. 1,
+Mei: Writing – review & editing, Writing – original draft, Methodology,                        Minneapolis, Minnesota, 2019, p. 2.
+                                                                                          [14] Y. Liu, M. Ott, N. Goyal, J. Du, M. Joshi, D. Chen, O. Levy, M. Lewis, L.
+Data curation, Conceptualization. Haozheng Luo: Writing – review                               Zettlemoyer, V. Stoyanov, Ro{bert}a: A robustly optimized {bert} pretraining
+& editing, Validation, Methodology, Formal analysis, Data curation,                            approach, 2020.
+Conceptualization. Chenwei Xu: Writing – review & editing, Writing                        [15] P. He, X. Liu, J. Gao, W. Chen, DEBERTA: Decoding-enhanced bert with
+                                                                                               disentangled attention, in: International Conference on Learning Representations,
+– original draft, Software, Methodology. Richard Tzong-Han Tsai:
+                                                                                               2021.
+Supervision, Project administration, Conceptualization.                                   [16] L. Ouyang, J. Wu, X. Jiang, D. Almeida, C. Wainwright, P. Mishkin, C. Zhang, S.
+                                                                                               Agarwal, K. Slama, A. Ray, et al., Training language models to follow instructions
+                                                                                               with human feedback, Adv. Neural Inf. Process. Syst. 35 (2022) 27730–27744.
+Declaration of competing interest                                                         [17] T. Chen, C. Guestrin, Xgboost: A scalable tree boosting system, in: Proceedings
+                                                                                               of the 22nd Acm Sigkdd International Conference on Knowledge Discovery and
+                                                                                               Data Mining, 2016, pp. 785–794.
+    The authors declare that they have no known competing finan-                          [18] J. Tu, J. Fan, N. Tang, P. Wang, G. Li, X. Du, X. Jia, S. Gao, Unicorn: A unified
+cial interests or personal relationships that could have appeared to                           multi-tasking model for supporting matching tasks in data integration, Proc. ACM
+influence the work reported in this paper.                                                     Manag. Data 1 (1) (2023) http://dx.doi.org/10.1145/3588938.
+                                                                                          [19] C. Keßler, C. Hendrix, The humanitarian exchange language: Coordinating
+                                                                                               disaster response with semantic web technologies, Semant. Web 6 (2015) 5–21.
+Data availability                                                                         [20] R. Shraga, HumanAL: Calibrating human matching beyond a single task, in:
+                                                                                               Proceedings of the Workshop on Human-in-the-Loop Data Analytics, 2022, pp.
+                                                                                               1–8.
+    https://github.com/fireindark707/Python-Schema-Matching/tree/h                        [21] R.C. Fernandez, E. Mansour, A.A. Qahtan, A. Elmagarmid, I. Ilyas, S. Madden,
+                                                                                               M. Ouzzani, M. Stonebraker, N. Tang, Seeping semantics: Linking datasets
+xl_tag.
+                                                                                               using word embeddings for data discovery, in: 2018 IEEE 34th International
+                                                                                               Conference on Data Engineering, ICDE, IEEE, 2018, pp. 989–1000.
+
+
+                                                                                   12
+Y. Zhang et al.                                                                                                                                  Information Systems 133 (2025) 102570
+
+
+[22] J. Madhavan, P.A. Bernstein, A. Doan, A. Halevy, Corpus-based schema matching,              [44] M. Hulsebos, P. Groth, Ç. Demiralp, AdaTyper: Adaptive semantic column type
+     in: 21st International Conference on Data Engineering, ICDE’05, IEEE, 2005, pp.                  detection, 2023, arXiv preprint arXiv:2311.13806.
+     57–68.                                                                                      [45] M. Hulsebos, K. Hu, M. Bakker, E. Zgraggen, A. Satyanarayan, T. Kraska, Ç.
+[23] R. Shraga, A. Gal, H. Roitman, Adnev: Cross-domain schema matching using deep                    Demiralp, C. Hidalgo, Sherlock: A deep learning approach to semantic data type
+     similarity matrix adjustment and evaluation, Proc. VLDB Endow. 13 (9) (2020)                     detection, in: Proceedings of the 25th ACM SIGKDD International Conference on
+     1401–1415.                                                                                       Knowledge Discovery & Data Mining, 2019, pp. 1500–1508.
+[24] Y. Li, J. Li, Y. Suhara, A. Doan, W.-C. Tan, Deep entity matching with pre-trained          [46] D. Zhang, M. Hulsebos, Y. Suhara, Ç. Demiralp, J. Li, W.-C. Tan, Sato: contextual
+     language models, Proc. VLDB Endow. 14 (1) (2020) 50–60, http://dx.doi.org/                       semantic type detection in tables, Proc. VLDB Endow. 13 (12) (2020) 1835–1848,
+     10.14778/3421424.3421431.                                                                        http://dx.doi.org/10.14778/3407790.3407793.
+[25] J. Zhang, B. Shin, J.D. Choi, J.C. Ho, SMAT: An attention-based deep learning               [47] X. Deng, H. Sun, A. Lees, Y. Wu, C. Yu, Turl: Table understanding through
+     solution to the automation of schema matching, in: Advances in Databases and                     representation learning, ACM SIGMOD Rec. 51 (1) (2022) 33–40.
+     Information Systems: 25th European Conference, ADBIS 2021, Tartu, Estonia,                  [48] S.Ö. Arik, T. Pfister, Tabnet: Attentive interpretable tabular learning, in: Pro-
+     August 24–26, 2021, Proceedings 25, Springer, 2021, pp. 260–274.                                 ceedings of the AAAI Conference on Artificial Intelligence, Vol. 35, No. 8, 2021,
+[26] H. Luo, R. Qin, C. Xu, G. Ye, Z. Luo, Open-ended multi-modal relational                          pp. 6679–6687.
+     reasoning for video question answering, in: 2023 32nd IEEE International                    [49] T. Nie, H. Mao, A. Liu, X. Wang, D. Shen, Y. Kou, SNMatch: An unsuper-
+     Conference on Robot and Human Interactive Communication, RO-MAN, 2023,                           vised method for column semantic-type detection based on Siamese network,
+     pp. 363–369, http://dx.doi.org/10.1109/RO-MAN57019.2023.10309342.                                Mathematics 13 (4) (2025) 607.
+[27] M. Liu, H. Luo, L. Thong, Y. Li, C. Zhang, L. Song, SciAnnotate: A tool for                 [50] Z. Huang, J. Guo, E. Wu, Transform table to database using large language
+     integrating weak labeling sources for sequence labeling, 2022, arXiv:2208.10241.                 models, Proc. VLDB Endow. ISSN 2150 (2024) 8097.
+[28] R. Qin, H. Luo, Z. Fan, Z. Ren, IBERT: Idiom cloze-style reading comprehension              [51] X. Liu, R. Wang, Y. Song, L. Kong, GRAM: Generative retrieval augmented
+     with attention, 2021, arXiv:2112.02994.                                                          matching of data schemas in the context of data security, in: Proceedings of
+[29] M. Pagliardini, P. Gupta, M. Jaggi, Unsupervised learning of sentence embeddings                 the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining,
+     using compositional n-gram features, in: M. Walker, H. Ji, A. Stent (Eds.),                      2024, pp. 5476–5486.
+     Proceedings of the 2018 Conference of the North American Chapter of the                     [52] A. Bogatu, A.A. Fernandes, N.W. Paton, N. Konstantinou, Dataset discovery in
+     Association for Computational Linguistics: Human Language Technologies, Vol-                     data lakes, in: 2020 IEEE 36th International Conference on Data Engineering,
+     ume 1 (Long Papers), Association for Computational Linguistics, New Orleans,                     ICDE, IEEE, 2020, pp. 709–720.
+     Louisiana, 2018, pp. 528–540, http://dx.doi.org/10.18653/v1/N18-1049.                       [53] O. Lehmberg, C. Bizer, Stitching web tables for improving matching quality, Proc.
+[30] R. Kiros, Y. Zhu, R.R. Salakhutdinov, R. Zemel, R. Urtasun, A. Torralba, S. Fidler,              VLDB Endow. 10 (11) (2017) 1502–1513.
+     Skip-thought vectors, Adv. Neural Inf. Process. Syst. 28 (2015).                            [54] M. Yakout, K. Ganjam, K. Chakrabarti, S. Chaudhuri, Infogather: entity aug-
+[31] N. Reimers, I. Gurevych, Sentence-BERT: Sentence embeddings using Siamese                        mentation and attribute discovery by holistic matching with web tables, in:
+     BERT-networks, in: Conference on Empirical Methods in Natural Language                           Proceedings of the 2012 ACM SIGMOD International Conference on Management
+     Processing, 2019.                                                                                of Data, 2012, pp. 97–108.
+[32] F. Feng, Y. Yang, D. Cer, N. Arivazhagan, W. Wang, Language-agnostic BERT sen-              [55] F. Nargesian, E. Zhu, K.Q. Pu, R.J. Miller, Table union search on open data,
+     tence embedding, in: S. Muresan, P. Nakov, A. Villavicencio (Eds.), Proceedings                  Proc. VLDB Endow. 11 (7) (2018) 813–825.
+     of the 60th Annual Meeting of the Association for Computational Linguistics                 [56] R.C. Fernandez, Z. Abedjan, F. Koko, G. Yuan, S. Madden, M. Stonebraker,
+     (Volume 1: Long Papers), Association for Computational Linguistics, Dublin,                      Aurum: A data discovery system, in: 2018 IEEE 34th International Conference
+     Ireland, 2022, pp. 878–891, http://dx.doi.org/10.18653/v1/2022.acl-long.62.                      on Data Engineering, ICDE, IEEE, 2018, pp. 1001–1012.
+[33] D. Cer, Y. Yang, S.-y. Kong, N. Hua, N. Limtiaco, R.S. John, N. Constant,                   [57] C. Keßler, C. Hendrix, The Humanitarian eXchange Language: Coordinating
+     M. Guajardo-Cespedes, S. Yuan, C. Tar, et al., Universal sentence encoder for                    disaster response with semantic web technologies, Semant. Web 6 (1) (2015)
+     english, in: Proceedings of the 2018 Conference on Empirical Methods in Natural                  5–21.
+     Language Processing: System Demonstrations, 2018, pp. 169–174.                              [58] OpenAI, GPT-4 technical report, 2023, arXiv:2303.08774.
+[34] A. Vaswani, Attention is all you need, Adv. Neural Inf. Process. Syst. (2017).              [59] V. Sanh, A. Webson, C. Raffel, S. Bach, L. Sutawika, Z. Alyafeai, A. Chaffin, A.
+[35] Z. Pan, H. Luo, M. Li, H. Liu, Chain-of-action: Faithful and multimodal question                 Stiegler, A. Raja, M. Dey, M.S. Bari, C. Xu, U. Thakker, S.S. Sharma, E. Szczechla,
+     answering through large language models, in: The Thirteenth International                        T. Kim, G. Chhablani, N. Nayak, D. Datta, J. Chang, M.T.-J. Jiang, H. Wang, M.
+     Conference on Learning Representations, 2025, URL https://openreview.net/                        Manica, S. Shen, Z.X. Yong, H. Pandey, R. Bawden, T. Wang, T. Neeraj, J. Rozen,
+     forum?id=1BdPHbuimc.                                                                             A. Sharma, A. Santilli, T. Fevry, J.A. Fries, R. Teehan, T.L. Scao, S. Biderman,
+[36] Y. Sui, M. Zhou, M. Zhou, S. Han, D. Zhang, Table meets llm: Can large language                  L. Gao, T. Wolf, A.M. Rush, Multitask prompted training enables zero-shot task
+     models understand structured table data? a benchmark and empirical study, in:                    generalization, in: International Conference on Learning Representations, 2022.
+     Proceedings of the 17th ACM International Conference on Web Search and Data                 [60] S. Min, X. Lyu, A. Holtzman, M. Artetxe, M. Lewis, H. Hajishirzi, L. Zettlemoyer,
+     Mining, 2024, pp. 645–654.                                                                       Rethinking the role of demonstrations: What makes in-context learning work? in:
+[37] C. Xu, Y.-C. Huang, J.Y.-C. Hu, W. Li, A. Gilani, H.-S. Goan, H. Liu, BiSHop:                    EMNLP, 2022.
+     Bi-directional cellular learning for tabular data with generalized sparse modern            [61] N. Muennighoff, T. Wang, L. Sutawika, A. Roberts, S. Biderman, T. Le Scao,
+     Hopfield model, in: Forty-First International Conference on Machine Learning,                    M.S. Bari, S. Shen, Z.X. Yong, H. Schoelkopf, X. Tang, D. Radev, A.F. Aji, K.
+     2024.                                                                                            Almubarak, S. Albanie, Z. Alyafeai, A. Webson, E. Raff, C. Raffel, Crosslingual
+[38] P. Li, Y. He, D. Yashar, W. Cui, S. Ge, H. Zhang, D. Rifinski Fainman, D. Zhang,                 generalization through multitask finetuning, in: A. Rogers, J. Boyd-Graber, N.
+     S. Chaudhuri, Table-GPT: Table fine-tuned GPT for diverse table tasks, Proc.                     Okazaki (Eds.), Proceedings of the 61st Annual Meeting of the Association for
+     ACM Manag. Data 2 (3) (2024) http://dx.doi.org/10.1145/3654979.                                  Computational Linguistics (Volume 1: Long Papers), Association for Computa-
+[39] Z. Pan, H. Luo, M. Li, H. Liu, Conv-coa: Improving open-domain question                          tional Linguistics, Toronto, Canada, 2023, pp. 15991–16111, http://dx.doi.org/
+     answering in large language models via conversational chain-of-action, 2024,                     10.18653/v1/2023.acl-long.891.
+     arXiv preprint arXiv:2405.17822.                                                            [62] E.J. Hu, Y. Shen, P. Wallis, Z. Allen-Zhu, Y. Li, S. Wang, L. Wang, W. Chen, LoRA:
+[40] T. Brown, B. Mann, N. Ryder, M. Subbiah, J.D. Kaplan, P. Dhariwal, A.                            Low-rank adaptation of large language models, in: International Conference on
+     Neelakantan, P. Shyam, G. Sastry, A. Askell, S. Agarwal, A. Herbert-Voss, G.                     Learning Representations, 2022.
+     Krueger, T. Henighan, R. Child, A. Ramesh, D. Ziegler, J. Wu, C. Winter, C.                 [63] T. Sahay, A. Mehta, S. Jadon, Schema matching using machine learning, in:
+     Hesse, M. Chen, E. Sigler, M. Litwin, S. Gray, B. Chess, J. Clark, C. Berner, S.                 2020 7th International Conference on Signal Processing and Integrated Networks,
+     McCandlish, A. Radford, I. Sutskever, D. Amodei, Language models are few-shot                    SPIN, IEEE, 2020, pp. 359–366.
+     learners, in: H. Larochelle, M. Ranzato, R. Hadsell, M. Balcan, H. Lin (Eds.),              [64] J. Berlin, A. Motro, Database schema matching using machine learning with
+     Advances in Neural Information Processing Systems, Vol. 33, Curran Associates,                   feature selection, in: Advanced Information Systems Engineering: 14th Interna-
+     Inc., 2020, pp. 1877–1901.                                                                       tional Conference, CAiSE 2002 Toronto, Canada, May 27–31, 2002 Proceedings
+[41] C. Raffel, N. Shazeer, A. Roberts, K. Lee, S. Narang, M. Matena, Y. Zhou, W.                     14, Springer, 2002, pp. 452–466.
+     Li, P.J. Liu, Exploring the limits of transfer learning with a unified text-to-text         [65] K. Papineni, S. Roukos, T. Ward, W.-J. Zhu, Bleu: a method for automatic
+     transformer, J. Mach. Learn. Res. 21 (140) (2020) 1–67.                                          evaluation of machine translation, in: Proceedings of the 40th Annual Meeting
+[42] H. Touvron, T. Lavril, G. Izacard, X. Martinet, M.-A. Lachaux, T. Lacroix, B.                    of the Association for Computational Linguistics, 2002, pp. 311–318.
+     Rozière, N. Goyal, E. Hambro, F. Azhar, A. Rodriguez, A. Joulin, E. Grave, G.               [66] V.I. Levenshtein, et al., Binary codes capable of correcting deletions, insertions,
+     Lample, LLaMA: Open and efficient foundation language models, 2023, arXiv:                       and reversals, in: Soviet Physics Doklady, Vol. 10, No. 8, Soviet Union, 1966,
+     2302.13971.                                                                                      pp. 707–710.
+[43] S. Zhang, S. Roller, N. Goyal, M. Artetxe, M. Chen, S. Chen, C. Dewan, M. Diab,             [67] V.C. Mawardi, F. Augusfian, J. Pragantha, S. Bressan, Spelling correction applica-
+     X. Li, X.V. Lin, T. Mihaylov, M. Ott, S. Shleifer, K. Shuster, D. Simig, P.S. Koura,             tion with damerau-levenshtein distance to help teachers examine typographical
+     A. Sridhar, T. Wang, L. Zettlemoyer, OPT: Open pre-trained transformer language                  error in exam test scripts, in: E3S Web of Conferences, Vol. 188, EDP Sciences,
+     models, 2022, arXiv:2205.01068.                                                                  2020, p. 00027.
+
+
+                                                                                            13
+Y. Zhang et al.                                                                                                                               Information Systems 133 (2025) 102570
+
+
+[68] A.R. Lahitani, A.E. Permanasari, N.A. Setiawan, Cosine similarity to determine           [72] D. Obraczka, A. Saeedi, E. Rahm, Knowledge graph completion with FAMER, in:
+     similarity measure: Study case in online essay assessment, in: 2016 4th In-                   Proc. DI2KG, 2019.
+     ternational Conference on Cyber and IT Service Management, 2016, pp. 1–6,                [73] J. Bergstra, R. Bardenet, Y. Bengio, B. Kégl, Algorithms for hyper-parameter
+     http://dx.doi.org/10.1109/CITSM.2016.7577578.                                                 optimization, Adv. Neural Inf. Process. Syst. 24 (2011).
+[69] N. Reimers, I. Gurevych, Making monolingual sentence embeddings multilin-                [74] Y. Yang, D. Cer, A. Ahmad, M. Guo, J. Law, N. Constant, G. Hernandez Abrego, S.
+     gual using knowledge distillation, in: Proceedings of the 2020 Conference on                  Yuan, C. Tar, Y.-h. Sung, B. Strope, R. Kurzweil, Multilingual universal sentence
+     Empirical Methods in Natural Language Processing, EMNLP, Association for                      encoder for semantic retrieval, in: A. Celikyilmaz, T.-H. Wen (Eds.), Proceedings
+     Computational Linguistics, Online, 2020, pp. 4512–4525, http://dx.doi.org/10.                 of the 58th Annual Meeting of the Association for Computational Linguistics:
+     18653/v1/2020.emnlp-main.365.                                                                 System Demonstrations, Association for Computational Linguistics, Online, 2020,
+[70] K. Song, X. Tan, T. Qin, J. Lu, T.-Y. Liu, Mpnet: Masked and permuted pre-                    pp. 87–94, http://dx.doi.org/10.18653/v1/2020.acl-demos.12.
+     training for language understanding, Adv. Neural Inf. Process. Syst. 33 (2020)           [75] W. Wang, F. Wei, L. Dong, H. Bao, N. Yang, M. Zhou, Minilm: Deep self-attention
+     16857–16867.                                                                                  distillation for task-agnostic compression of pre-trained transformers, Adv. Neural
+[71] R. Cappuzzo, P. Papotti, S. Thirumuruganathan, Creating embeddings of het-                    Inf. Process. Syst. 33 (2020) 5776–5788.
+     erogeneous relational datasets for data integration tasks, in: Proceedings of the
+     2020 ACM SIGMOD International Conference on Management of Data, 2020, pp.
+     1335–1349.
+
+
+
+
+                                                                                         14
+

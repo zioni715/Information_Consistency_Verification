@@ -1,0 +1,20 @@
+{
+  "status": "passed_offline_no_api_calls",
+  "checks": [
+    {
+      "job": "d01_s002",
+      "accepted_target_count": 9,
+      "first_target": "D23"
+    },
+    {
+      "job": "d02_s001",
+      "accepted_target_count": 37,
+      "first_target": "B4"
+    },
+    {
+      "job": "d02_s002",
+      "accepted_target_count": 161,
+      "first_target": "A6"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{"item_id": "item_00001", "decision": "included", "reason": "explicit_earthwork_operation", "operations": ["fill"]}
+{"item_id": "item_00002", "decision": "included", "reason": "explicit_earthwork_operation", "operations": ["fill"]}
+{"item_id": "item_00003", "decision": "review", "reason": "earthwork_context_only_not_sufficient", "operations": []}
+{"item_id": "item_00004", "decision": "included", "reason": "explicit_earthwork_operation", "operations": ["excavation"]}
+{"item_id": "item_00005", "decision": "excluded", "reason": "explicit_building_work", "operations": []}
+{"item_id": "item_00006", "decision": "included", "reason": "explicit_earthwork_operation", "operations": ["backfill", "compaction"]}
+{"item_id": "item_00007", "decision": "excluded", "reason": "explicit_building_work", "operations": []}
+{"item_id": "item_00008", "decision": "included", "reason": "explicit_earthwork_operation", "operations": ["surplus"]}
+{"item_id": "item_00009", "decision": "included", "reason": "explicit_earthwork_operation", "operations": ["fill"]}
+{"item_id": "item_00010", "decision": "review", "reason": "earthwork_context_only_not_sufficient", "operations": []}
+{"item_id": "item_00011", "decision": "review", "reason": "earthwork_context_only_not_sufficient", "operations": []}
+{"item_id": "item_00012", "decision": "review", "reason": "earthwork_context_only_not_sufficient", "operations": []}
+{"item_id": "item_00013", "decision": "review", "reason": "earthwork_context_only_not_sufficient", "operations": []}
+{"item_id": "item_00014", "decision": "review", "reason": "earthwork_context_only_not_sufficient", "operations": []}
+{"item_id": "item_00015", "decision": "review", "reason": "earthwork_context_only_not_sufficient", "operations": []}
+{"item_id": "item_00016", "decision": "review", "reason": "earthwork_context_only_not_sufficient", "operations": []}
+{"item_id": "item_00017", "decision": "review", "reason": "earthwork_context_only_not_sufficient", "operations": []}
+{"item_id": "item_00018", "decision": "review", "reason": "earthwork_context_only_not_sufficient", "operations": []}
+{"item_id": "item_00019", "decision": "review", "reason": "earthwork_context_only_not_sufficient", "operations": []}
+{"item_id": "item_00020", "decision": "review", "reason": "earthwork_context_only_not_sufficient", "operations": []}
+{"item_id": "item_00021", "decision": "review", "reason": "earthwork_context_only_not_sufficient", "operations": []}
+{"item_id": "item_00022", "decision": "excluded", "reason": "explicit_building_work", "operations": []}

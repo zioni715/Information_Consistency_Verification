@@ -1,0 +1,1 @@
+{"evidence_ids": ["item_00008__D34", "item_00022__H10"], "grounding_review": "not_independently_reviewed", "label": "non_correspondence", "reason": "왼쪽 항목은 '사토(토사)'로 토공사 범위 내 일반 토사 작업이며, 오른쪽 항목은 '건축터파기 기계100%'로 특정 터파기 작업임. 작업 범위와 공종명이 다름.", "status": "valid"}

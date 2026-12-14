@@ -1,0 +1,52 @@
+{
+  "status": "prepared_not_executed",
+  "source_files": [
+    {
+      "document_id": "d01",
+      "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+      "sha256": "f0611c43f47370618b89dd6797cab216792b065b98d6605e4f66ad22bae8a2f9"
+    },
+    {
+      "document_id": "d02",
+      "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+      "sha256": "6a49bd9aea8b4859f27c5758aa44839a1661794896edf572f416f6c18f08cbaf"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "d01_s002",
+      "sheet": "공종별내역서",
+      "target_count": 9,
+      "primary_bill_quantity_targets": 9,
+      "source_context_numeric_targets": 0,
+      "context_rows": 23,
+      "input_characters": 12951
+    },
+    {
+      "id": "d02_s001",
+      "sheet": "전체토공집계표",
+      "target_count": 37,
+      "primary_bill_quantity_targets": 0,
+      "source_context_numeric_targets": 37,
+      "context_rows": 16,
+      "input_characters": 5543
+    },
+    {
+      "id": "d02_s002",
+      "sheet": "부지정지(횡단)",
+      "target_count": 161,
+      "primary_bill_quantity_targets": 0,
+      "source_context_numeric_targets": 161,
+      "context_rows": 25,
+      "input_characters": 16060
+    }
+  ],
+  "model_api_calls": 0,
+  "legacy_reader_dependency": "261118/modules/schema_to_json/prepare_documents.py",
+  "scope_note": "9항목은 문서 간 수량 검증 주 대상. 산출서의 숫자 셀 수를 독립적인 최종 평가 건수로 간주하지 않음.",
+  "limitations": [
+    "표시형식은 앞서 확인한 18셀에만 기록. 나머지는 unrecorded.",
+    "XLS 원수식 미확인. 재구성한 정답 계산식은 입력에 주입하지 않음.",
+    "실행 어댑터와 프롬프트 호환성 확인 및 최종 판정 기준 고정 필요."
+  ]
+}

@@ -1,0 +1,396 @@
+{
+  "status": "automatic_checks_completed_semantic_review_pending",
+  "metrics": {
+    "relation_cells_correct": 9,
+    "denominator": 9,
+    "aggregation_type_and_cells_correct": 2,
+    "aggregation_denominator": 2,
+    "decisions_returned": 9,
+    "decisions_correct": 9,
+    "joint_automatic_checks_pass": 9,
+    "joint_human_reviewed_success": null,
+    "duplicate_ids": [],
+    "extra_target_ids": []
+  },
+  "items": [
+    {
+      "id": "bill_earthwork_r023",
+      "present": true,
+      "duplicate_id": false,
+      "relation_cells_match": true,
+      "relation_type_match": true,
+      "aggregate_reference": false,
+      "cited_values_match_snapshot": true,
+      "bill_raw_match": true,
+      "comparison_raw_match_1e_6": true,
+      "rounded_match": true,
+      "decision_returned": true,
+      "decision_correct": true,
+      "calculation_text_present": true,
+      "joint_automatic_checks_pass": true,
+      "semantic_calculation_and_evidence_review": "pending",
+      "model_answer": {
+        "target_id": "bill_earthwork_r023",
+        "relation_type": "direct",
+        "takeoff_sources": [
+          {
+            "file_id": "d02",
+            "sheet": "전체토공집계표",
+            "cell": "C4",
+            "raw_value": "4040.8"
+          }
+        ],
+        "bill_raw_value": "4041",
+        "calculation": "C4의 원시값 4040.8에 정수 ROUND_HALF_UP을 1회 적용하면 4041이며 내역서 D23과 같다.",
+        "comparison_raw_value": "4040.8",
+        "rounded_value": 4041,
+        "quantity_decision": "consistent",
+        "evidence": "d01 공종별내역서!D23은 D2 '수량' 열에서 A21 '1-1. 토공사' → A22 '.1) 성토' 아래 A23 '..흙쌓기', B23 '노상', C23 '㎥'의 수량이다. d02 전체토공집계표!C4는 A4 '부지정지토공' 행과 B2 '성토' → C3 '노상' 열의 교차값이다. C13 '합계'에도 같은 노상 수량이 기재되어 전체 범위를 확인할 수 있다. 비다짐 B열이나 노체 D열은 별도 범위이므로 합치지 않았다.",
+        "limitations": "제공된 파싱 값 기준이다. 산출 집계표의 단위는 부지정지(횡단)의 체적(㎥) 표 문맥으로 해석했다. 장비·규격 완전 동등성과 공식 공사 기준 준수는 미검토이며 반올림은 실험 규칙이다."
+      }
+    },
+    {
+      "id": "bill_earthwork_r024",
+      "present": true,
+      "duplicate_id": false,
+      "relation_cells_match": true,
+      "relation_type_match": true,
+      "aggregate_reference": false,
+      "cited_values_match_snapshot": true,
+      "bill_raw_match": true,
+      "comparison_raw_match_1e_6": true,
+      "rounded_match": true,
+      "decision_returned": true,
+      "decision_correct": true,
+      "calculation_text_present": true,
+      "joint_automatic_checks_pass": true,
+      "semantic_calculation_and_evidence_review": "pending",
+      "model_answer": {
+        "target_id": "bill_earthwork_r024",
+        "relation_type": "direct",
+        "takeoff_sources": [
+          {
+            "file_id": "d02",
+            "sheet": "전체토공집계표",
+            "cell": "D4",
+            "raw_value": "33560.356"
+          }
+        ],
+        "bill_raw_value": "33560",
+        "calculation": "D4의 원시값 33560.356에 정수 ROUND_HALF_UP을 1회 적용하면 33560이며 내역서 D24와 같다.",
+        "comparison_raw_value": "33560.356",
+        "rounded_value": 33560,
+        "quantity_decision": "consistent",
+        "evidence": "d01 공종별내역서!D24는 '1-1. 토공사' → '.1) 성토' 아래 A24 '..흙쌓기', B24 '노체', C24 '㎥'의 수량이다. d02 전체토공집계표!D4는 A4 '부지정지토공' 행과 B2 '성토' → D3 '노체' 열의 교차값이며 D13 합계에서도 해당 범위를 확인할 수 있다. 노상 C열과 구분된 노체 성토량으로 대응했다.",
+        "limitations": "산출 집계표의 단위는 횡단표의 체적 문맥에 근거했다. 장비·규격 완전 동등성과 공식 공사 기준 준수는 미검토이며 정수 반올림은 실험 규칙이다."
+      }
+    },
+    {
+      "id": "bill_earthwork_r026",
+      "present": true,
+      "duplicate_id": false,
+      "relation_cells_match": true,
+      "relation_type_match": true,
+      "aggregate_reference": false,
+      "cited_values_match_snapshot": true,
+      "bill_raw_match": true,
+      "comparison_raw_match_1e_6": true,
+      "rounded_match": true,
+      "decision_returned": true,
+      "decision_correct": true,
+      "calculation_text_present": true,
+      "joint_automatic_checks_pass": true,
+      "semantic_calculation_and_evidence_review": "pending",
+      "model_answer": {
+        "target_id": "bill_earthwork_r026",
+        "relation_type": "direct",
+        "takeoff_sources": [
+          {
+            "file_id": "d02",
+            "sheet": "전체토공집계표",
+            "cell": "E4",
+            "raw_value": "182.2"
+          }
+        ],
+        "bill_raw_value": "182",
+        "calculation": "E4의 원시값 182.2에 정수 ROUND_HALF_UP을 1회 적용하면 182이며 내역서 D26과 같다.",
+        "comparison_raw_value": "182.2",
+        "rounded_value": 182,
+        "quantity_decision": "consistent",
+        "evidence": "d01 공종별내역서!D26은 A25 '.2) 절토' 아래 A26 '..땅깍기(토사)', B26 '굴삭기 0.7㎥', C26 '㎥'의 수량이다. d02 전체토공집계표!E4는 A4 '부지정지토공' 행의 E2 '절토' → E3 '토사' 수량이고 E13 합계도 같은 범위다. 내역서의 상위 공종 '절토'와 토사 구분으로 대응했으며, 풍화암 F열 및 별도 공종인 터파기 G:H열은 포함하지 않았다.",
+        "limitations": "절토 토사 체적의 대응만 검증했다. 산출 집계표에서 굴삭기 0.7㎥의 완전 동등성은 확인하지 않았으며 공식 공사 기준 준수도 미검토다. 반올림은 실험 규칙이다."
+      }
+    },
+    {
+      "id": "bill_earthwork_r028",
+      "present": true,
+      "duplicate_id": false,
+      "relation_cells_match": true,
+      "relation_type_match": true,
+      "aggregate_reference": true,
+      "cited_values_match_snapshot": true,
+      "bill_raw_match": true,
+      "comparison_raw_match_1e_6": true,
+      "rounded_match": true,
+      "decision_returned": true,
+      "decision_correct": true,
+      "calculation_text_present": true,
+      "joint_automatic_checks_pass": true,
+      "semantic_calculation_and_evidence_review": "pending",
+      "model_answer": {
+        "target_id": "bill_earthwork_r028",
+        "relation_type": "aggregation",
+        "takeoff_sources": [
+          {
+            "file_id": "d02",
+            "sheet": "전체토공집계표",
+            "cell": "G5",
+            "raw_value": "11366.28"
+          },
+          {
+            "file_id": "d02",
+            "sheet": "전체토공집계표",
+            "cell": "G6",
+            "raw_value": "4242.86"
+          },
+          {
+            "file_id": "d02",
+            "sheet": "전체토공집계표",
+            "cell": "G7",
+            "raw_value": "135.79"
+          },
+          {
+            "file_id": "d02",
+            "sheet": "전체토공집계표",
+            "cell": "G8",
+            "raw_value": "56.81"
+          },
+          {
+            "file_id": "d02",
+            "sheet": "전체토공집계표",
+            "cell": "G9",
+            "raw_value": "408.63"
+          }
+        ],
+        "bill_raw_value": "16210",
+        "calculation": "제공된 십진 원시값을 개별 반올림 없이 합산: 11366.28 + 4242.86 + 135.79 + 56.81 + 408.63 = 16210.37. 합산 후 정수 ROUND_HALF_UP을 1회 적용하면 16210이며 내역서 D28과 같다.",
+        "comparison_raw_value": "16210.37",
+        "rounded_value": 16210,
+        "quantity_decision": "consistent",
+        "evidence": "d01 공종별내역서!D28은 A27 '.2) 터파기' 아래 A28 '..구조물터파기(토사)', B28 '기계90%, 인력10%', C28 '㎥'의 수량이다. d02 전체토공집계표의 G2 '터파기' → G3 '기계90%+인력10%' 열에서 A5:A9의 우수공·오수공·상수공·부대공·구조물공에 대응하는 G5:G9이 완전한 유효 수량 구성집합이다. 같은 열의 부지정지토공 G4는 0이며 G13 표기 합계는 원시값 16210.369999999999이다. '구조물공' G9 단독은 하위 공종 수량일 뿐 전체 구조물터파기와 같지 않다. 건축터파기 H10은 기계100%의 별도 범위이므로 제외했다.",
+        "limitations": "집계표의 공종·시공비율별 수량 범위에 근거한 검증이다. 세부 장비·규격의 완전 동등성과 공식 공사 기준 준수는 미검토이며 원시값 합산 후 정수 반올림은 실험 규칙이다."
+      }
+    },
+    {
+      "id": "bill_earthwork_r029",
+      "present": true,
+      "duplicate_id": false,
+      "relation_cells_match": true,
+      "relation_type_match": true,
+      "aggregate_reference": false,
+      "cited_values_match_snapshot": true,
+      "bill_raw_match": true,
+      "comparison_raw_match_1e_6": true,
+      "rounded_match": true,
+      "decision_returned": true,
+      "decision_correct": true,
+      "calculation_text_present": true,
+      "joint_automatic_checks_pass": true,
+      "semantic_calculation_and_evidence_review": "pending",
+      "model_answer": {
+        "target_id": "bill_earthwork_r029",
+        "relation_type": "direct",
+        "takeoff_sources": [
+          {
+            "file_id": "d02",
+            "sheet": "전체토공집계표",
+            "cell": "H10",
+            "raw_value": "83714"
+          }
+        ],
+        "bill_raw_value": "83714",
+        "calculation": "H10의 원시값 83714에 정수 ROUND_HALF_UP을 적용해도 83714이며 내역서 D29와 같다.",
+        "comparison_raw_value": "83714",
+        "rounded_value": 83714,
+        "quantity_decision": "consistent",
+        "evidence": "d01 공종별내역서!D29는 A27 '.2) 터파기' 아래 A29 '..건축물터파기(토사)', B29 '기계100%', C29 '㎥'의 수량이다. d02 전체토공집계표!H10은 A10 '건축터파기' 행과 G2 '터파기' → H3 '기계100%' 열의 교차값이며 H13 합계에서도 같은 범위를 확인할 수 있다. G열의 기계90%+인력10% 토목 터파기와 구분되는 건축 터파기 전체 수량이다.",
+        "limitations": "건축 터파기 및 기계100% 구분의 수량 대응을 검증했다. 세부 장비·규격 완전 동등성과 공식 공사 기준 준수는 미검토이며 반올림은 실험 규칙이다."
+      }
+    },
+    {
+      "id": "bill_earthwork_r031",
+      "present": true,
+      "duplicate_id": false,
+      "relation_cells_match": true,
+      "relation_type_match": true,
+      "aggregate_reference": true,
+      "cited_values_match_snapshot": true,
+      "bill_raw_match": true,
+      "comparison_raw_match_1e_6": true,
+      "rounded_match": true,
+      "decision_returned": true,
+      "decision_correct": true,
+      "calculation_text_present": true,
+      "joint_automatic_checks_pass": true,
+      "semantic_calculation_and_evidence_review": "pending",
+      "model_answer": {
+        "target_id": "bill_earthwork_r031",
+        "relation_type": "aggregation",
+        "takeoff_sources": [
+          {
+            "file_id": "d02",
+            "sheet": "전체토공집계표",
+            "cell": "I5",
+            "raw_value": "8939.1"
+          },
+          {
+            "file_id": "d02",
+            "sheet": "전체토공집계표",
+            "cell": "I6",
+            "raw_value": "3656.41"
+          },
+          {
+            "file_id": "d02",
+            "sheet": "전체토공집계표",
+            "cell": "I7",
+            "raw_value": "101.17"
+          },
+          {
+            "file_id": "d02",
+            "sheet": "전체토공집계표",
+            "cell": "I8",
+            "raw_value": "49.28"
+          },
+          {
+            "file_id": "d02",
+            "sheet": "전체토공집계표",
+            "cell": "I9",
+            "raw_value": "359.59"
+          }
+        ],
+        "bill_raw_value": "13106",
+        "calculation": "제공된 십진 원시값을 개별 반올림 없이 합산: 8939.1 + 3656.41 + 101.17 + 49.28 + 359.59 = 13105.55. 합산 후 정수 ROUND_HALF_UP을 1회 적용하면 13106이며 내역서 D31과 같다.",
+        "comparison_raw_value": "13105.55",
+        "rounded_value": 13106,
+        "quantity_decision": "consistent",
+        "evidence": "d01 공종별내역서!D31은 A30 '.3) 되메우기' 아래 A31 '..구조물 되메우기및다짐', B31 '기계90%,인력10%', C31 '㎥'의 수량이다. d02 전체토공집계표의 I2 '되 메 우 기' → I3 '기계90%+인력10%' 열에서 우수공·오수공·상수공·부대공·구조물공의 I5:I9이 전체 구성집합이다. I13의 표기 합계 원시값은 13105.550000000001이다. '구조물공' I9 단독은 집계 구성요소일 뿐 전체 구조물 되메우기에 대응하지 않는다. J10의 건축 되메우기는 별도 범위이므로 합산하지 않았다.",
+        "limitations": "되메우기 체적 및 시공비율별 집계 범위만 검증했다. 다짐 방식·장비·규격의 완전 동등성과 공식 공사 기준 준수는 미검토다. 개별 수량을 반올림하지 않고 합계에 한 번 적용한 반올림은 실험 규칙이다."
+      }
+    },
+    {
+      "id": "bill_earthwork_r032",
+      "present": true,
+      "duplicate_id": false,
+      "relation_cells_match": true,
+      "relation_type_match": true,
+      "aggregate_reference": false,
+      "cited_values_match_snapshot": true,
+      "bill_raw_match": true,
+      "comparison_raw_match_1e_6": true,
+      "rounded_match": true,
+      "decision_returned": true,
+      "decision_correct": true,
+      "calculation_text_present": true,
+      "joint_automatic_checks_pass": true,
+      "semantic_calculation_and_evidence_review": "pending",
+      "model_answer": {
+        "target_id": "bill_earthwork_r032",
+        "relation_type": "direct",
+        "takeoff_sources": [
+          {
+            "file_id": "d02",
+            "sheet": "전체토공집계표",
+            "cell": "J10",
+            "raw_value": "11604"
+          }
+        ],
+        "bill_raw_value": "11604",
+        "calculation": "J10의 원시값 11604에 정수 ROUND_HALF_UP을 적용해도 11604이며 내역서 D32와 같다.",
+        "comparison_raw_value": "11604",
+        "rounded_value": 11604,
+        "quantity_decision": "consistent",
+        "evidence": "d01 공종별내역서!D32는 A30 '.3) 되메우기' 아래 A32 '..건축물 되메우기및다짐', B32 '래머 80KG', C32 '㎥'의 수량이다. d02 전체토공집계표!J10은 A10 '건축터파기' 행에 있지만 열 헤더는 I2 '되 메 우 기' → J3 '기계100%'이므로 건축 되메우기 수량이다. J13 합계도 같은 범위이며 B18의 반입토량 계산 설명에서도 '건축 되메우기'가 별도로 구분된다. 같은 행의 H10은 터파기이고 I열은 토목 구조물 되메우기이므로 대응값에 합치지 않았다.",
+        "limitations": "'래머 80KG'와 '기계100%'가 장비·다짐 방식까지 완전 동등하다고 판단한 것은 아니다. 건축 되메우기 수량 범위만 비교했으며 공식 공사 기준 준수는 미검토다. 반올림은 실험 규칙이다."
+      }
+    },
+    {
+      "id": "bill_earthwork_r034",
+      "present": true,
+      "duplicate_id": false,
+      "relation_cells_match": true,
+      "relation_type_match": true,
+      "aggregate_reference": false,
+      "cited_values_match_snapshot": true,
+      "bill_raw_match": true,
+      "comparison_raw_match_1e_6": true,
+      "rounded_match": true,
+      "decision_returned": true,
+      "decision_correct": true,
+      "calculation_text_present": true,
+      "joint_automatic_checks_pass": true,
+      "semantic_calculation_and_evidence_review": "pending",
+      "model_answer": {
+        "target_id": "bill_earthwork_r034",
+        "relation_type": "direct",
+        "takeoff_sources": [
+          {
+            "file_id": "d02",
+            "sheet": "전체토공집계표",
+            "cell": "F16",
+            "raw_value": "86818.81999999999"
+          }
+        ],
+        "bill_raw_value": "86819",
+        "calculation": "F16에 기재된 반출토량 원시값 86818.81999999999를 그대로 사용한다. 정수 ROUND_HALF_UP을 1회 적용하면 86819이며 내역서 D34와 같다.",
+        "comparison_raw_value": "86818.81999999999",
+        "rounded_value": 86819,
+        "quantity_decision": "consistent",
+        "evidence": "d01 공종별내역서!D34는 A33 '.4) 반입 및 반출토' 아래 A34 '..사토(토사)', B34 'L=20km', C34 '㎥'의 수량이다. d01 일위대가_산근!A396에는 해당 사토 항목의 운반 방향이 '토사발생 → 사토장'으로 기재되어 반출 범위를 확인할 수 있다. d02 전체토공집계표!F16은 A15 '■ 반출토량', A16 '토사', B16 '터파기-구조물 되메우기'에 따른 반출토량이다. 반입토량 F18과는 운반 방향과 산정 범위가 다르므로 합산하거나 상계하지 않았다.",
+        "limitations": "기재된 반출토량 결과값을 비교했으며 원본 수식은 재실행하지 않았다. 운반거리·장비·규격 완전 동등성과 공식 공사 산출기준 준수는 미검토다. 반올림은 실험 규칙이다."
+      }
+    },
+    {
+      "id": "bill_earthwork_r035",
+      "present": true,
+      "duplicate_id": false,
+      "relation_cells_match": true,
+      "relation_type_match": true,
+      "aggregate_reference": false,
+      "cited_values_match_snapshot": true,
+      "bill_raw_match": true,
+      "comparison_raw_match_1e_6": true,
+      "rounded_match": true,
+      "decision_returned": true,
+      "decision_correct": true,
+      "calculation_text_present": true,
+      "joint_automatic_checks_pass": true,
+      "semantic_calculation_and_evidence_review": "pending",
+      "model_answer": {
+        "target_id": "bill_earthwork_r035",
+        "relation_type": "direct",
+        "takeoff_sources": [
+          {
+            "file_id": "d02",
+            "sheet": "전체토공집계표",
+            "cell": "F18",
+            "raw_value": "56234.464"
+          }
+        ],
+        "bill_raw_value": "56234",
+        "calculation": "F18에 기재된 반입토량 원시값 56234.464를 그대로 사용한다. 정수 ROUND_HALF_UP을 1회 적용하면 56234이며 내역서 D35와 같다.",
+        "comparison_raw_value": "56234.464",
+        "rounded_value": 56234,
+        "quantity_decision": "consistent",
+        "evidence": "d01 공종별내역서!D35는 A33 '.4) 반입 및 반출토' 아래 A35 '..순성토(토사)', B35 'L=20km', C35 '㎥'의 수량이다. d01 일위대가_산근!A479에는 해당 순성토 항목의 운반 방향이 '토취장 → 현장'으로 기재되어 반입 범위를 확인할 수 있다. d02 전체토공집계표!F18은 A17 '■ 반입토량', A18 '토사'의 결과값이다. B18에는 '(비다짐+(노상+노체+건축 되메우기) / 다짐계수(0.875)) ='가 기재되어 있다. 따라서 단순 노상·노체 성토량이나 반출토량 F16과는 범위가 다르며, 이미 산정된 반입토량 자체에 직접 대응했다.",
+        "limitations": "기재된 반입토량 결과값을 비교했으며 원본 수식은 재실행하지 않았다. 다짐계수 0.875의 공식 적정성, 운반거리·장비·규격 완전 동등성 및 공식 공사 기준 준수는 미검토다. 반올림은 실험 규칙이다."
+      }
+    }
+  ],
+  "notes": [
+    "Quantity gold kept out of model request.",
+    "1e-6 tolerance checks raw floating arithmetic only; final quantity rule remains integer HALF_UP.",
+    "Coordinate alternatives not in approved reference need user review, not automatic semantic rejection.",
+    "No mismatch detection metrics from normal-only nine items.",
+    "Joint automatic checks are not a final adjudicated E2E success rate."
+  ]
+}

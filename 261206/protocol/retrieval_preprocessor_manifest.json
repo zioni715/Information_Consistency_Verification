@@ -1,0 +1,6 @@
+{
+  "source": "261118/modules/sudowoodo/prepare_input.py",
+  "copy": "261206/modules/sudowoodo/prepare_input.py",
+  "sha256": "3fbe08e89c5f8920b9ed563109827d0f210bc5d155ab5f23665deab37b6f1917",
+  "policy": "기존 전처리 그대로; 제외된 항목도 오류 분석에 보존. 모델 학습·검색은 아직 실행하지 않음."
+}

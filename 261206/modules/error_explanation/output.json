@@ -1,0 +1,68 @@
+{
+  "summary": "전체 9개 항목에 대해 작업 의미 조건 불통과(held_different_earthwork_operation) 및 역할·단위·다중성 조건 미충족(held_numeric_role_unit_or_multiplicity) 등의 이유로 검증 결과가 모두 보류 상태입니다. XLS 스냅샷 내 원수식이 없으며, 수량 재계산이나 추가 집계 없이 제공된 증거만으로 판단한 결과입니다.",
+  "items": {
+    "item_00001": {
+      "status": "deferred",
+      "explanation": "D23 셀의 '흙쌓기(노상)' 항목은 작업 의미 조건 미통과(held_different_earthwork_operation)로 실제 작업 차이 확정 증거는 아니나 보류 처리됨.",
+      "evidence_ids": [
+        "item_00001"
+      ]
+    },
+    "item_00002": {
+      "status": "deferred",
+      "explanation": "D24 셀의 '흙쌓기(노체)' 항목은 작업 의미 조건 미통과(held_different_earthwork_operation)로 보류 처리됨.",
+      "evidence_ids": [
+        "item_00002"
+      ]
+    },
+    "item_00003": {
+      "status": "deferred",
+      "explanation": "D26 셀의 '땅깍기(토사)' 항목은 작업 의미 조건 미통과(held_different_earthwork_operation)로 보류 처리됨.",
+      "evidence_ids": [
+        "item_00003"
+      ]
+    },
+    "item_00004": {
+      "status": "deferred",
+      "explanation": "D28 셀의 '구조물터파기(토사)' 항목은 작업 의미 조건 미통과 및 역할·단위·다중성 조건 미충족으로 보류 처리됨.",
+      "evidence_ids": [
+        "item_00004"
+      ]
+    },
+    "item_00005": {
+      "status": "deferred",
+      "explanation": "D29 셀의 '건축물터파기(토사)' 항목은 작업 의미 조건 미통과 및 역할·단위·다중성 조건 미충족으로 보류 처리됨.",
+      "evidence_ids": [
+        "item_00005"
+      ]
+    },
+    "item_00006": {
+      "status": "deferred",
+      "explanation": "D31 셀의 '구조물 되메우기및다짐' 항목은 작업 의미 조건 미통과로 보류 처리됨.",
+      "evidence_ids": [
+        "item_00006"
+      ]
+    },
+    "item_00007": {
+      "status": "deferred",
+      "explanation": "D32 셀의 '건축물 되메우기및다짐' 항목은 작업 의미 조건 미통과로 보류 처리됨.",
+      "evidence_ids": [
+        "item_00007"
+      ]
+    },
+    "item_00008": {
+      "status": "deferred",
+      "explanation": "D34 셀의 '사토(토사)' 항목은 작업 의미 조건 미통과로 보류 처리됨.",
+      "evidence_ids": [
+        "item_00008"
+      ]
+    },
+    "item_00009": {
+      "status": "deferred",
+      "explanation": "D35 셀의 '순성토(토사)' 항목은 작업 의미 조건 미통과로 보류 처리됨.",
+      "evidence_ids": [
+        "item_00009"
+      ]
+    }
+  }
+}

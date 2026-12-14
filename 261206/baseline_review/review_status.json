@@ -1,0 +1,107 @@
+{
+  "status": "screening_and_two_pilot_conditions_reported_main_baseline_not_selected",
+  "checked_date": "2026-12-07",
+  "methods_screened": 7,
+  "preferred_feasibility_candidate": null,
+  "whole_pipeline_baseline_selected": false,
+  "installed_new_dependencies": false,
+  "executed_new_models": true,
+  "next": "targeted_literature_review_for_relation_sets_and_numerical_operations",
+  "sources": [
+    {
+      "method": "Schema-to-JSON",
+      "paper_or_spec": "https://aclanthology.org/2024.findings-emnlp.600/",
+      "repository": "https://github.com/bflashcp3f/schema-to-json"
+    },
+    {
+      "method": "Sudowoodo",
+      "paper_or_spec": "https://arxiv.org/abs/2207.04122",
+      "repository": "https://github.com/megagonlabs/sudowoodo"
+    },
+    {
+      "method": "SMUTF",
+      "paper_or_spec": "https://doi.org/10.1016/j.is.2025.102570",
+      "repository": "https://github.com/fireindark707/Python-Schema-Matching/tree/hxl_tag"
+    },
+    {
+      "method": "PALADIN",
+      "paper_or_spec": "https://doi.org/10.1016/j.inffus.2024.102557",
+      "repository": "https://github.com/SDM-TIB/PALADIN"
+    },
+    {
+      "method": "MatchGPT",
+      "paper_or_spec": "https://github.com/wbsg-uni-mannheim/MatchGPT",
+      "repository": "https://github.com/wbsg-uni-mannheim/MatchGPT"
+    },
+    {
+      "method": "Ditto",
+      "paper_or_spec": "https://arxiv.org/abs/2004.00584",
+      "repository": "https://github.com/megagonlabs/ditto"
+    },
+    {
+      "method": "SHACL",
+      "paper_or_spec": "https://www.w3.org/TR/shacl/",
+      "repository": "https://www.w3.org/TR/shacl/"
+    }
+  ],
+  "pilot_preparation": {
+    "status": "executed_see_pilot_execution",
+    "spec": "baseline_review/matchgpt_execution_spec.txt",
+    "unique_pairs": 117,
+    "conditions": 2,
+    "planned_requests": 234,
+    "upstream_commit": "ba1691935c744bb0eacc9abf772f39271e318e4b"
+  },
+  "runner": {
+    "status": "implemented_offline_checks_passed",
+    "script": "baseline_review/run_matchgpt_pilot.py",
+    "environment": "environments/s2j (read-only reuse; no installation)",
+    "real_api_calls": 234,
+    "checks": "baseline_review/runner_check_results.json"
+  },
+  "pilot_execution": {
+    "status": "completed",
+    "responses": 234,
+    "result": "P0 all No; P1 all Unknown",
+    "report": "baseline_review/matchgpt_pilot/result_summary.txt",
+    "tokens": 43558
+  },
+  "representation_review": {
+    "status": "label_partition_user_confirmed_source_cell_proposal_prepared",
+    "old_items": 22,
+    "cell_items_proposal": 28,
+    "mixed_groups": 6,
+    "report": "baseline_review/representation_review/review_notes.txt",
+    "proposal": "baseline_review/representation_review/cell_items_proposal.json",
+    "new_api_calls": 0,
+    "user_review_question": "Separate direct correspondence and aggregate-component relation labels?"
+  },
+  "relation_v2": {
+    "status": "completed_user_review_recorded",
+    "pairs": 171,
+    "labels": [
+      "direct",
+      "aggregate_component",
+      "non_correspondence",
+      "undetermined"
+    ],
+    "contract": "baseline_review/relation_v2/contract.json",
+    "user_confirmed_partition": true,
+    "pairwise_gold_review_completed": false,
+    "completed": 171,
+    "pending": 0,
+    "tokens": 195083,
+    "report": "baseline_review/relation_v2/result_summary.txt",
+    "terminology_rule": "not_added_user_requested",
+    "label_counts": {
+      "non_correspondence": 152,
+      "direct": 5,
+      "undetermined": 14
+    },
+    "known_edges_accepted": 4,
+    "known_edges_typed_correct": 0,
+    "relations_accepted": 0
+  },
+  "execution_note": "Same model gpt-4.1-mini reused; new matching conditions executed, no new weights installed.",
+  "decision_report": "reports/experiment_closure_and_baseline_decision.txt"
+}

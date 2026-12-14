@@ -1,0 +1,70 @@
+{
+  "files": [
+    {
+      "id": "d01",
+      "filename": "전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+      "sha256": "f0611c43f47370618b89dd6797cab216792b065b98d6605e4f66ad22bae8a2f9"
+    },
+    {
+      "id": "d02",
+      "filename": "전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+      "sha256": "6a49bd9aea8b4859f27c5758aa44839a1661794896edf572f416f6c18f08cbaf"
+    }
+  ],
+  "target_items": [
+    {
+      "target_id": "bill_earthwork_r023",
+      "file_id": "d01",
+      "sheet": "공종별내역서",
+      "quantity_cell": "D23"
+    },
+    {
+      "target_id": "bill_earthwork_r024",
+      "file_id": "d01",
+      "sheet": "공종별내역서",
+      "quantity_cell": "D24"
+    },
+    {
+      "target_id": "bill_earthwork_r026",
+      "file_id": "d01",
+      "sheet": "공종별내역서",
+      "quantity_cell": "D26"
+    },
+    {
+      "target_id": "bill_earthwork_r028",
+      "file_id": "d01",
+      "sheet": "공종별내역서",
+      "quantity_cell": "D28"
+    },
+    {
+      "target_id": "bill_earthwork_r029",
+      "file_id": "d01",
+      "sheet": "공종별내역서",
+      "quantity_cell": "D29"
+    },
+    {
+      "target_id": "bill_earthwork_r031",
+      "file_id": "d01",
+      "sheet": "공종별내역서",
+      "quantity_cell": "D31"
+    },
+    {
+      "target_id": "bill_earthwork_r032",
+      "file_id": "d01",
+      "sheet": "공종별내역서",
+      "quantity_cell": "D32"
+    },
+    {
+      "target_id": "bill_earthwork_r034",
+      "file_id": "d01",
+      "sheet": "공종별내역서",
+      "quantity_cell": "D34"
+    },
+    {
+      "target_id": "bill_earthwork_r035",
+      "file_id": "d01",
+      "sheet": "공종별내역서",
+      "quantity_cell": "D35"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "read_only": true,
+  "source_file": "261206/Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+  "source_sha256": "6a49bd9aea8b4859f27c5758aa44839a1661794896edf572f416f6c18f08cbaf",
+  "filter_order": [
+    "row_role != item",
+    "type == Other",
+    "item_name == xx or blank"
+  ],
+  "excluded_first_reason": {
+    "not_item_row": 55,
+    "Other_type": 124
+  },
+  "retained_cells": 28,
+  "item_groups": 22,
+  "group_key": [
+    "source_file",
+    "source_sheet",
+    "row",
+    "clean(item_name)",
+    "clean(specification)"
+  ],
+  "F16_F18_L15_exclusions": [
+    [
+      "d02_s001",
+      "L15",
+      "not_item_row"
+    ],
+    [
+      "d02_s001",
+      "F16",
+      "not_item_row"
+    ],
+    [
+      "d02_s001",
+      "F18",
+      "not_item_row"
+    ]
+  ],
+  "ground_truth_cell": "F16",
+  "supporting_cell": "L15",
+  "raw_values_equal": true,
+  "F16_value": "86818.81999999999",
+  "L15_value": "86818.81999999999",
+  "A15": "■ 반출토량",
+  "A16": "토   사  :",
+  "B16": "터파기-구조물 되메우기",
+  "formula_reference_verified": false,
+  "ground_truth_changed": false
+}

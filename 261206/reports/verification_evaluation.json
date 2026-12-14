@@ -1,0 +1,182 @@
+{
+  "status": "verification_executed_all_quantity_decisions_unavailable",
+  "pair_terminal_counts": {
+    "held_different_earthwork_operation": 104,
+    "held_numeric_role_unit_or_multiplicity": 2
+  },
+  "quantity_items": [
+    {
+      "id": "bill_earthwork_r023",
+      "reference_quantity_label": "consistent",
+      "left_id": "item_00001",
+      "right_ids": [
+        "item_00012"
+      ],
+      "pair_statuses": [
+        "held_different_earthwork_operation"
+      ],
+      "outcome": "deferred_before_numerical_decision",
+      "predicted_quantity_label": null
+    },
+    {
+      "id": "bill_earthwork_r024",
+      "reference_quantity_label": "consistent",
+      "left_id": "item_00002",
+      "right_ids": [
+        "item_00013"
+      ],
+      "pair_statuses": [
+        "held_different_earthwork_operation"
+      ],
+      "outcome": "deferred_before_numerical_decision",
+      "predicted_quantity_label": null
+    },
+    {
+      "id": "bill_earthwork_r026",
+      "reference_quantity_label": "consistent",
+      "left_id": "item_00003",
+      "right_ids": [
+        "item_00015"
+      ],
+      "pair_statuses": [
+        "held_different_earthwork_operation"
+      ],
+      "outcome": "deferred_before_numerical_decision",
+      "predicted_quantity_label": null
+    },
+    {
+      "id": "bill_earthwork_r028",
+      "reference_quantity_label": "consistent",
+      "left_id": "item_00004",
+      "right_ids": [
+        "item_00017",
+        "item_00018",
+        "item_00019",
+        "item_00020",
+        "item_00021"
+      ],
+      "pair_statuses": [
+        "held_different_earthwork_operation",
+        "held_different_earthwork_operation",
+        "held_different_earthwork_operation",
+        "held_different_earthwork_operation",
+        "held_different_earthwork_operation"
+      ],
+      "outcome": "deferred_before_numerical_decision",
+      "predicted_quantity_label": null
+    },
+    {
+      "id": "bill_earthwork_r029",
+      "reference_quantity_label": "consistent",
+      "left_id": "item_00005",
+      "right_ids": [
+        "item_00022"
+      ],
+      "pair_statuses": [
+        "held_numeric_role_unit_or_multiplicity"
+      ],
+      "outcome": "deferred_before_numerical_decision",
+      "predicted_quantity_label": null
+    },
+    {
+      "id": "bill_earthwork_r031",
+      "reference_quantity_label": "consistent",
+      "left_id": "item_00006",
+      "right_ids": [
+        "item_00017",
+        "item_00018",
+        "item_00019",
+        "item_00020",
+        "item_00021"
+      ],
+      "pair_statuses": [
+        "held_different_earthwork_operation",
+        "held_different_earthwork_operation",
+        "held_different_earthwork_operation",
+        "held_different_earthwork_operation",
+        "held_different_earthwork_operation"
+      ],
+      "outcome": "deferred_before_numerical_decision",
+      "predicted_quantity_label": null
+    },
+    {
+      "id": "bill_earthwork_r032",
+      "reference_quantity_label": "consistent",
+      "left_id": "item_00007",
+      "right_ids": [
+        "item_00022"
+      ],
+      "pair_statuses": [
+        "held_different_earthwork_operation"
+      ],
+      "outcome": "deferred_before_numerical_decision",
+      "predicted_quantity_label": null
+    },
+    {
+      "id": "bill_earthwork_r034",
+      "reference_quantity_label": "consistent",
+      "left_id": "item_00008",
+      "right_ids": [
+        null
+      ],
+      "pair_statuses": [
+        null
+      ],
+      "outcome": "not_reached_upstream",
+      "predicted_quantity_label": null
+    },
+    {
+      "id": "bill_earthwork_r035",
+      "reference_quantity_label": "consistent",
+      "left_id": "item_00009",
+      "right_ids": [
+        null
+      ],
+      "pair_statuses": [
+        null
+      ],
+      "outcome": "not_reached_upstream",
+      "predicted_quantity_label": null
+    }
+  ],
+  "quantity_item_outcomes": {
+    "deferred_before_numerical_decision": 7,
+    "not_reached_upstream": 2
+  },
+  "quantity_decision_coverage": {
+    "numerator": 0,
+    "denominator": 9,
+    "rate": 0
+  },
+  "answered_quantity_accuracy": null,
+  "condition_flags_all_pairs": {
+    "same_project": {
+      "true": 106,
+      "total": 106
+    },
+    "operation_overlap": {
+      "true": 2,
+      "total": 106
+    },
+    "has_comparison": {
+      "true": 0,
+      "total": 106
+    },
+    "metadata_compatible": {
+      "true": 0,
+      "total": 106
+    },
+    "period_known": {
+      "true": 0,
+      "total": 106
+    }
+  },
+  "condition_note": "전체 쌍에 대한 조건 플래그. 순차 트리의 최초 보류 사유 빈도와 구분.",
+  "limitations": [
+    "확정 수량 판정이 없어 정상/불일치 정확도나 불일치 탐지 Recall을 보고하지 않음.",
+    "XLS reader는 저장값만 제공. 스냅샷 수식 부재를 원본에 수식이 없다는 증거로 쓰지 않음.",
+    "현재 연결 코드의 alignment_confirmed=False와 confirmed_document_errors=0은 보수적 고정값. 검증된 오류 0건이라는 실증 결과가 아님.",
+    "기존 near 함수는 반올림 규칙을 구현하지 않음. 이번에는 그 수치 비교 단계에도 도달하지 못함.",
+    "결과는 현재 응용 코드·제약조건의 평가이며 PALADIN 논문 자체의 성능 평가가 아님."
+  ]
+}

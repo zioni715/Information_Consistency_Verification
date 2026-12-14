@@ -1,0 +1,136 @@
+{
+  "pairs": {
+    "name": "same_project",
+    "target": "",
+    "validation": "SELECT id FROM pairs WHERE same_project=1",
+    "left": {
+      "name": "compatible_earthwork_operation",
+      "target": "",
+      "validation": "SELECT id FROM pairs WHERE operation_overlap=1",
+      "left": {
+        "name": "unambiguous_numeric_roles_and_units",
+        "target": "",
+        "validation": "SELECT id FROM pairs WHERE has_comparison=1",
+        "left": {
+          "name": "matching_name_specification_context",
+          "target": "",
+          "validation": "SELECT id FROM pairs WHERE metadata_compatible=1",
+          "left": {
+            "name": "known_same_period",
+            "target": "",
+            "validation": "SELECT id FROM pairs WHERE period_known=1",
+            "left": {
+              "name": "conditional_numeric_agreement",
+              "target": "",
+              "validation": "SELECT id FROM pairs WHERE numeric_equal=1",
+              "left": {
+                "name": "conditional_equal_not_confirmed",
+                "target": "",
+                "validation": "",
+                "left": null,
+                "right": null
+              },
+              "right": {
+                "name": "conditional_difference_review",
+                "target": "",
+                "validation": "",
+                "left": null,
+                "right": null
+              }
+            },
+            "right": {
+              "name": "held_period_unknown",
+              "target": "",
+              "validation": "",
+              "left": null,
+              "right": null
+            }
+          },
+          "right": {
+            "name": "held_alignment_or_coverage_unknown",
+            "target": "",
+            "validation": "",
+            "left": null,
+            "right": null
+          }
+        },
+        "right": {
+          "name": "held_numeric_role_unit_or_multiplicity",
+          "target": "",
+          "validation": "",
+          "left": null,
+          "right": null
+        }
+      },
+      "right": {
+        "name": "held_different_earthwork_operation",
+        "target": "",
+        "validation": "",
+        "left": null,
+        "right": null
+      }
+    },
+    "right": {
+      "name": "held_different_project",
+      "target": "",
+      "validation": "",
+      "left": null,
+      "right": null
+    }
+  },
+  "formulae": {
+    "name": "extracted_cell_agrees_with_snapshot",
+    "target": "",
+    "validation": "SELECT id FROM formulae WHERE source_match=1",
+    "left": {
+      "name": "explicit_source_formula_exists",
+      "target": "",
+      "validation": "SELECT id FROM formulae WHERE has_formula=1",
+      "left": {
+        "name": "supported_formula_and_dependencies",
+        "target": "",
+        "validation": "SELECT id FROM formulae WHERE evaluable=1",
+        "left": {
+          "name": "cached_value_matches_formula",
+          "target": "",
+          "validation": "SELECT id FROM formulae WHERE decimal_near(actual,expected)=1",
+          "left": {
+            "name": "cached_formula_consistent",
+            "target": "",
+            "validation": "",
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "name": "cached_formula_difference_review",
+            "target": "",
+            "validation": "",
+            "left": null,
+            "right": null
+          }
+        },
+        "right": {
+          "name": "formula_unsupported_or_dependency_missing",
+          "target": "",
+          "validation": "",
+          "left": null,
+          "right": null
+        }
+      },
+      "right": {
+        "name": "no_explicit_formula",
+        "target": "",
+        "validation": "",
+        "left": null,
+        "right": null
+      }
+    },
+    "right": {
+      "name": "extraction_snapshot_difference",
+      "target": "",
+      "validation": "",
+      "left": null,
+      "right": null
+    }
+  }
+}

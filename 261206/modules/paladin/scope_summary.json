@@ -1,0 +1,27 @@
+{
+  "scope": "사용자 확정 토공 범위와 계산 문맥. 건축 기여값 포함. 추출·매칭 출력은 수정하지 않음.",
+  "items": 22,
+  "decisions": {
+    "included": 22
+  },
+  "legacy_scope_decisions": {
+    "included": 6,
+    "review": 13,
+    "excluded": 3
+  },
+  "pairs": {
+    "distilbert": {
+      "upstream_pairs": 106,
+      "source_scoped_pairs": 106,
+      "legacy_heuristic_pairs": 0
+    },
+    "distilbert_multilingual": {
+      "upstream_pairs": 106,
+      "source_scoped_pairs": 106,
+      "legacy_heuristic_pairs": 0
+    }
+  },
+  "constraint_policy": "기존 PALADIN 작업 의미·역할·단위·메타데이터·기간·허용오차·수식 조건 유지",
+  "quantity_rule_note": "정수 반올림은 평가 정답의 비교 규칙. 기존 near 함수는 수정하지 않음.",
+  "gold_injected": false
+}

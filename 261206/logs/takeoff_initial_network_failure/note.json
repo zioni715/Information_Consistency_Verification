@@ -1,0 +1,8 @@
+{
+  "reason": "sandbox DNS failure; retried with escalated network access",
+  "jobs": [
+    "d02_s001",
+    "d02_s002"
+  ],
+  "successful_api_responses_before_retry": 0
+}

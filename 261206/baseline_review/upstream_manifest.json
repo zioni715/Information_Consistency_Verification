@@ -1,0 +1,12 @@
+[
+  {
+    "path": "LLMForEM/README.md",
+    "commit": "ba1691935c744bb0eacc9abf772f39271e318e4b",
+    "sha256": "72e363996bfb9e2693e6d0f763f51e1b30212e2452e44217c862836d7d6b0a88"
+  },
+  {
+    "path": "LLMForEM/notebooks/MatchGPT_openai_gpt-4o-mini-2024-07-18.ipynb",
+    "commit": "ba1691935c744bb0eacc9abf772f39271e318e4b",
+    "sha256": "c71c0fb6b714ac1728fcd2103f5b5830a7ec8ead2a5bd8d2ead5afe75802b6d5"
+  }
+]

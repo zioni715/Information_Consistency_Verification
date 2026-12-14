@@ -1,0 +1,13 @@
+{
+  "status": "completed",
+  "environment": "261206/environments/PALADIN",
+  "source_scope_adapter": "prepare_verification_input.py",
+  "legacy_scope_pair_count": 0,
+  "main_scope_unique_pairs": 106,
+  "bfs_dfs_identical": true,
+  "engine_elapsed_seconds": 0.17358756065368652,
+  "api_calls": 0,
+  "source_and_constraint_files_unchanged": true,
+  "reference_formulas_or_labels_injected_into_engine": false,
+  "note": "원문 범위 입력 어댑터와 기존 휴리스틱 범위 진단을 구분. 기존 수치 제약과 near 함수는 유지."
+}

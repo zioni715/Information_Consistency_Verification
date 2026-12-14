@@ -1,0 +1,1 @@
+{"evidence_ids": ["item_00005__D29", "item_00019__I7"], "grounding_review": "not_independently_reviewed", "label": "non_correspondence", "reason": "왼쪽은 '건축물터파기(토사)' 토공사 항목, 오른쪽은 '되메우기' 공종으로 서로 다른 공종임", "status": "valid"}

@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "api_calls": 0,
+  "jobs": [
+    {
+      "id": "d02_s001",
+      "targets": 37,
+      "prompt_tokens": 3173,
+      "prompt_sha256": "17967131770f32bd97d0252ea37ed2a605c1378b3a88d0147c7a5227ed7cc9de"
+    },
+    {
+      "id": "d02_s002",
+      "targets": 161,
+      "prompt_tokens": 7163,
+      "prompt_sha256": "5919deaaca7439e7474994351eebc06c4efbcbb5b100a916d8edd81fb9f311ef"
+    }
+  ],
+  "python_executable": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/s2j/bin/python",
+  "environment_prefix": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/s2j",
+  "user_site_disabled": true,
+  "model": "gpt-4.1-mini-2025-04-14",
+  "output_root": "/home/sil-jiwon/Information_Consistency_Verification/261206/modules/schema_to_json/runs",
+  "source_hashes_verified": true,
+  "copied_code_hashes_verified": true
+}

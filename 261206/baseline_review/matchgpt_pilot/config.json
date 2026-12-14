@@ -1,0 +1,35 @@
+{
+  "status": "prepared_offline_not_executed",
+  "model_proposal": "gpt-4.1-mini-2025-04-14",
+  "temperature": 0,
+  "max_output_tokens": 32,
+  "conditions": [
+    "P0_original_task",
+    "P1_quantity_task"
+  ],
+  "pairs_per_condition": 117,
+  "total_planned_requests": 234,
+  "repetitions": 1,
+  "few_shot_examples": 0,
+  "quantity_values_in_prompt": false,
+  "input_features": "unchanged SMUTF features",
+  "group_aggregation": "not_implemented",
+  "strict_parser": {
+    "allowed_P0": [
+      "Yes",
+      "No"
+    ],
+    "allowed_P1": [
+      "Yes",
+      "No",
+      "Unknown"
+    ],
+    "normalization": "strip whitespace, trailing period, casefold; any other output invalid; no substring matching"
+  },
+  "gold_policy": "evaluation_only_no_gold_read_by_preparation",
+  "source_hashes": {
+    "modules/smutf/input/items.json": "d01bc3c584f986582c1f4cb0b01489db3fbaf44b2acfb2d8a21a56f0964d3f01",
+    "modules/smutf/input/distilbert/candidates.jsonl": "42434dd6ee61d0353d482a7347ff30e6e4c77465bd3018b5249596d6176fc490"
+  },
+  "interpretation": "P0 and P1 differ in task and abstention policy; combined adaptation comparison, not a single-factor causal ablation"
+}

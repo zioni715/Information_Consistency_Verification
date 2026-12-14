@@ -1,0 +1,13 @@
+{
+  "executable": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/PALADIN/bin/python",
+  "prefix": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/PALADIN",
+  "version": "3.10.21 (main, Aug 27 2026, 14:42:07) [GCC 14.3.0]",
+  "path": [
+    "",
+    "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/PALADIN/lib/python310.zip",
+    "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/PALADIN/lib/python3.10",
+    "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/PALADIN/lib/python3.10/lib-dynload",
+    "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/PALADIN/lib/python3.10/site-packages"
+  ],
+  "user_site_enabled": false
+}

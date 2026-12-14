@@ -1,0 +1,148 @@
+{
+  "status": "diagnostic_not_retrieval_performance",
+  "rows": [
+    {
+      "item_id": "bill_earthwork_r023",
+      "accepted_target_cell": "C4",
+      "direct_target_survives_preprocessing": true,
+      "contributing_cells": [
+        {
+          "cell": "C4",
+          "stored_value": 4040.8
+        }
+      ],
+      "all_contributors_survive": true
+    },
+    {
+      "item_id": "bill_earthwork_r024",
+      "accepted_target_cell": "D4",
+      "direct_target_survives_preprocessing": true,
+      "contributing_cells": [
+        {
+          "cell": "D4",
+          "stored_value": 33560.356
+        }
+      ],
+      "all_contributors_survive": true
+    },
+    {
+      "item_id": "bill_earthwork_r026",
+      "accepted_target_cell": "E4",
+      "direct_target_survives_preprocessing": true,
+      "contributing_cells": [
+        {
+          "cell": "E4",
+          "stored_value": 182.2
+        }
+      ],
+      "all_contributors_survive": true
+    },
+    {
+      "item_id": "bill_earthwork_r028",
+      "accepted_target_cell": "G13",
+      "direct_target_survives_preprocessing": false,
+      "contributing_cells": [
+        {
+          "cell": "G5",
+          "stored_value": 11366.28
+        },
+        {
+          "cell": "G6",
+          "stored_value": 4242.86
+        },
+        {
+          "cell": "G7",
+          "stored_value": 135.79
+        },
+        {
+          "cell": "G8",
+          "stored_value": 56.81
+        },
+        {
+          "cell": "G9",
+          "stored_value": 408.63
+        }
+      ],
+      "all_contributors_survive": true
+    },
+    {
+      "item_id": "bill_earthwork_r029",
+      "accepted_target_cell": "H10",
+      "direct_target_survives_preprocessing": true,
+      "contributing_cells": [
+        {
+          "cell": "H10",
+          "stored_value": 83714.0
+        }
+      ],
+      "all_contributors_survive": true
+    },
+    {
+      "item_id": "bill_earthwork_r031",
+      "accepted_target_cell": "I13",
+      "direct_target_survives_preprocessing": false,
+      "contributing_cells": [
+        {
+          "cell": "I5",
+          "stored_value": 8939.1
+        },
+        {
+          "cell": "I6",
+          "stored_value": 3656.41
+        },
+        {
+          "cell": "I7",
+          "stored_value": 101.17
+        },
+        {
+          "cell": "I8",
+          "stored_value": 49.28
+        },
+        {
+          "cell": "I9",
+          "stored_value": 359.59
+        }
+      ],
+      "all_contributors_survive": true
+    },
+    {
+      "item_id": "bill_earthwork_r032",
+      "accepted_target_cell": "J10",
+      "direct_target_survives_preprocessing": true,
+      "contributing_cells": [
+        {
+          "cell": "J10",
+          "stored_value": 11604.0
+        }
+      ],
+      "all_contributors_survive": true
+    },
+    {
+      "item_id": "bill_earthwork_r034",
+      "accepted_target_cell": "F16",
+      "direct_target_survives_preprocessing": false,
+      "contributing_cells": [
+        {
+          "cell": "F16",
+          "stored_value": 86818.81999999999
+        }
+      ],
+      "all_contributors_survive": false
+    },
+    {
+      "item_id": "bill_earthwork_r035",
+      "accepted_target_cell": "F18",
+      "direct_target_survives_preprocessing": false,
+      "contributing_cells": [
+        {
+          "cell": "F18",
+          "stored_value": 56234.464
+        }
+      ],
+      "all_contributors_survive": false
+    }
+  ],
+  "direct_target_cells_surviving": 5,
+  "primary_targets": 9,
+  "note": "검토된 대표 대응 셀의 전처리 생존 여부만 확인. 대안 대응·집계 기능을 포함한 Recall이나 End-to-End 성능이 아님."
+}

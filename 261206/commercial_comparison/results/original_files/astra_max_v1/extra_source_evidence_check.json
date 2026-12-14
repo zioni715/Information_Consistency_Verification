@@ -1,0 +1,22 @@
+{
+  "reader": "xlrd read-only",
+  "records": [
+    {
+      "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+      "sheet": "일위대가_산근",
+      "cell": "A396",
+      "value": "  토사발생  -------->  사 토 장",
+      "expected_direction_marker": "토사발생",
+      "marker_present": true
+    },
+    {
+      "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+      "sheet": "일위대가_산근",
+      "cell": "A479",
+      "value": "  토취장  -------->   현  장",
+      "expected_direction_marker": "토취장",
+      "marker_present": true
+    }
+  ],
+  "independent_human_review": false
+}

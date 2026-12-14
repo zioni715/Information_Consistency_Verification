@@ -1,0 +1,1 @@
+{"evidence_ids": ["item_00008__D34", "item_00019__I7"], "grounding_review": "not_independently_reviewed", "label": "non_correspondence", "reason": "왼쪽 항목은 '사토(토사)'로 토공사 내역서에 속하며, 오른쪽 항목은 '상수공'으로 되메우기 공종에 해당하여 서로 다른 공종임이 source_text_evidence에서 확인됨", "status": "valid"}

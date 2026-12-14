@@ -1,0 +1,23 @@
+{
+  "status": "rule_application_unconfirmed",
+  "user_review": "적용 연도와 수량 유형 확인 전 미검토 유지",
+  "verified_external_source": {
+    "url": "https://www.cak.or.kr/download.do?uuid=30d1f3f2-d455-45fa-b847-70fe30f61321.pdf",
+    "title": "2023년 적용 건설공사 표준품셈 개정사항",
+    "pdf_page": 7,
+    "finding": "현행 설계서 표시 소수위 미만 버림에서 개정안 반올림으로 변경 확인"
+  },
+  "unverified_source": "제공된 2026년 게시물은 웹 도구 접근 실패. 해당 공사의 적용 연도는 확인되지 않음.",
+  "cell_evidence": "cell_number_formats.json",
+  "findings": [
+    "수량산출서 대응 후보 9셀 모두 소수 없는 표시 형식이다. 저장값은 소수를 포함할 수 있다.",
+    "내역서 수량은 실제 저장값이 정수 또는 정수 문자열이다.",
+    "단순히 내역서에서 소수를 숨긴 경우와 다르다. 수량산출서에는 표시 정밀도 차이가 존재한다.",
+    "XLS 수식을 이 도구로 확인하지 못했으므로 ROUND 사용이나 입력 경위는 미확정."
+  ],
+  "evaluation_policy_proposal": {
+    "raw_value_equality": "원시값 동등성은 별도 기록",
+    "display_precision_consistency": "관찰된 셀 형식 기준 정수 표시와의 일치는 별도 기록; 법규 적합성으로 해석하지 않음",
+    "project_rule_compliance": "적용 규칙 확인 전 미검토; 정상/오류 정답 확정 금지"
+  }
+}

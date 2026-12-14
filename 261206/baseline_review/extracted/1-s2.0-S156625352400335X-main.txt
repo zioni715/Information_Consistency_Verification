@@ -1,0 +1,1570 @@
+                                                                     Information Fusion 112 (2024) 102557
+
+
+                                                                  Contents lists available at ScienceDirect
+
+
+                                                                      Information Fusion
+                                                         journal homepage: www.elsevier.com/locate/inffus
+
+
+Full Length Article
+
+PALADIN: A process-based constraint language for data validation
+Antonio Jesus Diaz-Honrubia a ,∗,1 , Philipp D. Rohde b,c,d ,1 , Emetis Niazmand b,d ,
+Ernestina Menasalvas a , Maria-Esther Vidal b,c,d ,1
+a Universidad Politécnica de Madrid, Centro de Tecnología Biomédica, Madrid, Spain
+b
+  TIB Leibniz Information Centre for Science and Technology, Hannover, Germany
+c
+  L3S Research Center, Hannover, Germany
+d
+  Leibniz University of Hannover, Hannover, Germany
+
+
+
+ARTICLE               INFO                               ABSTRACT
+
+Keywords:                                                In many processes, ranging from medical treatments to supply chains and employee management, there
+Process-based data                                       is a growing need to gather information with the objective of enhancing the efficiency of the process in
+Information fusion                                       question. Often, the information gathered from different stages of a process resides in disparate storage systems,
+Shape-based validation languages
+                                                         necessitating an information fusion process. Post-fusion, it is common to encounter data inconsistencies
+                                                         that hinder an accurate analysis. Unfortunately, existing data validation languages lack the capability to
+                                                         model constraints across stages, making it challenging to identify inconsistencies without introducing artificial
+                                                         elements. This paper introduces PALADIN, a language which has been specifically designed to allow the
+                                                         formulation of constraints in the realm of process-based data, i.e., data points that evolve through various
+                                                         stages of a process with constraints that change according to the stage at which a data point is. PALADIN
+                                                         is data model-agnostic, which means it is not specific to any particular data model or format. This paper
+                                                         provides a formalization, together with implementation details of PALADIN validators, and their validation
+                                                         through a use case. Furthermore, PALADIN is subjected to an empirical evaluation across 20 datasets, including
+                                                         18 synthetically generated ones that are openly shared with the scientific community. The experimentation
+                                                         involves 53 testbeds, and shows that PALADIN reduces the data validation time compared with other languages
+                                                         that are not tailored for process-based data—achieving a speed-up of up to five times. The results also highlight
+                                                         the impact of parameters such as the type of data integration system, the number of integrity constraints, and
+                                                         the dataset size on the validation time of PALADIN shape schemas.
+
+
+
+1. Introduction                                                                           heterogeneity conflicts requires data management processes, including
+                                                                                          curation, integration, and transformation. These processes align data
+    In recent years, there has been a dramatic surge in data collection on                with specific business objectives, making heterogeneous data suitable
+the part of diverse entities, ranging from companies and organizations                    for analysis and downstream tasks like query processing and knowledge
+to institutions and individuals. Among the numerous challenges that                       discovery.
+arise when dealing with this avalanche of data, one of the most signif-                       Data and knowledge evolution is another common challenge that af-
+icant is the issue of heterogeneity, as described in [1]. Heterogeneity                   fects data management tasks such as data integration and fusion, as well
+stems from variations in data structure, encoding, reliability, and, in                   as integrity and quality assurance [2,3]. Evolution can occur at different
+some cases, entirely unstructured data. The scope of heterogeneity                        levels, such as schema, data, or integrity constraints [4]. Evolution can
+expands further when data concerning entities is collected at different                   result from data updates and modifications, transactional operations,
+stages of a process. For example, within a supply chain, each company
+                                                                                          business process changes, external data feeds, event-driven updates,
+may employ a distinct system to encode data about the same item.
+                                                                                          or automated processes. For example, consider the different categories
+Addressing these issues is essential, as data from different sources
+                                                                                          an academic staff member can hold in a university: lecturer, assistant
+must be converted into a harmonized format using an information
+                                                                                          professor, associate professor, or full professor. Each category may have
+fusion process before collaborative analysis becomes feasible. Resolving
+
+
+    ∗ Corresponding author.
+    E-mail addresses: antoniojesus.diaz@upm.es (A.J. Diaz-Honrubia), philipp.rohde@tib.eu (P.D. Rohde), emetis.niazmand@tib.eu (E. Niazmand),
+ernestina.menasalvas@upm.es (E. Menasalvas), maria.vidal@tib.eu (M.-E. Vidal).
+  1
+    Contributed equally to the work reported in this paper, and correspond to the first authors.
+
+https://doi.org/10.1016/j.inffus.2024.102557
+Received 23 December 2023; Received in revised form 4 June 2024; Accepted 29 June 2024
+Available online 4 July 2024
+1566-2535/© 2024 The Author(s). Published by Elsevier B.V. This is an open access article under the CC BY-NC-ND license (http://creativecommons.org/licenses/by-
+nc-nd/4.0/).
+A.J. Diaz-Honrubia et al.                                                                                                    Information Fusion 112 (2024) 102557
+
+
+different conditions or integrity constraints. A tenure-track assistant           by means of semantic actions [9] evaluated over the instances of the
+professor must focus on teaching, research, and service, acquire a cer-           schema. For example, semantic validation might involve checking that
+tain number of external funding projects, publish scholarly articles in           each professor is affiliated with at least one university. This ensures that
+high-impact venues, and mentor graduate students. If tenure is granted,           data points or entities not only adhere to structural rules but also make
+the assistant professor becomes an associate professor (tenured) and              sense within the given domain context. This approach of semantically
+continues the academic career with increased responsibilities, such               validating data differs from other syntactic approaches (e.g., those based
+as a higher number of required publications and a larger external                 on Petri nets [10]), which focus on detecting errors such as missing,
+funding budget, but with job security. Finally, achieving promotion to            redundant, and conflicting data. Thus, shape-based validation provides
+full professor reflects that an associate professor has made significant          the basis for ensuring that data is meaningful and logically consistent
+contributions and demonstrated leadership in their research field, mea-           according to a given unify schema or ontology.
+sured by publications, citations, invited talks, committee memberships,               Data sources often capture the evolution of an entity across various
+and other criteria. We refer to data points like those representing the           stages of a process, necessitating the satisfaction of constraints on its
+professors promoted in a university system as process-based data. This            attributes, i.e., the management of constraints over process-based data.
+type of evolving data is present in many real-world applications. For             Unfortunately, shapes do not naturally express such constraints, leading
+example, in healthcare, patients follow treatment protocols according             to the potential creation of numerous artificial shapes to represent the
+to medical guidelines, and in organizational hierarchical systems, em-            different stages of the process. This practice can result in complex
+ployees must meet certain conditions based on their positions in the              and difficult-to-understand shape networks, with the risk of errors or
+organizational hierarchy. However, data management tasks, such as                 incomplete definitions.
+quality and integrity checking, face challenges when expressing and                   Data validation and quality assessment are also crucial for ensuring
+validating constraints over process-based data.                                   the integrity of data or knowledge graphs (KGs) [11–13]. The goal
+    Data validation and quality assessment, as discussed in [5], repre-           is to detect inconsistencies and maintain consistency through logical
+sent critical steps in the development of downstream tasks and data-              reasoning. Constraints can be expressed using OWL [14], SPARQL
+driven processes in general. As an illustration, consider a scenario in           queries [15], or shape-based validation languages (e.g., SHACL [16] or
+which various data sources coexist, including structured databases,               ShEx [9,17]), each with different interpretations of integrity constraint
+knowledge graphs, and sets of unstructured text composed in natural               violations [18]. OWL introduces advanced constructs such as property
+language. In this example, the final data set resulting from an infor-            properties (e.g., functional, inverse, symmetric properties), cardinali-
+mation fusion process may exhibit certain data ambiguities originating            ties, and disjointness axioms, but follows the open-world assumption
+from different sources, such as human errors during data value encod-             (OWA) and does not assume unique names for objects. As a result, a
+ing in the database or text composition, as well as classification errors         statement cannot be inferred to be false based on a failure to prove it,
+arising from the application of Natural Language Processing (NLP)                 making it unsuitable for applications that require strict data integrity.
+techniques, as described in [6], to structure the information within the          There are extensions of OWL using the closed-world assumption [19,
+text. While the relational model [7] provides a solid model for avoiding          20] that overcome these problems. Nevertheless, they do not naturally
+some integrity ambiguities (e.g., referential integrity), it cannot address       express the constraints resulting from the evolution of a KG entities as
+integrity constraints related to data semantics or data represented using         the stages of a process or process-based data. Alternatively, constraints
+other data models, e.g., graph data models.                                       defined using SPARQL queries or shapes follow the closed-world as-
+    Shapes have been defined to validate constraints on graph data.               sumption (CWA) and the unique name assumption (UNA). Although
+A shape corresponds to the conjunction of constraints representing                SPARQL is the W3C standard query language for graph patterns over
+syntactic and semantic restrictions [8]. These constraints encompass              KGs, specifying in SPARQL constraints over process-based data can be
+node types, property cardinalities, and expected data types or values.            complex and error-prone, affecting maintainability of the validation
+For example, a shape can represent that the instances of the class                process.
+Professor, in a given data graph, should have at least one name                       The Shapes Constraint Language (SHACL), the Shape Expressions
+and academic title, but exactly one birth date and personal identifier.           (ShEx) language, and the  language [21] are designed to express
+Each of these restrictions is a constraint, and an instance of Profes-            constraints and shapes for RDF (Resource Description Framework) data,
+sor satisfies the shape when it meets the conjunction of these four               a graph-based data model for KGs. While SHACL and ShEx share a
+constraints.                                                                      common goal, they employ different approaches. ShEx aims to provide
+    A shapes schema corresponds to an edge-labeled directed graph,                a language as a grammar or schema for RDF graphs, describing RDF
+where nodes correspond to individual shapes. In this context, a direct            graph structures for validation purposes. In contrast, SHACL is the W3C
+edge from shape A to shape B is annotated with a label p and a                    standard language for validating RDF graphs against a conjunction of
+constraint c. This annotation means that valid instances of A should              constraints, with a primary focus on providing a constraint language for
+be associated with valid instances of B through the relationship p,               RDF. Despite their similar roles in specifying shapes for RDF data, ShEx
+and additionally, must adhere to the constraint c. For example, con-              and SHACL diverge in terms of syntax, expressiveness, and community
+sider a shapes schema composed of two shapes: Professor and                       adoption [22]. Both SHACL and ShEx can express the shapes schema
+University, each targeting the respective classes Professor and                   using a different vocabulary and types of constraints. However, they
+University. These shapes are connected by the affiliatedTo                        also share the limitation of modeling constraints over process-based
+relationship, with a cardinality constraint of 1 to N. A valid university,        data, whose validation depends on the steps in which a data point is
+according to this shape schema, must have at least one name, location,            in an entire process. Further, while ShEx and SHACL are designed for
+and international ranking. The validation process of this shape schema            RDF-based KGs, data sources can be represented in a variety of formats,
+results in instances of the Professor and University classes that                 ranging from relational databases, CSV files, and NoSQL databases.
+satisfy the conjunction of constraints defined by their respective shapes.            Given the common diversity of data, there is a need to extend the
+Furthermore, each instance in the Professor class is required to be               concept of form-based validation languages to facilitate the validation
+affiliated with at least one instance of the University class, ensuring           of process-based data collected from heterogeneous sources, ensuring
+that it aligns with the constraint specified by the corresponding shape.          adaptability and effectiveness across a wide range of data models.
+Since shapes comprise the conjunction of constraints over classes,                Problem Statement and Research Objectives. We tackle the problem
+relations, and attributes of a unified schema or ontology, they allow             of specifying and evaluating constraints across multiple data sources
+constraint validation based on the semantics encoded in the schema.               that undergo a process that modifies their attributes at different stages.
+This can be done either by directly using form logical operators or               The manual validation of large data sources is impractical, and existing
+
+                                                                              2
+A.J. Diaz-Honrubia et al.                                                                                                   Information Fusion 112 (2024) 102557
+
+
+approaches often necessitate complex modeling. As a result, the pri-              subject to different modes of transportation; medical processes, where
+mary objective of this research is to provide an expressive language for          patients undergo various tests, receive diagnoses, treatments, and surg-
+assessing the quality of such process-based data, while ensuring that             eries; metadata generated during data management, where data sets
+constraints are met by the entities throughout the entire process that            may undergo changes in ownership, access permissions, licenses, and
+generates them.                                                                   access history; and personnel management, where employees may hold
+Proposed Solution. We introduce PALADIN, a language for defining                  different positions over time, receive varying salaries, and belong to
+shapes over entities that traverse various stages within a process. PAL-          different departments of the company.
+ADIN is designed to be data model-agnostic, meaning it can be applied to              We have empirically assessed the PALADIN language in terms of
+data represented in various data models, including relational databases,          expressiveness and according to the efficiency of the proposed evalua-
+RDF-based KGs, and NoSQL databases. The methods for evaluating                    tion models. For this purpose, 18 benchmarks with synthetic data have
+PALADIN shape schemas are also presented, and a methodology for                   been created, with different parameters for the volume, the degree of
+specifying constraints.                                                           correctness, and the source of the data. Moreover, 53 testbeds have
+   PALADIN uses shapes for the fine-grained description of constraints.           been developed to evaluate the efficiency of PALADIN with respect to
+However, the main PALADIN innovation is the ability to define the                 the number of shapes, traversal strategy, and structure of the PALADIN
+target population as the result of the execution of a given process               shape schema. The results show that PALADIN shape schemas can be
+or sequence of steps represented in a PALADIN shape schema. Thus,                 validated efficiently and that the validation time increases linearly with
+a PALADIN shape extends the concept of traditional shape [21]. It                 the size of the data. The same observation can be made regarding the
+contains four components:                                                         number of shapes in the PALADIN shape schema.
+                                                                                  Contributions. The contributions of this work are as follows:
+    • A target integrity constraint corresponding to a conjunction of
+      Boolean expressions defining the entities targeted by the shape.               • Language to Describe Constraints over Process-Based Data.
+      This expression is applied to the input population of the shape                  We formalize the syntax and semantics of PALADIN, a data model-
+      and defines the target population of the shape.                                  agnostic language that enables users to define constraints that
+    • A validation integrity constraint that is also a conjunction of                  entities must satisfy at each stage of the process.
+      Boolean expressions but it expresses the conditions that must be               • Data Validation Methodology. We introduce a methodology for
+      met by the entities in the target population of the shape to be con-             specifying integrity constraints over data collected from various
+      sidered valid entities. The evaluation of the validation integrity               sources which undergo multiple processing steps. It enables the
+      constraint over the target population partitions this population                 identification of the source of ambiguity and facilitates its correc-
+      into the validated and invalidated target populations.                           tion or the confirmation of a deliberate bypass of the process for
+    • PALADIN shapes for validated entities corresponding to the PAL-                  specific reasons.
+      ADIN shape that will receive the validated entities as input pop-              • An Architecture for PALADIN. We describe the architecture to
+      ulation.                                                                         implement PALADIN validators using different evaluation strate-
+    • PALADIN shapes for invalidated entities corresponding to the                     gies. This architecture receives as input a PALADIN shape schema
+      PALADIN shape that receives as input population the invalidated                  and the data, and it outputs validated and invalidated constraints.
+      entities.                                                                      • Synthetic Process-Based Data Sets. The Synthetic Data Generator
+                                                                                       (SDG) [25] has been implemented and made publicly available
+A PALADIN terminal shape comprises validated and invalidated PAL-
+                                                                                       to generate synthetic process-based data according to real data
+ADIN shapes which are null. PALADIN shapes form a binary tree:
+                                                                                       distributions. Moreover, 18 data sets generated with SDG have
+(i) The root node processes the entire set of entities as input pop-
+                                                                                       been made publicly available to the scientific community for their
+ulation. (ii) Leaf nodes represent terminal shapes. This binary tree
+                                                                                       use in the context of the evaluation of process-based data [26].
+structure enables the definition of sequences of target populations,
+                                                                                     • Empirical Study. The performance and continuous behavior of
+effectively modeling the process through which data entities evolve.
+                                                                                       a prototypical PALADIN validator is evaluated over 20 data sets
+Thus, the process-based nature is inherently embedded in the PAL-
+                                                                                       with different configurations (data source type and traversal
+ADIN framework, rather than being solely dependent on the modeler’s
+                                                                                       strategy) and PALADIN shape schemas; leading to a total of 53
+methodology. This design allows PALADIN to maintain historical data
+                                                                                       testbeds. The empirical study includes real-world data from a use
+(e.g., an associate professor’s data is not deleted upon promotion) and
+                                                                                       case as well as the previously described synthetic data sets. One
+ensures the entire process is captured and validated systematically.
+                                                                                       testbed contains SHACL for its comparison with PALADIN, and
+    The ability to track and validate changes in metadata generated
+                                                                                       three testbeds are aimed at studying the impact of the size of the
+during data management is critical to ensuring data integrity and trust-
+                                                                                       PALADIN tree on performance.
+worthiness, especially during data audits. This process often involves
+verifying the consistency of provenance information to ensure the relia-              The rest of this paper is organized as follows. In Section 2, we
+bility of the data [23]. As a shape-based validation language specifically        present preliminary details and a motivating example that illustrates
+designed to assess the quality of process-based data, PALADIN validates           the purpose of this work, and Section 3 provides a summary of the state
+if constraints are consistently met by entities throughout their lifecycle.       of the art in this field. Section 4 introduces PALADIN. In Section 5, we
+This capability is critical for auditing purposes and can be imple-               describe a methodology for defining PALADIN shape schemas, present
+mented by continuously monitoring and validating the consistency of               the architecture of a PALADIN validator, and provide a real-world use
+provenance information to ensure data reliability.                                case. Section 6 reports the results of the experimental study, showcasing
+    The PROV ontology (PROV-O) [24] can be used to document                       the performance of PALADIN. Finally, Section 7 offers conclusions and
+anomalies detected during the PALADIN evaluation, providing a                     a glimpse into future work.
+standards-based description of not only constraint violations but also
+provenance of the identified violations. This integration enhances the            2. Preliminaries and motivation
+auditing process by offering structured methods for recording and
+analyzing data integrity issues.                                                  2.1. Background concepts
+    Due to its process-based nature, PALADIN can be applied in a wide
+range of scenarios where data about the same entities are collected over              This section introduces the terminology used in the formalization
+time. Among others, these scenarios include supply chains, where prod-            of the language proposed in this paper. For the reader’s convenience,
+ucts move through different warehouses, companies, and stores, and are            Table 1 provides a summary of the notation used in this section. A
+
+                                                                              3
+A.J. Diaz-Honrubia et al.                                                                                                             Information Fusion 112 (2024) 102557
+
+Table 1                                                                                       Consider a simplified set of mapping assertions describing the
+Summary of notation.                                                                      classes professor(.), and department(.), the object property worksIn(.,.),
+ Symbol         Explanation                                                               and the attributes name(.,.), and title(.,.). The sources S1(.), S2(.), S3(.),
+ 𝐷𝐼𝑆            Data integration system, 𝐷𝐼𝑆 = ⟨𝑈 , 𝐷𝑆, 𝑀⟩                                and S4(.) are utilized to collect the data used to create a knowledge
+ 𝑈              Unified schema (or ontology), 𝑈 = ⟨𝜃𝑈 , 𝐴⟩                                graph (KG).
+ 𝜃𝑈             Signature of a logical language used to define 𝑈
+ 𝐴              Set of axioms describing concepts and properties in 𝑈                     𝑚𝑎1 ∶S1(Prefix,X1,X2) ∧ S2(X2) → Professor(clean(Prefix,X1))
+ 𝐷𝑆             Set of data sources, 𝐷𝑆 = ⟨𝜃𝐷𝑆 , 𝜙𝐷𝑆 ⟩
+ 𝜃𝐷𝑆            Signature of a logical language describing the sources and their          𝑚𝑎2 ∶S3(Prefix,X1,X2) → Department(clean(Prefix,X1))
+                attributes                                                                𝑚𝑎3 ∶(S1(Prefix,X1,X2) ∧ S2(X2))𝑚𝑎1 ∧ S3(Prefix,X3,X4)𝑚𝑎2 →
+ 𝜙𝐷𝑆            Extension of the sources in 𝜃𝐷𝑆
+ 𝑀              Set of mappings defining the concepts and properties in 𝑈                       WorksIn(clean(Prefix,X1),clean(Prefix,X3))
+                in terms of data sources in 𝐷𝑆
+                                                                                          𝑚𝑎4 ∶(S1(Prefix,X1,X2) ∧ S2(X2))𝑚𝑎1 ∧ S4(X1,X4) →
+ 𝛿(𝐷𝐼𝑆)         Evaluation of the data integration system 𝐷𝐼𝑆, i.e., the integrated
+                database                                                                        Name(clean(Prefix,X1),X4)
+ 𝑑𝑠𝑖            A data source, 𝑑𝑠𝑖 ∈ 𝐷𝑆
+                                                                                          𝑚𝑎5 ∶S3(Prefix,X1)𝑚𝑎2 → Title(clean(Prefix,X1),X2)
+               A directed edge-labeled graph,  = ⟨𝑉 , 𝐸 ⟩
+ 𝑉             Vertices in                                                              The mapping assertions ma1 and ma2 define Professor(.),
+ 𝐸             Edges in 
+               A shape schema,  = ⟨𝑆, targ, def⟩
+                                                                                          Department(.), respectively, while ma4 and ma5 define the attributes
+ 𝑆              A set of shape names                                                      Name(.,.) and Title(.,.), and ma3 defines WorksIn(.,.). The subqueries
+ 𝑠              A shape, 𝑠 ∈ 𝑆                                                            (S1(Prefix,X1,X2) ∧ S2(X2))𝑚𝑎1 and S3(Prefix,X3,X4)𝑚𝑎2 in m3 and m4
+ targ           Function assigning a target query to each shape 𝑠 ∈ 𝑆                     refer to the bodies of m1 and m2 , respectively. The function clean(.,.)
+ def            Function assigning a constraint to each shape 𝑠 ∈ 𝑆
+                                                                                          corrects errors in the input values and generates an identifier. These
+ 𝑄              A SPARQL query
+ 𝑄𝑠             The target query of shape 𝑠 specified in SPARQL, 𝑄𝑠 = targ(𝑠)
+                                                                                          mapping assertions do not only represent simple format transforma-
+ [[𝑄]]         Evaluation of the SPARQL query 𝑄 over                                    tions, on the contrary, since arbitrary functions can be used in the
+ 𝛷             Dependency graph of the shapes in                                        predicates that appear in the heads of the assertions, various data
+ 𝜎(𝑣, 𝑠)        Assignment, a Boolean function indicating whether the node 𝑣 ∈ 𝑉         management tasks, e.g. entity alignment, curation, aggregation, can be
+                belongs to the targets of 𝑠 ∈ 𝑆, i.e., whether 𝑣 ∈ targ(𝑠)
+                                                                                          performed [32]. In addition, data sources and the unified schema can
+ 𝜙𝑠             The constraint of shape 𝑠 ∈ 𝑆, 𝜙𝑠 = def(𝑠)
+ [𝜙𝑠 ],𝑣,𝜎     Boolean function indicating whether 𝑣 ∈ 𝑉 satisfies 𝜙𝑠 in  given
+                                                                                          be specified in different data models and schemas, resolving structural
+                the assignment 𝜎                                                          heterogeneity conflicts for seamless data fusion and integration.
+                                                                                              Specifically, the GAV approach allows the creation of unified
+                                                                                          schemas (e.g., KGs) through the evaluation of mapping assertions
+                                                                                          that relate concepts such as classes, properties, and attributes to con-
+data integration system (DIS) is a framework that provides a unified                      junctions of predicates representing data sources. This mapping-based
+schema for integrating data sources on the basis of mapping rules                         mediation facilitates the integration of diverse data models without the
+which establish the correspondences between the unified schema and                        need to translate each source directly into RDF, preserving the original
+data sources. The integrity constraints defined using PALADIN can be                      structure and semantics of the data sources. This approach increases
+expressed either over the data sources of a data integration system or                    flexibility and scalability by avoiding the potentially cumbersome
+over the database created as a result of evaluating the data integration                  task of incorporating all data into a single KG prior to validation.
+system. KGs are defined as data structures that are able to combine                       In addition, using a GAV approach allows for a more modular and
+data and knowledge as factual statements [27], and are presented as                       maintainable integration system. Changes in the data sources can be ac-
+a result of evaluating a data integration system over data sources pre-                   commodated by updating the mappings rather than re-engineering the
+sented in homogeneous or heterogeneous formats or schemas. Lastly,                        entire KG. This modularity also supports a more dynamic integration
+the standards R2RML [28], RDF [29], and SHACL [16], which are                             process, where new data sources can be added with minimal disruption
+recommended by the World Wide Web Consortium (W3C), serve as                              to the existing data integration system [33].
+expressive approaches for defining mapping rules, knowledge graphs,                           There are several languages to describe the mapping assertions,
+and integrity constraints, respectively.                                                  and exemplary languages include R2RML [28] and RML [34]. R2RML
+     The process of data and knowledge fusion can be defined as a data                    is a W3C standard language for expressing mappings from relational
+integration system 𝐷𝐼𝑆 = ⟨𝑈 , 𝐷𝑆, 𝑀⟩, where 𝑈 is a unified schema (or                     databases into the W3C standard data model RDF (Resource Description
+ontology) comprising the generic concepts and properties, 𝐷𝑆 defines                      Framework) [29]. RML extends R2RML and enables the definition of
+the data sources, and 𝑀 is a set of mappings defining concepts and                        mappings between data sources in various formats, e.g., relational, CSV,
+properties in 𝑈 in terms of sources in 𝐷𝑆. A unified schema 𝑈 is                          XML, and JSON.
+a tuple ⟨𝜃𝑈 , 𝐴⟩, where 𝜃𝑈 is the signature of a logical language and                         A 𝐷𝐼𝑆 = ⟨𝑈 , 𝐷𝑆, 𝑀⟩ can be evaluated in a bottom-up fashion to
+𝐴 is a set of axioms describing the concepts and properties in 𝑈 .                        generate a materialized KG [31,35]. Alternatively, 𝐷𝐼𝑆 can be used for
+A signature 𝜃𝑈 is a set of relational symbols and constants; unary                        query answering [36], where queries are posed over the unified schema
+relational symbols represent concepts, while properties are modeled                       𝑈 and the answers correspond to the evaluations of the query rewrites
+as binary predicates. The axioms in 𝐴 define relationships between                        in the sources 𝐷𝑆 following the mapping assertions in 𝑀. The bottom-
+predicates, e.g., the subsumption relationship between properties or                      up evaluation of 𝐷𝐼𝑆 = ⟨𝑈 , 𝐷𝑆, 𝑀⟩, denoted by 𝛿(𝐷𝐼𝑆), corresponds
+classes. The component 𝐷𝑆 in 𝐷𝐼𝑆 is defined as a tuple ⟨𝜃𝐷𝑆 , 𝜙𝐷𝑆 ⟩,                      to an integrated database composed of the instances of the concepts
+where 𝜃𝐷𝑆 is the signature of a logical language describing the sources                   and properties in 𝑈 populated with the data collected from the data
+and their attributes. The extension of the sources in 𝜃𝐷𝑆 is defined by                   sources in 𝐷𝑆 following the mappings in 𝑀. The evaluation of the
+the function 𝜙𝐷𝑆 , which assigns to each data source 𝑑𝑠𝑖 in 𝜃𝐷𝑆 the set of                mapping rules in 𝑀 follows the semantics of Horn clauses, i.e., all the
+records that correspond to the extension of 𝑑𝑠𝑖 . Data sources may come                   instantiations from 𝜙𝐷𝑆 that satisfy the conjunction of the predicates
+in various formats, e.g., tabular representation, XML, or JSON. Lastly,                   in the body of a mapping rule are used to generate the instances of
+𝑀 is a set of Horn clauses body(𝑋):-head(𝑌 ) that follow the Global                       the predicate in the head of the rule. The integrated database can be
+As View (GAV) approach (Namici et al. [30] and Iglesias et al. [31]),                     specified in various data models. However, without loss of generality,
+i.e., 𝑏𝑜𝑑𝑦(𝑋) is a conjunction of predicates in 𝜃𝐷𝑆 , and ℎ𝑒𝑎𝑑(𝑋) is a                    we assume that it corresponds to a directed edge-labeled graph.
+predicate representing concepts and properties in 𝜃𝑈 . Variables in 𝑌                         RDF is a data model for representing directed edge-labeled graphs
+are all in 𝑋, and the rule head may include functions.                                    as a set of triples, following the subject–predicate–object structure.
+
+                                                                                      4
+A.J. Diaz-Honrubia et al.                                                                                                           Information Fusion 112 (2024) 102557
+
+
+Subjects and objects are entities or resources, while predicates are                    data duplication, e.g., Iglesias et al. [31,44]. Furthermore, changes
+relations between subjects and objects, just like sentences. An RDF                     in the data sources can be managed incrementally by updating the
+specification can be represented by a graph 𝛿(𝐷𝐼𝑆) =  = ⟨𝑉 , 𝐸 ⟩,                    mappings rather than reprocessing the entire dataset, minimizing, thus,
+where nodes represent the entities of the unified schema 𝑈 , while                      synchronization challenges and computational costs. PALADIN facili-
+directed edges represent instances of properties 𝑈 that associate an                    tates the detection of constraint violations and can resort to mapping
+entity representing a subject with an entity that is the object of the                  assertions to identify the source of invalid data points, thereby reducing
+property. The declarative definition of  in terms of a data integra-                   computational overhead and manual effort.
+tion system 𝐷𝐼𝑆 enables maintainability by facilitating updates in
+the presence of changes generated as a result of schema evolution,                      2.2. Motivating example
+which can be common whenever different teams maintain an RDF
+graph [37]. More importantly, these declarative definitions provide                         This subsection describes a motivating example to illustrate the
+the basis for tracing data provenance [38] and diachronic (temporal                     need for PALADIN by providing a first approach to solving the foreseen
+and provenance) annotations [39] needed to ensure traceability and                      problems. Consider an RDF-based KG that contains information about
+maintainability in data management.                                                     the history of the assistant, associate, and full professors of universities,
+    The Shapes Constraint Language (SHACL) [16] is the language                         as shown in Fig. 1(a). As can be seen, there are certain requirements
+recommended by W3C to model integrity constraints over RDF graphs,                      that need to be met in order for a person to be promoted to the
+and SPARQL [40] is the W3C recommendation for specifying queries                        next rank, e.g., the abstract requirement academic requirements 1 needs
+against RDF graphs. Following the syntax proposed in [41], a shape                      to be fulfilled for the promotion from assistant professor to associate
+schema,  = ⟨𝑆, targ, def⟩, is defined as a triple in which 𝑆 is the                    professor. It is obvious that the data management of the different roles
+set of shape names, targ is a function which assigns a target query to                  is based on a process.
+each 𝑠 ∈ 𝑆, and def is another function that assigns a constraint to                        Fig. 1(b) shows an example of a full professor as part of the RDF-
+each 𝑠 ∈ 𝑆. The purpose of the target query (usually specified using                    based KG. Note that John Smith belongs to the class of full professors
+SPARQL) in a shape 𝑄𝑠 = targ(𝑠), 𝑠 ∈ 𝑆, is to restrict the entities in                  but also to the one of the previous assistant and associate professors,
+the RDF graph, , for which def(𝑠) will be evaluated. The result of the                 respectively. The entire career history is kept, including the start and
+evaluation of a SPARQL query 𝑄 over , [[𝑄]] , corresponds to a set of                 end dates of the different positions John Smith held. For the sake
+mappings from the variables in 𝑄 to the entities in  that satisfy the                  of simplicity, the example only considers the previous positions and
+graph patterns in 𝑄 [42]. A dependency graph, 𝛷 , associated with a                    omits further constraints such as number of publications. In order to
+shape schema  is a directed graph where shapes in  are represented                    validate that John Smith was in fact an associate professor before he
+as nodes, and an edge (𝑠𝑖 , 𝑠𝑗 ) indicates that 𝑠𝑗 appears in def(𝑠𝑖 ), i.e., the       became a full professor, SHACL can be used. SHACL constraints are
+constraint of 𝑠𝑖 . An assignment, 𝜎(𝑣, 𝑠), with 𝑣 ∈ 𝑉 and 𝑠 ∈ 𝑆, is a                  expressed as shapes, i.e., a set of constraints that are imposed over the
+Boolean function which takes the value 𝑡𝑟𝑢𝑒 if 𝑣 ∈ targ(𝑠) and 𝑓 𝑎𝑙𝑠𝑒 in                same entities in the data. The entities targeted by a shape might be
+the other case. The interpretation of a constraint of a shape 𝜙𝑠 = def(𝑠),              all entities of a certain class, i.e., full professors or previous associate
+𝑠 ∈ 𝑆, in an entity 𝑣 ∈ 𝑉 , according to an assignment 𝜎,2 [𝜙𝑠 ],𝑣,𝜎 , is a           professors. Fig. 1(c) shows an example of how the career advancements
+Boolean function which indicates whether 𝑣 satisfies 𝜙𝑠 given 𝜎.                        could be modeled using SHACL. It can be observed that the current
+    The W3C also recommends the PROV-O ontology [43] to describe                        assistant professors are not connected to any other shape. Additionally,
+the provenance of entities when multiple origins are available, as in                   SHACL depends on the existence of the classes representing previous
+the case of information coming from different sources. For this purpose,                positions, i.e., PreviousAssistantProfessor and PreviousAssociateProfessor.
+PROV-O defines three classes: entity to model a physical, conceptual, or                But not only that, the constraint that the associate professor position
+digital entity whose provenance is being described; activity to represent               has to be completed before the start of the full professor position can
+the creation, consumption, or transformation process that produces a                    only be expressed with so-called SPARQL constraints, i.e., defining a
+change in a given entity; and agent to express a person, process, or                    SHACL constraint with a SPARQL query. Hence, the constraint cannot
+model responsible for a given activity. Using a declarative definition                  be expressed with the actual language and relies on executing a query.
+of a KG based on data integration systems enables provenance tracing,                       Fig. 1(d) shows the representation of the same constraints using
+while PROV-O provides the concepts to document diachronic (temporal                     PALADIN. The introduction of the classes of previous positions is
+and provenance) annotation.                                                             not needed for PALADIN. The top node represents the root of the
+    The focus of this paper is to introduce PALADIN and show the                        validation. All employees are checked with regards to whether they
+benefits of having a data model-agnostic formalism for specifying and                   previously belonged to the groups of assistant and associate professors.
+validating constraints based on shapes. A natural application of PAL-                   If this constraint is met, the employee is a valid full professor (see
+ADIN and data integration systems can facilitate the detection of the                   left child). If not, the constraints for associate professors are checked
+cause of a constraint violation. In particular, mapping assertions from                 (see right child). Again, valid associate professors are on the left and
+data integration systems can be used during PALADIN constraint valida-                  the violations on the right. This structure allows evaluating constraints
+tion to identify the source of the data point that invalidates a particular             based on the (in-)validation of others, making it possible to model
+constraint. Furthermore, these mapping assertions correspond to build-                  constraints over process-based data. In this example, the violations of
+ing blocks that, together with the definition of PALADIN shape schemas                  associate professors are the valid assistant professors. In PALADIN, the
+over the data sources of a 𝐷𝐼𝑆 and their corresponding instances of                     constraint previously Assistant Professor is a query which checks that the
+the unified schema (e.g., in a KG), allow for tracing invalidations and                 start date of the associate professor position is after the end date of
+detecting their provenance. Lastly, PROV-O enables the documentation                    the assistant professor position, and similarly for the associate professor
+of these invalidations, resulting in a more precise description of the                  constraint.
+constraint validation process.                                                              Suppose the previously mentioned RDF-based KG is the result of
+    While there is inherent computational overhead in translating and                   executing a data integration system that fusions the information from
+synchronizing data, the use of a data model-agnostic formalism miti-                    all public universities. Checking the validity of the previous constraints
+gates these issues by utilizing efficient integration pipelines that reduce             also requires the validation of raw data stored in the sources of each
+                                                                                        integrated university. Existing shape-based validation languages such
+                                                                                        as SHACL [16] and ShEx [9,17] enable the definition of integrity con-
+  2
+    More formally, the notation is 𝜎(𝑣, 𝑠) but simplified here to 𝜎 for better          straints over RDF-based KGs. However, they cannot express constraints
+readability.                                                                            of evolving data in a natural way. Instead, they require additional data
+
+                                                                                    5
+A.J. Diaz-Honrubia et al.                                                                                                 Information Fusion 112 (2024) 102557
+
+
+
+
+                                                             Fig. 1. University system example.
+
+
+such as the classes of previous positions. Another drawback is that they         be defined as Horn clauses. Usually, the constraints are defined in
+can only be used to validate RDF-based KGs. In this paper, we present            the data manipulation language of the database management system.
+PALADIN, a language to express and validate constraints over data                In most relational database management systems, the user can define
+model-agnostic data integration systems that contain process-based data          for which events a constraint should be checked; data insertion or
+after performing an information fusion process. PALADIN enables the              deletion are examples for such triggering events. These triggers work
+definition of constraints over entities in a data integration system that        like high-level interrupts. Godfrey et al. [46] survey semantic models
+have previously validated or invalidated other integrity constraints,            and reasoning methods for managing integrity constraints, e.g., the
+allowing for the natural definition of constraints over entities that            consistency definition where a database state must be consistent with
+undergo a process and whose characteristics change along the way.                certain integrity constraints and the entailment definition where the
+                                                                                 integrity constraints must be entailed (provable) from the database.
+3. Related work                                                                  Generally, when checking integrity constraints, only the new records
+                                                                                 need to be checked for violations and not the entire relation. This can
+Integrity constraints over relational databases. There are two kinds of          be done by computing the derivative of an expression to find the change
+integrity constraints in relational database management systems: (i)             in said expression caused by a change in the relation [45]. Integrity
+constraints over the structure, and (ii) constraints over the data [45].         constraints can also be used in other applications than just consistency
+One example of the first type of constraints is the uniqueness of the            checking [46]. One example of these applications is Semantic Query
+key. Foreign key constraints also belong to this category. The second            Optimization, in which the integrity constraints are used during plan-
+kind of constraints restrict the values of the attributes in a relation.         ning to speed up the query evaluation. Another example is cooperative
+These constraints can be as simple as age needing to be less than                answering, where integrity constraints can be used to provide additional
+150. But more complex calculations and dependencies on the values of             information to the query’s answer to disambiguate or clarify, e.g., if
+other attributes are also possible. Godfrey et al. [46] describe integrity       the query returns an empty answer because it violates an integrity
+constraints as meta-knowledge, i.e., knowledge the database has about            constraint. PALADIN checks the consistency of the database at different
+itself rather than knowledge about the world (domain). Furthermore,              stages of a process. As entities only need to fulfill the constraints of
+integrity constraints are not intended to generate data, but are used            the stages they belong to, PALADIN is closer to the concept of temporal
+to verify that the extensional and intensional data are consistent with          constraints [47] but with the difference that PALADIN does not rely on
+the represented model of the world. Hence, they are introduced to                timestamps.
+validate the changes to the database and ensure that the new state
+remains consistent. Integrity constraints can check the containment of           Integrity constraints over knowledge graphs. In contrast to relational
+the values of one attribute in one relation in the values of another             data-base management systems, RDF-based KGs usually do not im-
+attribute in another relation, as for example with the foreign key               pose integrity constraints during data ingestion. Ontologies – schemas
+constraints. Constraints that cannot be expressed as containment can             for RDF-based KGs – are defined using the Web Ontology Language
+
+                                                                             6
+A.J. Diaz-Honrubia et al.                                                                                                      Information Fusion 112 (2024) 102557
+
+
+(OWL) [48], a W3C recommendation. By using OWL, it is possible to                  described in [10]. In this article, the authors use Petri nets with data
+impose constraints over the schema. Consequently, the first attempts at            operations, which extend traditional Petri nets by providing specific
+defining integrity constraints over RDF-based KGs focus on extending               arcs to model data read and write operations. Similarly, Liu et al. [58]
+OWL for that purpose [19,20,49]. However, OWL is designed to define                adopt an approach in which WFIO-nets are proposed, these being a
+ontologies and follows the open world assumption, i.e., information                kind of Petri nets in which each transition is extended by adding their
+which is not modeled is assumed to be unknown. The evaluation of                   input and output data sets. While these works tackle the problem of
+integrity constraints assumes that information which is not modeled is             having a correct data flow between different sources and transformers,
+false, hence, following the closed world assumption. In other words, the           and they detect missing, redundant, and conflicting data errors, they do
+validation of integrity constraints checks whether the data is consistent          not address the problem of semantically validating data. A different ap-
+and complete at the time it is evaluated. OWL, however, is meant                   proach can be found in [59], in which every piece of data in a relational
+to check the validity of current and potentially future data while                 database is annotated with timestamps which define its lifetime and
+assuming that the data may be incomplete. Hence, OWL is not well-                  which are part of the primary key of the object, together with its unique
+suited for expressing integrity constraints. The SPARQL Protocol and               identifier. While this method makes it possible to trace all the states
+RDF Query Language (SPARQL) [40] is the language recommended by                    through which an object has passed, it does not provide a framework to
+W3C for querying RDF-based KGs. The SPARQL Inferencing Notation                    impose integrity constraints on those states. Zeng et al. [60] propose a
+(SPIN) [50], a W3C member submission, suggests the use of SPARQL                   model for the quality-driven selection of Web services within a process
+queries as constraints on top of RDF-based KGs, superseding the OWL-               model involving several Web services. The model is able to respect user
+based attempts. The Shapes Constraint Language (SHACL) [16] is the                 constraints such as the maximum execution price. While this approach
+next generation of SPIN and the W3C recommendation for defining                    deals with processes and respects constraints during the selection of
+integrity constraints over RDF-based KGs. As the name suggests, SHACL              the best execution plan, no data is validated. In contrast to approaches
+follows the idea of shapes with certain constraints, e.g., all persons             focused on process optimization, PALADIN is designed to validate
+having exactly one birth date. Corman et al. [51] define the semantics             process-based data while being data model-agnostic. Considering the
+for recursive SHACL shapes, which is intentionally left open in the                limitations of the aforementioned scenarios, we propose the PALADIN
+specification. In later work, Corman et al. [41] identify three tractable          language as a generalized framework capable of handling data from
+fragments of SHACL, as the evaluation of the full language is NP-                  diverse sources which model a temporal process, thereby enabling a
+complete. Shape Expressions (ShEx) [9,17] is a W3C member submission               comprehensive and flexible data validation paradigm.
+and alternative language to SHACL. ShEx also follows the idea of
+                                                                                   4. PALADIN - A language to describe constraints on data-driven
+shapes. ShEx is inspired by schema languages for XML and builds on
+                                                                                   processes
+regular bag expressions. The complexity and expressiveness of ShEx is
+studied by Staworko et al. [52]. As for SHACL, the validation of ShEx
+                                                                                       The objective of the PALADIN language is to define a set of in-
+is NP-complete. However, Staworko et al. identify tractable fragments
+                                                                                   tegrity constraints over concepts in a data integration system, 𝐷𝐼𝑆 =
+of ShEx. The semantics for recursive shapes in ShEx is proposed by
+                                                                                   ⟨𝑈 , 𝐷𝑆, 𝑀⟩, which are subject to a process and whose properties may
+Boneva et al. [53]. ShEx is similar to SHACL; the main difference in
+                                                                                   vary in each state. The unified schema 𝑈 of the 𝐷𝐼𝑆 can be graphically
+semantics is that ShEx allows only a single assignment, whereas SHACL
+                                                                                   represented by the use of a UML class-like diagram, in which concepts
+handles multiple possible assignments. Hence, a graph that is valid with
+                                                                                   are represented by classes in the diagram, properties in the unified
+respect to ShEx shapes is also valid for the equivalent SHACL shapes.
+                                                                                   schema are attributes in the diagram, and relationships are represented
+However, this does not hold in the other direction. Work on ShEx
+                                                                                   by directed associations in the diagram. Following with the motivating
+and SHACL is not limited to the efficient validation of the language.
+                                                                                   example presented in Section 2.2, Fig. 2 shows a diagram of a unified
+Thornton et al. [54] show how the use of ShEx during the data
+                                                                                   schema which has three concepts (Employee, Associate Professor (AP),
+modeling phase helps to resolve ambiguities in diagrams and natural
+                                                                                   and Full Professor (FP)), nine properties (three of them belonging to
+language. Garcia-Gonzalez and Labra-Gayo [55] propose mappings to                  each concept), and two relationships representing that an associate and
+translate constraints expressed in XML Schema into ShEx in order to                a full professor are related to one, and only one, employee. Note that
+validate data that are transformed from XML into RDF. Pareti et al. [56]           the information about a person when they were an associate professor
+propose SCL, a first order logic fragment. SCL can be used to determine            must not be deleted after promotion to full professor, since otherwise
+the satisfiability of a SHACL shape. Furthermore, SCL is capable of                we would lose the information about the process.
+deciding shape containment. The work by Pareti et al. also includes an
+extensive complexity study showing that many fragments of SCL are                  4.1. The PALADIN language: Syntax
+undecidable. Delva et al. [57] add provenance to the validation result
+of SHACL for explaining why an entity is valid by including all the                    With the unified schema 𝑈 in mind, we can assume without loss
+triples that contributed to the decision. The authors call these triples the       of generality that the database that results from evaluating the DIS is
+neighborhood. However, no explanations are given for entities that do              a graph expressed in RDF, 𝛿(𝐷𝐼𝑆) =  = ⟨𝑉 , 𝐸 ⟩. This subsection
+not conform to the constraints. The aforementioned approaches share                presents the syntax of the PALADIN language so that integrity con-
+one common issue: they cannot easily be used to validate processes.                straints can be checked over . First of all, each entity 𝑒 ∈ 𝑉 must
+Data preprocessing is required to precompute certain values and add                have a property that identifies it in its different states.
+artificial classes representing the different stages in the process. Hence,
+state-of-the-art approaches require the materialization of additional              Definition 1 (Entity Identifier). The entity identifier is one of the
+data in order to be capable of validating process-based data. PALADIN              properties of each entity; it must allow for the identification of the
+follows the idea of shapes but addresses the validation of process-based           particular object or idea that the entity represents, independently of
+data without the need of materializing additional data. Furthermore,               the state in which it is.
+PALADIN is data model-agnostic and, hence, can be used for more data
+models than state-of-the-art validators for SHACL and ShEx.                            Therefore, in Fig. 2, the same employee can be an associate profes-
+                                                                                   sor or a full professor at different points in time, but the entity identifier
+Integrity constraints over processes. Dealing with integrity constraints           of both (e.g., AP.id and FP.id) must be the same, and it cannot be
+over data which are subject to a process over time is not a topic that             repeated for a different employee. The PALADIN framework can check
+has been widely covered in the existing literature. One such approach              the consistency not only on single instances but also a set of instances.
+is the use of Petri nets to ensure the correctness of data flows, as               With this aim, the population is defined as follows.
+
+                                                                               7
+A.J. Diaz-Honrubia et al.                                                                                                                            Information Fusion 112 (2024) 102557
+
+
+
+
+                               Fig. 2. Graphical representation of a simple PALADIN unified schema to store the data of associate and full professors.
+
+
+Table 2
+Example of the extension of associate professors using the running example with two
+entities. It represents their associated data, which are stored in the 𝐷𝐼𝑆.
+ id                                Start_date                                   End_date
+ 1                                 2017-01-01                                   2021-12-31
+ 2                                 2020-01-01
+
+
+Table 3
+Example of the extension of full professors using the running example with three
+entities. It represents their associated data, which are stored in the 𝐷𝐼𝑆.
+ id                                Start_date                                   End_date
+                                                                                                                      Fig. 3. PALADIN tree defined by 𝛾1 , 𝛾2 , and 𝛾3 .
+ 1                                 2022-01-01                                   2021-12-31
+ 3                                 2023-01-01
+
+                                                                                                 Definition 4 (PALADIN Shape). A PALADIN shape is a quadruple of
+                                                                                                 the form 𝛾 = ⟨𝜙𝑇 , 𝜙𝑉 , 𝛾𝑇 𝑟𝑢𝑒 , 𝛾𝐹 𝑎𝑙𝑠𝑒 ⟩, where 𝜙𝑇 and 𝜙𝑉 are integrity
+Definition 2 (Population of the Problem). The population P of the                                constraints called target and validation constraints, respectively, and
+problem is a set of entity identifiers and, hence, represents the instances                      𝛾𝑇 𝑟𝑢𝑒 and 𝛾𝐹 𝑎𝑙𝑠𝑒 are PALADIN shapes or termination points □.
+of interest for the validation.
+                                                                                                     It can be seen that, with this definition, PALADIN shapes define a
+    Thus, the population of the problem is a subset of the entities                              binary tree structure in which each node represents a pair of integrity
+of a single concept or a subset of the entities of multiple concepts.                            constraints. For instance, in the case of the running example, the
+Tables 2 and 3 represent the extension of the associate professors                               following shapes represent the binary tree shown in Fig. 3:
+and full professors regarding the unified schema presented in Fig. 2,
+respectively. Given those instances, the problem population of the                               𝛾1 = ⟨𝜙𝑇1 , 𝜙𝑉1 , 𝛾2 , 𝛾3 ⟩   𝜙𝑇1 = ⊤
+example is 𝑃 = {1, 2, 3}.                                                                                                      𝜙𝑉1 = 𝜓𝐴𝑃 .𝑠𝑡𝑎𝑟𝑡_𝑑𝑎𝑡𝑒≠𝑁𝑈 𝐿𝐿
+    One of the most popular ways to check integrity constraints in                                                             𝜙𝑉1 = 𝜓𝐹 𝑃 .𝑖𝑑=𝐴𝑃 .𝑖𝑑
+the scope of RDF-based KGs is by means of shapes, which impose                                   𝛾2 = ⟨𝜙𝑇2 , 𝜙𝑉2 , □, □⟩       𝜙𝑇2 = ⊤
+constraints on the nodes of a graph. However, state-of-the-art languages                                                       𝜙𝑉2 = 𝜓𝐴𝑃 .𝑒𝑛𝑑_𝑑𝑎𝑡𝑒<𝐹 𝑃 .𝑠𝑡𝑎𝑟𝑡_𝑑𝑎𝑡𝑒
+for defining shapes do not provide a framework for expressing these                              𝛾3 = ⟨𝜙𝑇3 , 𝜙𝑉3 , □, □⟩       𝜙𝑇3 = ⊤
+constraints in a natural way when the same concept is subjected to                                                             𝜙𝑉3 = 𝜓𝐹 𝑃 .𝑠𝑎𝑙𝑎𝑟𝑦 > 80, 000
+a process which changes its properties. In PALADIN, the concepts of
+integrity constraint, shape and shape schema are adopted with the mod-                               In this example, 𝑎𝑡𝑡𝑟𝑖𝑏𝑢𝑡𝑒 ≠ 𝑁𝑈 𝐿𝐿 is used to denote that said
+ifications needed to adapt them to the particularities of PALADIN from                           attribute requires a non-empty value. The validation constraint of 𝛾1
+its process-based conception. In particular, PALADIN shapes include two                          checks that the start date for both categories of professorship is present
+integrity constraints instead of one, as happens in traditional shapes,                          in the data. Moreover, the validation constraint of 𝛾2 checks that the
+in which the concept of shape and integrity constraints are fused.                               end and start dates of both positions are coherent. In exceptional in-
+Therefore, based on the notation introduced by Labra-Gayo et al. for                             stances, when a university aims to recruit a highly respected professor,
+language S [21], the following definitions are given to define whether                           they may offer them a direct appointment as an FP. Considering that in
+a PALADIN shape schema 𝛴 is validated under a population 𝑃 .                                     such cases, the professor must earn more than $80,000 to reflect their
+                                                                                                 prestige, 𝛾3 covers this condition.
+Definition 3 (Integrity Constraint). An integrity constraint 𝜙 is defined                            It can be noticed that the syntax allows to define as a child a shape
+as follows:                                                                                      which has already been used as an ancestor shape too, e.g., it is possible
+                                                                                                 to define 𝛾2 = ⟨𝜙𝑇2 , 𝜙𝑉2 , 𝛾1 , □⟩. This flexibility, though it allows to
+ 𝜙    ∶∶=     ⊤                  true
+                                                                                                 model more complex processes, as explained in Section 5.5, it may also
+        |     𝜓𝑐𝑜𝑛𝑑              the atomic Boolean condition cond is fulfilled
+                                                                                                 introduce loops that need to be correctly treated in any implementation
+        |     𝛥𝑎,𝑑𝑎𝑡𝑎𝑡𝑦𝑝𝑒        attribute a is of type 𝑑𝑎𝑡𝑎𝑡𝑦𝑝𝑒
+                                                                                                 of the PALADIN language. Therefore, PALADIN shapes are primarily
+        |     𝜙1 ∧ 𝜙2            conjunction of 𝜙1 and 𝜙2 integrity constraints
+                                                                                                 thought to be used as binary trees and that is why they are referred to
+        |     ¬𝜙1                negation of integrity constraint 𝜙1
+                                                                                                 as such. It is not recommended to define loops between shapes.
+        |     ̂𝑏{𝑚𝑖𝑛, 𝑚𝑎𝑥}
+              𝑎,                 the value of property 𝑎 appears at least 𝑚𝑖𝑛 times
+                                 in the values of property 𝑏 and at most 𝑚𝑎𝑥 times
+                                                                                                 Definition 5 (PALADIN Shape Schema). A PALADIN shape schema is
+                                                                                                 defined as a 6-tuple 𝛴 = ⟨𝛤 , 𝐸,𝑆, 𝜆, 𝑃 , 𝐾⟩, where:
+   Recall that the population of the problem following the running
+                                                                                                      • 𝛤 is a set of PALADIN shapes– a shape 𝛾 ∈ 𝛤 is the root
+example is 𝑃 = {1, 2, 3}. A possible integrity constraint over this
+                                                                                                        of the PALADIN shape schema if and only if ∄𝛾0 ∈ 𝛤 , 𝛾0 =
+population can be formulated as follows:
+                                                                                                        ⟨𝜙𝑇0 , 𝜙𝑉0 , 𝛾, 𝛾0𝐹 𝑎𝑙𝑠𝑒 ⟩ ∨ 𝛾0 = ⟨𝜙𝑇0 , 𝜙𝑉0 , 𝛾0𝑇 𝑟𝑢𝑒 , 𝛾⟩.
+𝜙1 = 𝛥𝐹 𝑃 .𝑠𝑡𝑎𝑟𝑡_𝑑𝑎𝑡𝑒,𝑑𝑎𝑡𝑒 ∧ 𝛥𝐴𝑃 .𝑠𝑡𝑎𝑟𝑡_𝑑𝑎𝑡𝑒,𝑑𝑎𝑡𝑒 ∧ 𝜓𝐹 𝑃 .𝑠𝑡𝑎𝑟𝑡_𝑑𝑎𝑡𝑒>𝐴𝑃 .𝑠𝑡𝑎𝑟𝑡_𝑑𝑎𝑡𝑒                   • 𝐸 is a set of edges between PALADIN shapes in 𝛤 , i.e., 𝐸 ⊆
+   This constraint checks that the start dates of both full and associate                               𝛤 ×{𝑇 𝑟𝑢𝑒, 𝐹 𝑎𝑙𝑠𝑒}×𝛤 , s.t., (i) (𝛾1 , 𝑇 𝑟𝑢𝑒, 𝛾2 ) ∈ 𝐸 iff 𝛾1 = ⟨𝜙𝑇1 , 𝜙𝑉1 , 𝛾2 ,
+professorships are actually dates and that the start date of the full                                   𝛾1𝐹 𝑎𝑙𝑠𝑒 ⟩. (ii) (𝛾1 , 𝐹 𝑎𝑙𝑠𝑒, 𝛾2 ) ∈ 𝐸 iff 𝛾1 = ⟨𝜙𝑇1 , 𝜙𝑉1 , 𝛾1𝑇 𝑟𝑢𝑒 , 𝛾2 ⟩.
+professorship is after the start date of the previous position.                                       • 𝑆 is a set of labels.
+
+                                                                                             8
+A.J. Diaz-Honrubia et al.                                                                                                                   Information Fusion 112 (2024) 102557
+
+
+           • 𝜆 is a mapping function from shapes to labels, i.e., 𝜆 ∶ 𝛤 → 𝑆.             population 𝑝 ∈ 𝑃 if validating the target constraint of the shape implies
+           • 𝑃 is the population to be validated by the PALADIN shape                    validating the validation constraint of the shape as well.
+             schema.                                                                      [        ]𝑝        [ ]𝑝
+           • 𝐾 is the DIS over which the PALADIN shape schema is validated.                   𝜙𝑇        = 1 ⇒ 𝜙𝑉 = 1
+
+    Thus, a PALADIN shape schema defines not only the shapes but
+also their connections and corresponding labels for reference as well as                     The validation constraint represents the condition that an element
+the population and DIS which are validated with the PALADIN shape                        of the population needs to fulfill if it also fulfills the target constraint.
+schema. A valid PALADIN shape schema for the example in Fig. 3 is                        In the case of the running example,[the ]target [constraint     of 𝛾1 is true
+                                                                                                                                      𝑝1          ]𝑝3
+the following:                                                                           under 𝑝1 and 𝑝3 , respectively, i.e., 𝜙𝑇1       = 𝜙𝑇1        = 1. However,
+                                                                                         [    ]𝑝1         [   ]𝑝3
+𝛴1 = ⟨{𝛾1 , 𝛾2 , 𝛾3 }, 𝐸1 ,{‘‘Check positions’’, ‘‘Check dates’’,                         𝜙𝑉1     = 1 and 𝜙𝑉1     = 0 (since FP.start_date of 𝑝3 is not set), which
+        ‘‘FP was not AP’’},
+                                                                                         implies that 𝛾1 is valid under 𝑝1 , but not under 𝑝3 .
+        𝜆1 , {𝑝1 , 𝑝2 , 𝑝3 }, 𝐾1 ⟩
+where:
+                 𝐸1 = {(𝛾1 , 𝑇 𝑟𝑢𝑒, 𝛾2 ), (𝛾1 , 𝐹 𝑎𝑙𝑠𝑒, 𝛾3 )},                           Definition 8 (Target Population of a Shape). Let 𝛴 = ⟨𝛤 , 𝐸,𝑆, 𝜆, 𝑃 , 𝐾⟩,
+                      𝜆1 (‘‘Check positions’’) = 𝛾1 ,                                    𝛾 = ⟨𝜙𝑇 , 𝜙𝑉 , 𝛾𝑇 𝑟𝑢𝑒 , 𝛾𝐹 𝑎𝑙𝑠𝑒 ⟩ ∈ 𝛤 , and 𝑃 be a PALADIN shape schema,
+                         𝜆1 (‘‘Check dates’’) = 𝛾2 ,                                     a PALADIN shape of the PALADIN shape schema, and a population,
+                                                                                         respectively. The target population 𝑃𝛾 of 𝛾 is the subset of 𝑃 which
+                       𝜆1 (‘‘FP was not AP’’) = 𝛾3 ,                                                                                         { [ ]𝑝           }
+                        𝑝1 , 𝑝2 , and 𝑝3 as before,                                      is inductively defined as follows, where 𝑇 = 𝑝∕ 𝜙𝑇 = 1, 𝑝 ∈ 𝑃 is
+𝐾1 is the DIS from Fig. 2 with the data from Tables 2 and 3                              the subset of the population that validates the target constraint of the
+                                                                                         PALADIN shape:
+                                                                                         Base case (the shape 𝛾 ∈ 𝛤 does not have predecessors):
+4.2. The PALADIN language: Semantics
+                                                                                          𝑃𝛾 = 𝑇 if ∄𝛾0 ∈ 𝛤 , 𝛾0 = ⟨𝜙𝑇0 , 𝜙𝑉0 , 𝛾, 𝛾0𝐹 𝑎𝑙𝑠𝑒 ⟩ ∨ 𝛾0 = ⟨𝜙𝑇0 , 𝜙𝑉0 , 𝛾0𝑇 𝑟𝑢𝑒 , 𝛾⟩
+    Now that the syntax of the PALADIN language has been defined in
+the previous subsection, this subsection presents its semantics, i.e., how               Inductive case (the shape 𝛾 ∈ 𝛤 is the left or right child of the other
+to evaluate integrity constraints and how to evaluate a PALADIN shape                    shape, respectively):
+and a PALADIN shape schema under a given population.
+                                                                                               {     { [ ]𝑝             }
+                                                                                                 𝑇 ∩ 𝑝∕ 𝜙𝑉0 = 1, 𝑝 ∈ 𝑃𝛾0 if ∃𝛾0 ∈ 𝛤 , 𝛾0 = ⟨𝜙𝑇0 , 𝜙𝑉0 , 𝛾, 𝛾0𝐹 𝑎𝑙𝑠𝑒 ⟩
+                                                                                          𝑃𝛾 =       { [ ]𝑝             }
+Definition 6 (Integrity Constraint Evaluation Function). Given an instance                       𝑇 ∩ 𝑝∕ 𝜙𝑉0 = 0, 𝑝 ∈ 𝑃𝛾0 if ∃𝛾0 ∈ 𝛤 , 𝛾0 = ⟨𝜙𝑇0 , 𝜙𝑉0 , 𝛾0𝑇 𝑟𝑢𝑒 , 𝛾⟩
+of a population 𝑝 ∈ 𝑃 and an integrity constraint 𝜙 ∈ 𝛷, the evaluation
+function of 𝜙 under 𝑝, [𝜙]𝑝 ∶ 𝛷 × 𝑃 → {0, 1}, is defined as follows:                         This means that the instances of the population which fulfill the
+                                                                                         validation constraint will be sent to the left subtree as members of its
+    [⊤]𝑝                    =   1                                                        population, and the ones that do not fulfill the constraint will be sent to
+    [       ]𝑝
+      𝜓𝑐𝑜𝑛𝑑                 =   1 iff cond is defined over the attributes of p and       the right subtree. Moreover, the validation constraint of the PALADIN
+                                is satisfied, otherwise 0                                shape 𝜙𝑉 is only evaluated on those elements of the population that
+    [                 ]𝑝
+        𝛥𝑎,𝑑𝑎𝑡𝑎𝑡𝑦𝑝𝑒         =   1 iff 𝑎 ∈ 𝐴 is an attribute of p and it is of type       fulfill the target constraint 𝜙𝑇 . Therefore, the target population of a
+                                datatype, otherwise 0                                    PALADIN shape is the intersection between the instances that are sent
+    [        ]𝑝                      {[ ]𝑝 [ ]𝑝 }
+      𝜙 ∧𝜙                  =   𝑚𝑖𝑛 𝜙1 , 𝜙2                                              by its parent shape and the instances which fulfill the target constraint
+    [ 1 ]𝑝 2                        [ ]𝑝
+      ¬𝜙                    =   1 − 𝜙1                                                   of that shape. In the root shape of the running example (see Fig. 3) the
+    [ 1            ]𝑝
+      ̂𝑏{𝑚𝑖𝑛, 𝑚𝑎𝑥}
+      𝑎,                    =   1 iff 𝑚𝑖𝑛 ≤ 𝑐𝑜𝑢𝑛𝑡(𝑣) ≤ 𝑚𝑎𝑥 for the value v of            target constraint is 𝜙𝑇1 = ⊤, therefore, the population of 𝛾1 is 𝑃𝛾1 =
+                                property 𝑏 ∈ 𝜃𝑈 and instance 𝑝 ∈ 𝑃 that 𝑎 ∈ 𝜃𝑈                        ]𝑝1As before,
+                                                                                         𝑃 = {1,[ 2, 3}.      [    ]let
+                                                                                                                    𝑝2
+                                                                                                                        𝑝𝑖 denote[ the] corresponding element 𝑖 ∈ 𝑃 .
+                                                                                                                                       𝑝3
+                                takes in any element of P, otherwise 0                   Given 𝜙𝑉1        = 1, 𝜙𝑉1      = 1, and 𝜙𝑉1      = 0, 𝑝1 and 𝑝2 are sent to 𝛾2
+
+    Let 𝑝1 be the element 1 ∈ 𝑃 . If the aforementioned integrity                        while 𝑝3 is sent to 𝛾3 . Moreover, since 𝜙𝑇2 = 𝜙𝑇3 = ⊤, the populations
+constraint 𝜙1 is evaluated under 𝑝1 , the result is 1, i.e., 𝑝1 validates                of the shapes 𝛾2 and 𝛾3 are 𝑃𝛾2 = {𝑝1 , 𝑝2 , 𝑝3 } ∩ {𝑝1 , 𝑝2 } = {𝑝1 , 𝑝2 } and
+𝜙1 , since:                                                                              𝑃𝛾3 = {𝑝1 , 𝑝2 , 𝑝3 } ∩ {𝑝3 } = {𝑝3 }, respectively.
+[ ]𝑝1        [
+ 𝜙1       = 𝛥𝐹 𝑃 .𝑠𝑡𝑎𝑟𝑡_𝑑𝑎𝑡𝑒,𝑑𝑎𝑡𝑒 ∧ 𝛥𝐴𝑃 .𝑠𝑡𝑎𝑟𝑡_𝑑𝑎𝑡𝑒,𝑑𝑎𝑡𝑒                                 Definition 9 (Validation of a Shape Schema Under a Population). Let
+                                              ]𝑝
+             ∧𝜓𝐹 𝑃 .𝑠𝑡𝑎𝑟𝑡_𝑑𝑎𝑡𝑒>𝐴𝑃 .𝑠𝑡𝑎𝑟𝑡_𝑑𝑎𝑡𝑒 1                                          𝛴 = ⟨𝛤 , 𝐸,𝑆, 𝜆, 𝑃 , 𝐾⟩ be a PALADIN shape schema. 𝑃 is said to validate
+                  {[                      ]𝑝1 [             ]𝑝
+          = 𝑚𝑖𝑛 𝛥𝐹 𝑃 .𝑠𝑡𝑎𝑟𝑡_𝑑𝑎𝑡𝑒,𝑑𝑎𝑡𝑒 , 𝛥𝐴𝑃 .𝑠𝑡𝑎𝑟𝑡_𝑑𝑎𝑡𝑒,𝑑𝑎𝑡𝑒 1 ,                         𝛴 if, for all the instances in the population 𝑝 ∈ 𝑃 and all the shapes in
+          [                                ]𝑝 }                                          the PALADIN shape schema 𝛾 = ⟨𝜙𝑇 , 𝜙𝑉 , 𝛾𝑇 𝑟𝑢𝑒 , 𝛾𝐹 𝑎𝑙𝑠𝑒 ⟩ ∈ 𝛤 , 𝑝 belonging
+            𝜓𝐹 𝑃 .𝑠𝑡𝑎𝑟𝑡_𝑑𝑎𝑡𝑒>𝐴𝑃 .𝑠𝑡𝑎𝑟𝑡_𝑑𝑎𝑡𝑒 1
+                                                                                         to the target population of the shape 𝛾 implies that the validation
+          = 𝑚𝑖𝑛{1, 1, 1} = 1
+                                                                                         constraint of 𝛾 is met under 𝑝:
+       Let 𝑝3 be the element 3 ∈ 𝑃 , then the result is 0 (invalidation), since:                              [ ]𝑝
+[      ]𝑝3     [                                                                          ∀𝛾 ∈ 𝛤 , 𝑝 ∈ 𝑃𝛾 ⇒ 𝜙𝑉 = 1
+    𝜙1       = 𝛥𝐹 𝑃 .𝑠𝑡𝑎𝑟𝑡_𝑑𝑎𝑡𝑒,𝑑𝑎𝑡𝑒 ∧ 𝛥𝐴𝑃 .𝑠𝑡𝑎𝑟𝑡_𝑑𝑎𝑡𝑒,𝑑𝑎𝑡𝑒 ∧
+                                               ]𝑝
+               𝜓𝐹 𝑃 .𝑠𝑡𝑎𝑟𝑡_𝑑𝑎𝑡𝑒>𝐴𝑃 .𝑠𝑡𝑎𝑟𝑡_𝑑𝑎𝑡𝑒 3
+                   {[                       ]𝑝3 [              ]𝑝
+             = 𝑚𝑖𝑛 𝛥𝐹 𝑃 .𝑠𝑡𝑎𝑟𝑡_𝑑𝑎𝑡𝑒,𝑑𝑎𝑡𝑒 , 𝛥𝐴𝑃 .𝑠𝑡𝑎𝑟𝑡_𝑑𝑎𝑡𝑒,𝑑𝑎𝑡𝑒 3 ,                          For a PALADIN shape schema to be valid under a certain population,
+               [                                 ]𝑝3 }                                   any instance of the population that belongs to the target population of
+                 𝜓𝐹 𝑃 .𝑠𝑡𝑎𝑟𝑡_𝑑𝑎𝑡𝑒>𝐴𝑃 .𝑠𝑡𝑎𝑟𝑡_𝑑𝑎𝑡𝑒
+                                                                                         any PALADIN shape needs to fulfill the validation integrity constraint
+                  = 𝑚𝑖𝑛{0, 1, 0} = 0                                                     of that node. However, as the objective of PALADIN is not only to
+                                                                                         validate data, but also to detect the inconsistencies when the data are
+Definition 7 (Validation of a Shape Under a Population Member). Let                      not validated, the inclusion of the elements that invalidate a validation
+𝛾 = ⟨𝜙𝑇 , 𝜙𝑉 , 𝛾𝑇 𝑟𝑢𝑒 , 𝛾𝐹 𝑎𝑙𝑠𝑒 ⟩ and 𝑃 be a PALADIN shape and a population,             constraint in the right child can be very useful to identify sources of
+respectively. The shape 𝛾 is said to be validated by an element of the                   data inconsistencies.
+
+                                                                                     9
+A.J. Diaz-Honrubia et al.                                                                                                                        Information Fusion 112 (2024) 102557
+
+
+Definition 10 (Evaluation of a Shape Schema Under a Population). Let
+𝛴 = ⟨𝛤 , 𝐸,𝑆, 𝜆, 𝑃 , 𝐾⟩ be a PALADIN shape schema. The functions                             where 𝑒𝑣𝑎𝑙𝐷𝐹 𝑆 + (𝛤 , 𝑃 ) and 𝑒𝑣𝑎𝑙𝐷𝐹 𝑆 − (𝛤 , 𝑃 ) are inductively defined
+𝑒𝑣𝑎𝑙+ (𝛤 , 𝑃 ) and 𝑒𝑣𝑎𝑙− (𝛤 , 𝑃 ) assign to each shape 𝛾 ∈ 𝛤 the entities                over 𝛤 as follows:
+𝑝 ∈ 𝑃 that satisfy and do not satisfy 𝛾, respectively. The function                      Base Case: 𝛤 = {𝛾} where 𝛾 = ⟨𝜙𝑇 , 𝜙𝑉 , □, □⟩. Suppose 𝑃 + corresponds
+eval(𝛤 , 𝑃 ) corresponds to the evaluation of the shapes in 𝛤 under 𝑃                    to the set of entities 𝑝 ∈ 𝑃 that meet the target constraint 𝜙𝑇 and
+                                                                                                                                               [ ]𝑝        [ ]𝑝
+which returns the pair (𝑒𝑣𝑎𝑙+ (𝛤 , 𝑃 ), 𝑒𝑣𝑎𝑙− (𝛤 , 𝑃 )):                                 validate the constraint 𝜙𝑉 , i.e., 𝑃 + = {𝑝 ∣ 𝑝 ∈ 𝑃 ∧ 𝜙𝑇 = 1∧ 𝜙𝑉 = 1}.
+                                                                                         Similarly, 𝑃 − corresponds to the set of entities 𝑝 ∈ 𝑃 that meet the
+ 𝑒𝑣𝑎𝑙(𝛤 , 𝑃 ) = (𝑒𝑣𝑎𝑙+ (𝛤 , 𝑃 ), 𝑒𝑣𝑎𝑙− (𝛤 , 𝑃 ))                                         target constraint 𝜙𝑇 and invalidate the constraint 𝜙𝑉 , i.e., 𝑃 − = {𝑝 ∣
+                                                                                                   [ ]𝑝          [ ]𝑝
+                                                                                         𝑝 ∈ 𝑃 ∧ 𝜙𝑇       = 1 ∧ 𝜙𝑉        = 0}. Then, consider the following base
+where 𝑒𝑣𝑎𝑙+ (𝛤 , 𝑃 ) and 𝑒𝑣𝑎𝑙− (𝛤 , 𝑃 ) are inductively defined over the                 definitions of 𝑒𝑣𝑎𝑙𝐷𝐹 𝑆 + (𝛤 , 𝑃 ) and 𝑒𝑣𝑎𝑙𝐷𝐹 𝑆 − (𝛤 , 𝑃 ):
+structure of 𝛤 as follows:
+                                                                                          𝑒𝑣𝑎𝑙𝐷𝐹 𝑆 + (𝛤 , 𝑃 ) = {(𝜆(𝛾), 𝑃 + )}
+Base Case: 𝛤 = {𝛾} where 𝛾 = ⟨𝜙𝑇 , 𝜙𝑉 , □, □⟩. Suppose 𝑃 + corresponds
+to the set of entities 𝑝 ∈ 𝑃 that meet the target constraint 𝜙𝑇 and
+                                                     [ ]𝑝     [ ]𝑝
+validate the constraint 𝜙𝑉 , i.e., 𝑃 + = {𝑝 ∣ 𝑝 ∈ 𝑃 ∧ 𝜙𝑇 = 1∧ 𝜙𝑉 = 1}.                    𝑒𝑣𝑎𝑙𝐷𝐹 𝑆 − (𝛤 , 𝑃 ) = {(𝜆(𝛾), 𝑃 − )}
+             −
+Similarly, 𝑃 corresponds to the set of entities 𝑝 ∈ 𝑃 that meet the
+target constraint 𝜙𝑇 and invalidate the constraint 𝜙𝑉 , i.e., 𝑃 − = {𝑝 ∣
+          [ ]𝑝           [ ]𝑝                                                            Inductive Case: Suppose 𝛤 includes the shape 𝛾 = ⟨𝜙𝑇 , 𝜙𝑉 , 𝛾𝑇 𝑟𝑢𝑒 , 𝛾𝐹 𝑎𝑙𝑠𝑒 ⟩
+𝑝 ∈ 𝑃 ∧ 𝜙𝑇       = 1 ∧ 𝜙𝑉       = 0}. Then, consider the following base
+definitions of 𝑒𝑣𝑎𝑙 (𝛤 , 𝑃 ) and 𝑒𝑣𝑎𝑙− (𝛤 , 𝑃 ):
+                   +                                                                     with no ascendant shapes in 𝛤 . Also, suppose that 𝛤𝑇 𝑟𝑢𝑒 is a subset of 𝛤
+                                                                                         that only includes 𝛾𝑇 𝑟𝑢𝑒 and all the descendant shapes of 𝛾𝑇 𝑟𝑢𝑒 and 𝛤𝐹 𝑎𝑙𝑠𝑒
+ 𝑒𝑣𝑎𝑙+ (𝛤 , 𝑃 ) = {(𝜆(𝛾), 𝑃 + )}                                                         is a subset of 𝛤 that only includes 𝛾𝐹 𝑎𝑙𝑠𝑒 and all the descendant shapes of
+                                                                                         𝛾𝐹 𝑎𝑙𝑠𝑒 . Let 𝑃 + be the set of entities 𝑝 ∈ 𝑃 that meet the target constraint
+                                                                                                                                                               [ ]𝑝
+                                                                                         𝜙𝑇 and validate the constraint 𝜙𝑉 , i.e., 𝑃 + = {𝑝 ∣ 𝑝 ∈ 𝑃 ∧ 𝜙𝑇 =
+                                                                                              [ ]𝑝
+ 𝑒𝑣𝑎𝑙− (𝛤 , 𝑃 ) = {(𝜆(𝛾), 𝑃 − )}                                                                                   −
+                                                                                         1 ∧ 𝜙𝑉 = 1}. Let 𝑃 be the set of entities 𝑝 ∈ 𝑃 that meet the target
+                                                                                         constraint 𝜙𝑇 and invalidate the constraint 𝜙𝑉 , i.e., 𝑃 − = {𝑝 ∣ 𝑝 ∈
+                                                                                               [ ]𝑝            [ ]𝑝
+Inductive Case: Suppose 𝛤 includes the shape 𝛾 = ⟨𝜙𝑇 , 𝜙𝑉 , 𝛾𝑇 𝑟𝑢𝑒 , 𝛾𝐹 𝑎𝑙𝑠𝑒 ⟩           𝑃 ∧ 𝜙𝑇         = 1 ∧ 𝜙𝑉      = 0}. Then, consider the following inductive
+with no ascendant shapes in 𝛤 . Also, suppose that 𝛤𝑇 𝑟𝑢𝑒 is a subset of                 definitions of 𝑒𝑣𝑎𝑙𝐷𝐹 𝑆 + (𝛤 , 𝑃 ) and 𝑒𝑣𝑎𝑙𝐷𝐹 𝑆 − (𝛤 , 𝑃 ):
+𝛤 that only includes 𝛾𝑇 𝑟𝑢𝑒 and all the descendant shapes of 𝛾𝑇 𝑟𝑢𝑒 and
+𝛤𝐹 𝑎𝑙𝑠𝑒 is a subset of 𝛤 that only includes 𝛾𝐹 𝑎𝑙𝑠𝑒 and all the descendant
+                                                                                          𝑒𝑣𝑎𝑙𝐷𝐹 𝑆 + (𝛤 , 𝑃 ) = 𝑒𝑣𝑎𝑙𝐷𝐹 𝑆 + (𝛤𝑇 𝑟𝑢𝑒 , 𝑃 + ) ∪ {(𝜆(𝛾), 𝑃 + )} ∪ 𝑒𝑣𝑎𝑙𝐷𝐹 𝑆 + (𝛤𝐹 𝑎𝑙𝑠𝑒 , 𝑃 − )
+shapes of 𝛾𝐹 𝑎𝑙𝑠𝑒 . Let 𝑃 + be the set of entities 𝑝 ∈ 𝑃 that meet the
+target constraint 𝜙𝑇 and validate the constraint 𝜙𝑉 , i.e., 𝑃 + = {𝑝 ∣
+           [ ]𝑝         [ ]𝑝
+𝑝 ∈ 𝑃 ∧ 𝜙𝑇 = 1 ∧ 𝜙𝑉 = 1}. Let 𝑃 − be the set of entities 𝑝 ∈ 𝑃                            𝑒𝑣𝑎𝑙𝐷𝐹 𝑆 − (𝛤 , 𝑃 ) = 𝑒𝑣𝑎𝑙𝐷𝐹 𝑆 − (𝛤𝐹 𝑎𝑙𝑠𝑒 , 𝑃 − ) ∪ {(𝜆(𝛾), 𝑃 − )} ∪ 𝑒𝑣𝑎𝑙𝐷𝐹 𝑆 − (𝛤𝑇 𝑟𝑢𝑒 , 𝑃 + )
+that meet the target constraint 𝜙𝑇 and invalidate the constraint 𝜙𝑉 ,
+                            [ ]𝑝         [ ]𝑝
+i.e., 𝑃 − = {𝑝 ∣ 𝑝 ∈ 𝑃 ∧ 𝜙𝑇 = 1 ∧ 𝜙𝑉             = 0}. Then, consider the
+following inductive definitions of 𝑒𝑣𝑎𝑙+ (𝛤 , 𝑃 ) and 𝑒𝑣𝑎𝑙− (𝛤 , 𝑃 ):
+                                                                                         Definition 12 (BFS Evaluation of a Shape Schema). Let 𝛴 = ⟨𝛤 , 𝐸,𝑆, 𝜆,
+ 𝑒𝑣𝑎𝑙+ (𝛤 , 𝑃 ) = {(𝜆(𝛾), 𝑃 + )} ∪ 𝑒𝑣𝑎𝑙+ (𝛤𝑇 𝑟𝑢𝑒 , 𝑃 + ) ∪ 𝑒𝑣𝑎𝑙+ (𝛤𝐹 𝑎𝑙𝑠𝑒 , 𝑃 − )        𝑃 , 𝐾⟩ be a PALADIN shape schema. The functions 𝑒𝑣𝑎𝑙𝐵𝐹 𝑆 + (𝛤 , 𝑃 ) and
+                                                                                         𝑒𝑣𝑎𝑙𝐵𝐹 𝑆 − (𝛤 , 𝑃 ) –by following the breadth-first search– assign to each
+                                                                                         shape 𝛾 ∈ 𝛤 the entities 𝑝 ∈ 𝑃 that satisfy and do not satisfy 𝛾,
+ 𝑒𝑣𝑎𝑙− (𝛤 , 𝑃 ) = {(𝜆(𝛾), 𝑃 − )} ∪ 𝑒𝑣𝑎𝑙− (𝛤𝐹 𝑎𝑙𝑠𝑒 , 𝑃 − ) ∪ 𝑒𝑣𝑎𝑙− (𝛤𝑇 𝑟𝑢𝑒 , 𝑃 + )        respectively. The function evalBFS(𝛤 , 𝑃 ) corresponds to the evaluation
+                                                                                         of the shapes in 𝛤 under 𝑃 following a breadth-first search; it returns
+                                                                                         the pair (𝑒𝑣𝑎𝑙𝐵𝐹 𝑆 + (𝛤 , 𝑃 ), 𝑒𝑣𝑎𝑙𝐵𝐹 𝑆 − (𝛤 , 𝑃 )):
+   Following the running example, the result of evaluating the PAL-
+ADIN shape schema of Fig. 3 under the population defined in Tables 2                      𝑒𝑣𝑎𝑙𝐵𝐹 𝑆(𝛤 , 𝑃 ) = (𝑒𝑣𝑎𝑙𝐵𝐹 𝑆 + (𝛤 , 𝑃 ), 𝑒𝑣𝑎𝑙𝐵𝐹 𝑆 − (𝛤 , 𝑃 ))
+and 3 with 𝑝3 having a salary of $90,000 is the following:
+                                                                                          where 𝑒𝑣𝑎𝑙𝐷𝐹 𝑆 + (𝛤 , 𝑃 ) and 𝑒𝑣𝑎𝑙𝐵𝐹 𝑆 − (𝛤 , 𝑃 ) are inductively defined
+𝑒𝑣𝑎𝑙+ (𝛤 , 𝑃 ) = {    (𝙲𝚑𝚎𝚌𝚔 𝚙𝚘𝚜𝚒𝚝𝚒𝚘𝚗𝚜, {𝑝1 , 𝑝2 }),                                     over 𝛤 as follows:
+                      (𝙲𝚑𝚎𝚌𝚔 𝚍𝚊𝚝𝚎𝚜, {𝑝1 }),                                              Base Case: 𝛤 = {𝛾} where 𝛾 = ⟨𝜙𝑇 , 𝜙𝑉 , □, □⟩. Suppose 𝑃 + corresponds
+                      (𝙵𝙿 𝚠𝚊𝚜 𝚗𝚘𝚝 𝙰𝙿, {𝑝3 })                 }                           to the set of entities 𝑝 ∈ 𝑃 that meet the target constraint 𝜙𝑇 and
+                                                                                                                                               [ ]𝑝     [ ]𝑝
+𝑒𝑣𝑎𝑙− (𝛤 , 𝑃 ) = {    (𝙲𝚑𝚎𝚌𝚔 𝚙𝚘𝚜𝚒𝚝𝚒𝚘𝚗𝚜, {𝑝3 }),                                          validate the constraint 𝜙𝑉 , i.e., 𝑃 + = {𝑝 ∣ 𝑝 ∈ 𝑃 ∧ 𝜙𝑇 = 1∧ 𝜙𝑉 = 1}.
+                      (𝙲𝚑𝚎𝚌𝚔 𝚍𝚊𝚝𝚎𝚜, {𝑝2 }),                                              Similarly, 𝑃 − corresponds to the set of entities 𝑝 ∈ 𝑃 that meet the
+                      (𝙵𝙿 𝚠𝚊𝚜 𝚗𝚘𝚝 𝙰𝙿, ∅)                     }                           target constraint 𝜙𝑇 and invalidate the constraint 𝜙𝑉 , i.e., 𝑃 − = {𝑝 ∣
+                                                                                                   [ ]𝑝          [ ]𝑝
+   The evaluation of a shape schema under a population can be per-                       𝑝 ∈ 𝑃 ∧ 𝜙𝑇       = 1 ∧ 𝜙𝑉        = 0}. Then, consider the following base
+formed following various traversal strategies, e.g., Depth-first search                  definitions of 𝑒𝑣𝑎𝑙𝐵𝐹 𝑆 + (𝛤 , 𝑃 ) and 𝑒𝑣𝑎𝑙𝐵𝐹 𝑆 − (𝛤 , 𝑃 ):
+(DFS) or breadth-first search (BFS). The following two definitions state
+                                                                                          𝑒𝑣𝑎𝑙𝐵𝐹 𝑆 + (𝛤 , 𝑃 ) = {(𝜆(𝛾), 𝑃 + )}
+how the shapes in a PALADIN shape schema 𝛴 are evaluated following
+these two strategies.
+                                                                                          𝑒𝑣𝑎𝑙𝐵𝐹 𝑆 − (𝛤 , 𝑃 ) = {(𝜆(𝛾), 𝑃 − )}
+Definition 11 (DFS Evaluation of a Shape Schema). Let 𝛴 = ⟨𝛤 , 𝐸,𝑆, 𝜆,
+𝑃 , 𝐾⟩ be a PALADIN shape schema. The functions 𝑒𝑣𝑎𝑙𝐷𝐹 𝑆 + (𝛤 , 𝑃 ) and
+                                                                                         Inductive Case: Suppose 𝛤 includes the shape 𝛾 = ⟨𝜙𝑇 , 𝜙𝑉 , 𝛾𝑇 𝑟𝑢𝑒 , 𝛾𝐹 𝑎𝑙𝑠𝑒 ⟩
+𝑒𝑣𝑎𝑙𝐷𝐹 𝑆 − (𝛤 , 𝑃 ) – by following the depth-first search – assign to each
+                                                                                         with no ascendant shapes in 𝛤 . Also consider that 𝛾𝑇 𝑟𝑢𝑒 and 𝛾𝐹 𝑎𝑙𝑠𝑒 corre-
+shape 𝛾 ∈ 𝛤 the entities 𝑝 ∈ 𝑃 that satisfy and do not satisfy 𝛾,
+                                                                                         spond to the following shapes: 𝛾𝑇 𝑟𝑢𝑒 = ⟨𝜙𝑇 𝑟𝑢𝑒𝑇 , 𝜙𝑇 𝑟𝑢𝑒𝑉 , 𝛾𝑇 𝑟𝑢𝑒𝑇 𝑟𝑢𝑒 , 𝛾𝑇 𝑟𝑢𝑒𝐹 𝑎𝑙𝑠𝑒 ⟩
+respectively. The function evalDFS(𝛤 , 𝑃 ) corresponds to the evaluation
+                                                                                         and 𝛾𝐹 𝑎𝑙𝑠𝑒 = ⟨𝜙𝐹 𝑎𝑙𝑠𝑒𝑇 , 𝜙𝐹 𝑎𝑙𝑠𝑒𝑉 , 𝛾𝐹 𝑎𝑙𝑠𝑒𝑇 𝑟𝑢𝑒 , 𝛾𝐹 𝑎𝑙𝑠𝑒𝐹 𝑎𝑙𝑠𝑒 ⟩. Suppose 𝛤 is parti-
+of the shapes in 𝛤 under 𝑃 following a depth-first search; it returns the
+                                                                                         tioned into 𝛤0 , 𝛤𝑇 𝑟𝑢𝑒 , and 𝛤𝐹 𝑎𝑙𝑠𝑒 , where 𝛤0 includes the shapes 𝛾, 𝛾𝑇 𝑟𝑢𝑒 ,
+pair (𝑒𝑣𝑎𝑙𝐷𝐹 𝑆 + (𝛤 , 𝑃 ), 𝑒𝑣𝑎𝑙𝐷𝐹 𝑆 − (𝛤 , 𝑃 )):
+                                                                                         and 𝛾𝑇 𝑟𝑢𝑒 , while 𝛤𝑇 𝑟𝑢𝑒 comprises all the descendants of 𝛾𝑇 𝑟𝑢𝑒 and 𝛤𝐹 𝑎𝑙𝑠𝑒
+                                                                                         comprises all the descendants of 𝛾𝐹 𝑎𝑙𝑠𝑒 . Let 𝑃 + be the set of entities
+ 𝑒𝑣𝑎𝑙𝐷𝐹 𝑆(𝛤 , 𝑃 ) = (𝑒𝑣𝑎𝑙𝐷𝐹 𝑆 + (𝛤 , 𝑃 ), 𝑒𝑣𝑎𝑙𝐷𝐹 𝑆 − (𝛤 , 𝑃 ))                           𝑝 ∈ 𝑃 that meet the target constraint 𝜙𝑇 and validate the constraint
+
+                                                                                    10
+A.J. Diaz-Honrubia et al.                                                                                                                     Information Fusion 112 (2024) 102557
+
+                                       [    ]𝑝
+                                            [ ]𝑝
+𝜙𝑉 , i.e., 𝑃 + = {𝑝 ∣ 𝑝 ∈ 𝑃 ∧ 𝜙𝑇 = 1 ∧ 𝜙𝑉          = 1}. Let 𝑃 − be the                       Table 4
+                                                                                              Differences between the features provided by SHACL and by PALADIN.
+set of entities 𝑝 ∈ 𝑃 that meet the target constraint 𝜙𝑇 and invalidate
+                                              [ ]𝑝         [ ]𝑝                                Feature         SHACL                          PALADIN
+the constraint 𝜙𝑉 , i.e., 𝑃 − = {𝑝 ∣ 𝑝 ∈ 𝑃 ∧ 𝜙𝑇 = 1 ∧ 𝜙𝑉          = 0}.
+                                                                                               Data source     Knowledge graphs.              Any data integration system.
+Let 𝑃𝑇+𝑟𝑢𝑒 and 𝑃𝑇−𝑟𝑢𝑒 be the set of entities in 𝑃 + that meet the following
+                                         [       ]𝑝        [        ]𝑝                         Granularity     Integrity constraints can      Constraint specification is
+constraints: 𝑃𝑇+𝑟𝑢𝑒 = {𝑝 ∣ 𝑝 ∈ 𝑃 + ∧ 𝜙𝑇 𝑟𝑢𝑒𝑇         = 1 ∧ 𝜙𝑇 𝑟𝑢𝑒𝑉     = 1},                   of Integrity    only be specified over         performed over the instances of a
+                          [       ]𝑝        [       ]𝑝
+                                                                                               Constraints     attributes and relationships   population that results from the
+𝑃𝑇−𝑟𝑢𝑒 = {𝑝 ∣ 𝑝 ∈ 𝑃 + ∧ 𝜙𝑇 𝑟𝑢𝑒𝑇       = 1 ∧ 𝜙𝑇 𝑟𝑢𝑒𝑉    = 0}. Let 𝑃𝐹+𝑎𝑙𝑠𝑒 and
+                                                                                                               of classes in a knowledge      validation of a sequence of
+𝑃𝐹−𝑎𝑙𝑠𝑒 be the set of entities in 𝑃 − that meet the following constraints:
+                          [        ]𝑝        [        ]𝑝                                                       graph.                         constraints representing the steps
+𝑃𝐹+𝑎𝑙𝑠𝑒 = {𝑝 ∣ 𝑝 ∈ 𝑃 + ∧ 𝜙𝐹 𝑎𝑙𝑠𝑒𝑇      = 1 ∧ 𝜙𝐹 𝑎𝑙𝑠𝑒𝑉    = 1}, 𝑃𝐹−𝑎𝑙𝑠𝑒 = {𝑝 ∣                                                                 of a process.
+           [       ]𝑝       [         ]𝑝
+                                                                                               Scope of        Nodes in a knowledge           A population comprising instances
+𝑝 ∈ 𝑃 + ∧ 𝜙𝐹 𝑎𝑙𝑠𝑒𝑇 = 1 ∧ 𝜙𝐹 𝑎𝑙𝑠𝑒𝑉 = 0}. Then, consider the following                           Application     graph.                         from any type of data source.
+inductive definitions of 𝑒𝑣𝑎𝑙𝐵𝐹 𝑆 + (𝛤 , 𝑃 ) and 𝑒𝑣𝑎𝑙𝐵𝐹 𝑆 − (𝛤 , 𝑃 ):                          Target of       All the nodes defined to be    Specific population instances
+                                                                                               Shapes          validated (i.e., target        defined on the basis of the
+ 𝑒𝑣𝑎𝑙𝐵𝐹 𝑆 + (𝛤 , 𝑃 ) = {(𝜆(𝛾), 𝑃 + ), (𝜆(𝛾𝑇 𝑟𝑢𝑒 ), 𝑃𝑇+𝑟𝑢𝑒 ), (𝜆(𝛾𝐹 𝑎𝑙𝑠𝑒 ), 𝑃𝐹+𝑎𝑙𝑠𝑒 )}∪                         nodes).                        constraints of the ancestor nodes.
+
+                     𝑒𝑣𝑎𝑙𝐵𝐹 𝑆 + (𝛤𝑇 𝑟𝑢𝑒 , 𝑃𝑇+𝑟𝑢𝑒 ) ∪ 𝑒𝑣𝑎𝑙𝐵𝐹 𝑆 + (𝛤𝐹 𝑎𝑙𝑠𝑒 , 𝑃𝐹+𝑎𝑙𝑠𝑒 )           Scope of        Specific values of             Specific values of attributes of
+                                                                                               Validation      attributes and relationships   population instances and their
+                                                                                                               of the instances of classes    changes over the course of the
+ 𝑒𝑣𝑎𝑙𝐵𝐹 𝑆 − (𝛤 , 𝑃 ) = {(𝜆(𝛾), 𝑃 − ), (𝜆(𝛾𝑇 𝑟𝑢𝑒 ), 𝑃𝑇−𝑟𝑢𝑒 ), (𝜆(𝛾𝐹 𝑎𝑙𝑠𝑒 ), 𝑃𝐹−𝑎𝑙𝑠𝑒 )}∪                         in a knowledge graph.          represented process.
+                                                                                               Behavior        No further action is taken.    When a constraint is invalidated,
+                     𝑒𝑣𝑎𝑙𝐵𝐹 𝑆 − (𝛤𝑇 𝑟𝑢𝑒 , 𝑃𝑇−𝑟𝑢𝑒 ) ∪ 𝑒𝑣𝑎𝑙𝐵𝐹 𝑆 − (𝛤𝐹 𝑎𝑙𝑠𝑒 , 𝑃𝐹−𝑎𝑙𝑠𝑒 )           after                                          the instances of the population
+                                                                                               Constraint                                     that do not satisfy the constraint
+                                                                                               Violation                                      may be collected by another
+                                                                                                                                              shape so that further constraints
+ 𝑒𝑣𝑎𝑙𝐵𝐹 𝑆(𝛤 , 𝑃 ) = (𝑒𝑣𝑎𝑙𝐵𝐹 𝑆 + (𝛤 , 𝑃 ), 𝑒𝑣𝑎𝑙𝐵𝐹 𝑆 − (𝛤 , 𝑃 ))                                                                                can be evaluated.
+
+
+
+Complexity: Assuming an acyclic PALADIN shape schema, i.e., a PAL-
+                                                                                              SHACL and PALADIN is the behavior after constraint violations. In
+ADIN shape schema without cycles, the complexity of traversing the
+                                                                                              SHACL, no further action is taken once a constraint is violated, but
+PALADIN shape schema is (|𝐸| + |𝑉 |), where |𝑉 | is the number of
+                                                                                              PALADIN introduces a more flexible mechanism where instances that
+shapes in the PALADIN shape schema and |𝐸| the number of con-
+                                                                                              do not satisfy a given constraint can be further processed by subsequent
+nections between the shapes. Hence, the PALADIN shape schema can
+                                                                                              shapes. This feature enables the distinction between hard and soft
+be traversed in polynomial time (PTIME), i.e., polynomial in the size
+                                                                                              constraints. Hard constraints, defined as target integrity constraints, must
+of the PALADIN shape schema. Thus, the complexity of evaluating a
+                                                                                              be strictly met for the data to advance in the validation process.
+PALADIN shape schema depends on the complexity of the target and
+                                                                                              In contrast, soft constraints, defined as validation integrity constraints,
+constraint validation queries. Since PALADIN utilizes existing query                          permit further evaluation and processing of invalidated instances. This
+languages, its complexity depends on the query language used. This                            distinction is particularly significant as it enables PALADIN to handle
+is in contrast to SHACL or ShEx which by defining a completely new                            complex scenarios more effectively. For example, data that fails valida-
+language for the constraint validation are not bound to the complexity                        tion can be routed to specific shapes designed for handling exceptions,
+of any query language. In the case of a cyclic PALADIN shape schema,                          improving data quality iteratively, or conducting advanced analytics on
+assuming an efficient algorithm to detect and break cycles, the number                        the invalidated data. This flexibility ensures that PALADIN can adapt
+of shapes in the PALADIN shape schema increases. However, this only                           to a wide range of data validation and management needs, providing a
+changes the factor but not the overall complexity of the approach.                            robust framework for dynamic and evolving data processes.
+Let 𝜏 be the complexity class of the target and validation constraints                            Table 4 contains a summary of the differences between the features
+used in a PALADIN shape schema, then its evaluation complexity is                             provided by each. First, while SHACL is specifically designed for use
+𝑚𝑎𝑥(𝑃 𝑇 𝐼𝑀𝐸, 𝜏).                                                                              as a validation language over RDF-based KGs, PALADIN can be used
+    The complexity evaluating a query is dependent on the operators                           with any DIS, since it is data model-agnostic. Moreover, SHACL can
+used and the query language. The evaluation of a SPARQL query using                           only validate constraints over attributes and relationships in those KGs,
+only the operators AND and FILTER is in PTIME [42,61]. However, the                           while PALADIN can validate constraints over elements which have
+complexity increases to be NP-complete when the UNION operator is                             already validated or invalidated other constraints due to having been
+also used [42]. As demonstrated by Pérez et al. [42], the evaluation                          designed for process-based data validation. This is actually the main dif-
+of a SPARQL query using the operators AND, FILTER, and OPT is                                 ference with regards to SHACL, as achieving this behavior with SHACL
+PSPACE-complete; they also prove the same complexity for queries                              would require adding multiple artificial classes to the KG, which carries
+using AND, UNION, and OPT. For SQL, Chandra and Merlin [62] show                              the risk of adding new errors, making comprehension much more
+that the evaluation of a conjunctive query is NP-complete in general.                         difficult, and erasing the original meaning of the data and relationships.
+Considering an acyclic conjunctive query, i.e., a SQL query that has                          For instance, if we consider the running example, to check that a
+a join tree, the evaluation problem is tractable as demonstrated by                           full professor was an associate professor before, besides the natural
+Yannakakis [63]. To be more precise, the complexity is (|𝑄 ∥ 𝐷|) for                         classes ‘‘FullProfessor’’ and ‘‘AssociateProfessor’’, a new artificial class
+a query returning a Boolean value and (|𝑄‖𝐷‖𝑄(𝐷)|) where |𝑄| is                              ‘‘AssociateFullProfessor’’ is needed. The longer the process is, the more
+the size of the query, |𝐷| the size of the data, and |𝑄(𝐷) the size                           artificial classes are needed, since a new artificial class is needed for
+of the query result. Hence, the evaluation of an acyclic conjunctive                          each stage of the process.
+query in SQL is polynomial in the input/output. Thus, the complexity                              Another difference between these two validation languages is that,
+of evaluating an acycling conjunctive SQL query is in PTIME.                                  while the scope of application of SHACL is limited to nodes in the
+                                                                                              KG, for PALADIN it is a subset of the problem population because,
+4.3. Differences between SHACL and PALADIN                                                    once again, its focus is on the process involving the elements in the
+                                                                                              population instead of their properties and relationships. Furthermore,
+   This subsection describes the main differences between SHACL                               while the target of SHACL shapes is the entire subset of nodes to
+and the proposed PALADIN language. The main distinctions between                              validate, the target of a PALADIN shape is a subset of the population,
+
+                                                                                         11
+A.J. Diaz-Honrubia et al.                                                                                                            Information Fusion 112 (2024) 102557
+
+
+
+
+                                                     Fig. 4. Methodology for defining PALADIN shape schemas.
+
+
+which changes depending on the target and the validation of the                       5.2. The PALADIN architecture
+parent shape. Regarding the scope of validation, while SHACL is only
+meant to evaluate constraints over specific values of attributes and                      We propose a two-fold architecture that consists of components
+relationships in the instances of a KG, constraints in PALADIN, besides               for planning the evaluation of PALADIN shape schemas and executing
+being evaluated over values of attributes of instances of the population,             the planned evaluation. The architecture receives as input a PALADIN
+can also be evaluated over the change in the values of these attributes               shape schema, denoted as 𝛴 = ⟨𝛤 , 𝑆, 𝜆⟩, and a population 𝑃 from which
+over the course of the process. Finally, it can be seen that PALADIN                  data is sourced, with this data coming in various formats including
+is more flexible and allows the further checking of constraints over                  relational databases, RDF-based KGs, or NoSQL databases. PALADIN
+elements of the population which have already violated one previous                   outputs validated and invalidated constraints, describing them in terms
+                                                                                      of the entities or instances from the population associated with them.
+constraint, making it easier to find the origin of data inconsistencies.
+                                                                                      Fig. 5 depicts the PALADIN architecture, which comprises the following
+                                                                                      components: (i) the Shape Schema Traversal Planner, and (ii) the Shape
+5. Implementing and using PALADIN                                                     Schema Traversal Engine. In the following, each component is examined
+                                                                                      in depth; their functionality is illustrated in the context of a use case in
+                                                                                      Section 5.4.
+5.1. Methodology for defining PALADIN shape schemas
+                                                                                      Shape Schema Traversal Planner. Given a PALADIN shape schema
+                                                                                      𝛴 = ⟨𝛤 , 𝐸,𝑆, 𝜆, 𝑃 , 𝐾⟩, this component devises an evaluation plan for the
+    Fig. 4 depicts the methodology for defining a PALADIN shape                       set of shapes 𝛤 . Its decision-making process relies on several features of
+schema. Given the description of the process to validate, the first step              the shapes in 𝛤 , including statistics related to the number of shapes, the
+is to identify the different steps of the process. Then, for each step                topology of the set of shapes in 𝛤 , the population size, and the selec-
+of the process, a new shape is added to the PALADIN shape schema.                     tivity of each shape. The planner aims to determine the most suitable
+If the new shape is not the first shape, the parent shape needs to be                 strategy for traversing the shape schema during the evaluation process.
+identified, i.e., the shape representing the previous step in the process.            As described in Definitions 11 and 12, two primary strategies are
+It is important to note that with PALADIN each shape may have up                      considered. The planner analyzes each shape 𝛾 = ⟨𝜙𝑇 , 𝜙𝑉 , 𝛾𝑇 𝑟𝑢𝑒 , 𝛾𝐹 𝑎𝑙𝑠𝑒 ⟩
+to two child shapes: the child 𝛾True resembles the entities that are valid            in terms of the size of the populations 𝑃 + and 𝑃 − associated with it,
+according to the shape, while the child 𝛾False represents the entities that           as well as the number and topology of the descendant shapes 𝛾𝑇 𝑟𝑢𝑒
+violate the shape. If the current step follows for all entities that satisfy          and 𝛾𝐹 𝑎𝑙𝑠𝑒 . If 𝛤 corresponds to a balanced tree, the PALADIN shape
+                                                                                      schema is evaluated following a breadth-first strategy according to
+the previous one, the new shape is added as 𝛾True of the parent shape,
+                                                                                      Definition 12. On the other hand, when 𝛤 induces an imbalanced tree
+𝛾False otherwise. Afterwards, the actual shape is created. First, a human-
+                                                                                      where the majority of the shapes are part of the left side of the tree,
+readable label for the shape is defined. Then, the target constraint is
+                                                                                      following a depth-first strategy may be more beneficial. In Section 6,
+specified. The target constraint acts as an additional filter for the
+                                                                                      we will show that the selection of the traversal strategy impacts the
+population of the shape. As mentioned above, the population of a shape
+                                                                                      continuous behavior of the engine, i.e., the speed at which each shape
+is determined by its parent shape, i.e., either all valid or invalid entities.        is validated, which is measured in terms of the diefficiency metrics
+With the target constraint, this set of entities can be further reduced if            𝑑𝑖𝑒𝑓 @𝑡 and 𝑑𝑖𝑒𝑓 @𝑘 [64] (see Metrics in Section 6 for an explanation).
+necessary. The last step for a shape is to define its validation constraint           Shape Schema Traversal Engine. Given a PALADIN shape schema
+which specifies the conditions the entities of the shape’s population                 𝛴 = ⟨𝛤 , 𝐸,𝑆, 𝜆, 𝑃 , 𝐾⟩, this component is responsible for processing
+have to meet in order to be considered a valid entity of the shape.                   a PALADIN shape schema, i.e., eval(𝛤 , 𝑃 ), by applying the traversal
+Hence, the result of the validation constraint contains all entities which            strategy chosen by the shape schema traversal planner. The engine
+validate the constraint. Once a shape for all the steps in the process is             follows a recursive evaluation model that starts from the root shape of
+created, the PALADIN shape schema for validating the given process is                 𝛤 , e.g., 𝛾 = ⟨𝜙𝑇 , 𝜙𝑉 , 𝛾𝑇 𝑟𝑢𝑒 , 𝛾𝐹 𝑎𝑙𝑠𝑒 ⟩, and involves two steps: (i) generation
+ready and can be used for validation.                                                 of the target population of 𝛾 based on the target constraint 𝜙𝑇 and
+
+                                                                                 12
+A.J. Diaz-Honrubia et al.                                                                                                                             Information Fusion 112 (2024) 102557
+
+
+
+
+Fig. 5. The PALADIN architecture. PALADIN receives a shape schema 𝛴 = ⟨𝛤 , 𝐸,𝑆, 𝜆, 𝑃 , 𝐾⟩, and it returns validated and invalidated integrity constraints as 𝑒𝑣𝑎𝑙+ (𝛤 , 𝑃 ) and
+𝑒𝑣𝑎𝑙− (𝛤 , 𝑃 ), respectively. According to the selected traversal strategy, i.e., DFS (Definition 11) or BFS (Definition 12), for each shape 𝛾 in 𝛤 , pairs (𝜆(𝛾), 𝑃 + ) and (𝜆(𝛾), 𝑃 − ) are
+added to 𝑒𝑣𝑎𝑙+ (𝛤 , 𝑃 ) and 𝑒𝑣𝑎𝑙− (𝛤 , 𝑃 ), respectively. Each pair is output as soon as it is identified, i.e., PALADIN’s continuous behavior depends on the selected traversal strategy.
+
+
+
+
+Fig. 6. Comparison of PALADIN and SHACL approaches. PALADIN requires a single step, whereas SHACL involves a two-stage process: (1) materialization of necessary information,
+such as entities belonging to artificial classes representing shapes 𝛾𝑖 from the PALADIN shape schema, and (2) validation. Additionally, using SHACL results in a disconnected
+SHACL shape schema.
+
+
+the respective population 𝑃 + or 𝑃 − of the parent shape, and (ii) the                            validated by the shapes. Each SHACL shape schema validation requires
+creation of the populations 𝑃 + and 𝑃 − according to 𝜙𝑉 . According to                            extending the data by adding artificial classes equivalent to the number
+the evaluation strategy, when a pair (𝜆(𝛾), 𝑃 + ) or (𝜆(𝛾), 𝑃 − ) is added to                     of shapes. In contrast, planning the execution of the PALADIN shape
+𝑒𝑣𝑎𝑙+ (𝛤 , 𝑃 ) or 𝑒𝑣𝑎𝑙− (𝛤 , 𝑃 ), respectively, an output is generated. Thus,                     schema makes the target population validation more effective compared
+the evaluation model outputs the entities that (in)validate a shape as                            to state-of-the-art approaches. Unlike SHACL and ShEx validators,
+soon as they are generated. Since the order in which the shapes are                               which evaluate multiple queries per shape using deductive database
+validated depends on the traversal strategy, the timestamp of when the                            techniques, PALADIN executes a single query per shape validation,
+validating results are produced may considerably differ for DFS and                               returning entities satisfying the shape. Violating entities can be com-
+BFS.                                                                                              puted via set difference between the population of the shape and valid
+    Fig. 6 illustrates the difference between PALADIN and SHACL                                   entities. While there is a trade-off, as PALADIN is less declarative than
+(which also applies to ShEx). In contrast to SHACL, PALADIN requires                              SHACL, and time and memory savings may be negligible for simple
+only a single step, namely validation, as all required information is                             cases, the materialization of required data for SHACL does not scale
+collected on the fly by the queries. Conversely, SHACL involves a                                 for complex shape schemas or datasets validated by multiple shape
+two-stage process: first, materializing additional data, including infor-                         schemas.
+mation about entities belonging to artificial classes representing the
+shapes 𝛾𝑖 from the PALADIN shape schema; and second, validating                                   5.3. Tracing data provenance
+the SHACL shape schema over the original data augmented with the
+previously materialized information. This results in a disconnected                                   During the validation process of PALADIN shape schemas, PROV-
+SHACL shape schema, losing the order implied by the PALADIN shape                                 O ontology [43] can be used to document the provenance of the
+schema. Consequently, employing SHACL would incur additional time                                 detected invalidations. Using PROV-O in PALADIN enhances data au-
+and memory costs. Moreover, these extra data are neither human-                                   diting processes to monitor and validate the consistency of provenance
+readable nor useful beyond validation purposes. Only in specific cases                            information to ensure data reliability [23]. PALADIN takes data in-
+with careful and time-consuming design, the SHACL shapes may be                                   tegration systems as an input. The declarative definitions based on
+connected via sh:node inheriting the constraints from the other                                   data integration systems provide diachronic (temporal and provenance)
+shapes. However, this information is already encoded in the classes                               annotation [39] to support change detection and allow users to analyze
+
+                                                                                             13
+A.J. Diaz-Honrubia et al.                                                                                                      Information Fusion 112 (2024) 102557
+
+
+data changes over time and understand the historical context of data.                  Once the DIS on which to apply the process validation using PAL-
+Moreover, it enables provenance tracing [38] to delineate the prove-               ADIN has been defined, each patient is considered an instance of the
+nance of data within diverse datasets. In the context of the PALADIN               PALADIN population. In this case, the process to be checked is that
+shape schemas, each attribute is associated with its provenance. For               Trastuzumab-based targeted therapy was correctly administered, as
+instance, attributes within an Electronic Health Record (EHR) have                 indicated by the clinical guidelines for breast cancer treatment [68] and
+provenance patient. The ontology defines three classes. The first class is         represented in the dashed red box in Fig. 7. Therefore, only patients
+entity, which represents physical objects or concepts whose provenance             who received Trastuzumab (to which Pertuzumab may or may not be
+is to be tracked. Consider that a patient has a total of six attributes            added) are considered. Regarding the properties of these patients, they
+along all its process, producing six instances of class Entity: their EHR,         must have the HER2 gene amplified, their tumor had to be diagnosed in
+information about the Human Epidermal growth factor Receptor 2                     stages I, II, or III, and they must have received neoadjuvant treatment.
+(HER2) gen, the presence of Estrogen Receptors (ER), the presence                  And with regard to the process, between their first and last chemother-
+of Progesterone Receptors (PR), the use of a Docetaxel drug, and the               apy cycle dates, they must have undergone surgery. To check these
+clinical notes written by doctors. The second class is activity, which             integrity constraints, a PALADIN shape schema is defined and presented
+represents the creation, consumption, or transformation process that               in the form of a tree in Fig. 9(a).
+produces a change in a given entity. In the scenario outlined, five                    The root of the tree shown in Fig. 9(a) targets any patient that has
+distinct activities contribute to data provenance. Among these, three              received Trastuzumab or Pertuzumab, while the validation constraint
+activities involve the creation of entities: establishment of the patient          is that the patient must have received Trastuzumab. For any other
+database, compilation of clinical notes into a database, and the devel-            node, the targets are all the patients coming from the predecessor. The
+opment of a gen knowledge graph. Conversely, one activity focuses                  validation constraints of the leftmost branch of the tree check, in the
+on transforming entities: the Natural Language Process, responsible for            following order, that:
+extracting structured data from handwritten clinical notes. The last
+                                                                                       1. The patient is HER2+ (has the HER2 gene amplified).
+class is agent, which is the person, institution, process, or model who
+                                                                                       2. They have a surgery date.
+is responsible for an activity. For instance, the administrative staff is
+                                                                                       3. Before and after the surgery date, the patient received a
+responsible for the information contained in the patient database, the
+                                                                                          chemotherapy cycle.
+clinicians who write patient’s clinical notes are in charge of the infor-
+                                                                                       4. The patient received neoadjuvant treatment.
+mation contained in the clinical note database, and a specific university
+                                                                                       5. The tumor was diagnosed in stages I, II, or III.
+is responsible for the information contained in the gen network.
+                                                                                       Moreover, if the patient did not undergo surgery, the PALADIN
+5.4. Applying PALADIN in a use case                                                tree still checks that the patient received neoadjuvant treatment and
+                                                                                   the stage of the tumor, since this will help to find the source of the
+    This section gives an explanatory example of the use of the PAL-               inconsistency and other errors. The same applies when the patient
+ADIN framework in a real-world scenario. For this purpose, it is used              receives Pertuzumab, but not Trastuzumab: all the other validation
+in the H2020-funded project CLARIFY [65] to validate data that are                 constraints are checked, since sometimes physicians do not explicitly
+collected from different sources, transformed by several processes, and            annotate the administration of Trastuzumab, assuming that adminis-
+unified in a DIS. These data contain information on breast cancer                  trating Pertuzumab already implies the administration of Trastuzumab
+patients, for which the process of breast cancer treatment, according              too (however, this is a data inconsistency that must be fixed and this
+to the clinical guidelines [66], is shown in Fig. 7. Specifically, this use        is why we still introduce the validation constraint about receiving
+case is designed to validate targeted treatments given to patients with            Trastuzumab).
+an amplification of the human epidermal growth factor receptor 2 (HER2).               Fig. 9(b) shows the population of each PALADIN shape and how
+    As shown in Fig. 8, the data are collected from three different                many instances validate the validation constraint of each node. The
+sources: a structured patient database, an unstructured clinical notes             problem population contains 2025 patients, 90 of which are targeted
+database, and a structured treatment database. During the process, a               by the root, and it can be seen that 86 of them fulfill the validation
+total of five data sets are created by extracting information from the             constraint of this node. It can also be seen that 33 of these 90 patients
+databases or by transforming it with two processes, namely a natural               fulfill all the validation constraints (leftmost leaf of the tree). Moreover,
+language processing (NLP) model and an information fusion process.                 in the rightmost branch of the tree there is a point from which the
+These data sets contain the following information (the clinical meaning            population of the PALADIN shapes is empty (consequently, the popu-
+and importance of these features and how they are associated with                  lation of all the successors is empty as well). Therefore, this fact must
+treatments can be found in [67]):                                                  be considered when implementing PALADIN for the sake of efficiency.
+                                                                                       In Fig. 9(a), it can be notice that there are two repetitive patterns,
+    • Patient: it contains data extracted from the patient database, such          with a significant difference between them. The first repetition happens
+      as the Electronic Health Record (EHR) identifier of the patient,             in the children of the root (shape Targeted Therapy): in this case, the
+      birth date, exitus, etc.                                                     structure and all the target and validation constraints in both branches
+    • Notes: it contains all the clinical notes in natural language from           are exactly the same. Given the flexibility provided by PALADIN, it
+      the unstructured clinical notes database.                                    would be possible to define the same shape as 𝛾𝑇 𝑟𝑢𝑒 and 𝛾𝐹 𝑎𝑙𝑠𝑒 . In
+    • Treatments: it contains all the chemotherapy drugs that have                 the case of the use case, it would be as follows: 𝛾𝑇 𝑎𝑟𝑔𝑒𝑡𝑒𝑑𝑇 ℎ𝑒𝑟𝑎𝑝𝑦 =
+      been used to treat a patient including the date when they were               ⟨𝜙𝑇 , 𝜙𝑉 , 𝛾𝐻𝐸𝑅2+ , 𝛾𝐻𝐸𝑅2+ ⟩. However, as it has been previously com-
+      administered (chemotherapy cycles).                                          mented, breaking the binary tree structure is not convenient for actual
+    • Clinical data: it contains information that is extracted after pro-          implementations of the language and, moreover, the results in Fig. 9(b)
+      cessing the clinical notes with an NLP model. Specifically, it               must be presented, in any case, using the tree representation with both
+      contains whether a patient’s HER2 gene is amplified, the stage of            branches separately, since the traversal must be done as a binary tree
+      the tumor at diagnosis, whether the patient received neoadjuvant             and the population are different for each child.
+      treatment, and the surgeries that the patient has undergone,                     The other repetition happens in the children of the shape Surgery:
+      including their dates.                                                       in this case, the structure of the branches is not exactly the same, as
+    • Data integration system (DIS): it is the final data set that inte-           in the left branch the shape Stage is present, while in the right branch,
+      grates all the information that is collected after a data fusion             it is not. In this situation, there is no other option, but defining both
+      process.                                                                     branches separately with their own shapes.
+
+                                                                              14
+A.J. Diaz-Honrubia et al.                                                                                                                   Information Fusion 112 (2024) 102557
+
+
+
+
+Fig. 7. Breast cancer treatment process. The use case presented in this section is based on the steps in the dashed red box, which represent the specific treatment that is only
+administered to HER2+ patients.
+
+
+
+
+     Fig. 8. Data used in the use case. Three different data sources and two data transformation processes are used, generating four intermediate data sets and a final DIS.
+
+
+5.5. PALADIN in complex process modeling and different contexts                                 The process-based nature of PALADIN lies in its ability to model
+                                                                                            and validate data through a series of defined steps that mirror real-
+    PALADIN introduces a process-based data validation approach,                            world processes. This is achieved through sequential validation steps,
+which extends traditional shape-based validation languages by em-                           where each shape represents a step in the process and ensures com-
+bedding the validation process within the shape schema itself. While                        pletion before progressing. The schema dynamically adapts to various
+PALADIN primarily uses a directed binary tree structure to model                            process constructs, ensuring a comprehensive and flexible validation
+sequences of validation steps, it can also accommodate more complex                         framework. Thus, PALADIN captures the evolution of target populations
+process constructs such as indefinite loops, breaks, exceptions, and                        through different stages, reflecting the actual sequence of the original
+asynchronous events.                                                                        process and ensuring a systematic approach to data validation.
+    Indefinite loops are represented in PALADIN by allowing shapes to                           Assuming that PALADIN is implemented with traceability features
+recursively reference themselves, enabling the modeling of repetitive                       as part of an auditing system, i.e., PALADIN produces traceability
+validation steps. Breaks and flow interruptions, such as exceptions, are                    information like which shapes and populations are associated with
+handled by defining specific conditions within the validation integrity                     which steps of the process for different versions of the data and process.
+constraints via queries expressed in a formal language, e.g., SPARQL or                     If the underlying process changes, the PALADIN shape schema needs to
+SQL. When these conditions are met, the process transitions to shapes                       be adjusted as it no longer reflects the process. The complexity of the
+designed to handle exceptions or alternate flows. Asynchronous events                       necessary changes is highly dependent on the type of change. Some
+are managed by defining separate shapes that can be invoked based on                        changes may only require an update of a few target and validation
+external triggers, allowing the validation process to adapt to real-time                    constraints while other changes potentially lead to the addition or
+changes. Additionally, non-linear transitions, e.g., go-to constructs, are                  removal of shapes from the PALADIN shape schema. By analyzing
+facilitated through explicit shape references, enabling the creation of                     the two versions of the process, commonalities and differences can be
+complex workflows within the schema.                                                        identified. These commonalities may include shapes or subschemas that
+
+                                                                                       15
+A.J. Diaz-Honrubia et al.                                                                                                             Information Fusion 112 (2024) 102557
+
+
+
+
+                              Fig. 9. PALADIN shape schema used in the use case (a) and its results after validating the population (b).
+
+
+can be reused in the new version of the process without any changes.                  data, i.e., a knowledge graph. Due to different skill sets and famil-
+As discussed before, the differences between the two versions of the                  iarities, both PALADIN shape schemas are implemented by different
+process can lead to required changes of different complexity.                         people. Additionally, the unified schema of the DIS is different from
+    Given a data integration system (DIS), a PALADIN shape schema can                 the schema of the relational database. Hence, the knowledge graph has
+be implemented over the DIS, i.e., a knowledge graph, or the sources                  a completely different structure compared to the relational database. In
+of said DIS, e.g., a relational database. As discussed before, this allows            order to verify that no errors, i.e., invalidations, are introduced during
+                                                                                      the integration of the data, both PALADIN shape schemas need to be
+tracking of violations at different stages of the data integration process.
+                                                                                      equivalent. This paper introduces PALADIN as a data model-agnostic
+PALADIN provides the framework for validating both, the original data,
+                                                                                      framework for validating process-based data. Proving the equivalence
+and the integrated data. However, when implementing the PALADIN
+                                                                                      of two PALADIN shape schemas is out of the scope of this work.
+shape schemas over the different data models, it is crucial to ensure that
+the PALADIN shape schemas are equivalent with respect to the unified                  6. Experimental study
+schema and mappings of the DIS. Consider the following scenario, the
+breast cancer treatment guideline from Section 5.4 is validated over the                The goal of the experimental study is to assess the behavior of
+original data, i.e., a relational database, but also over the integrated              PALADIN, and to answer the following research questions: (RQ1) What
+
+                                                                                 16
+A.J. Diaz-Honrubia et al.                                                                                                            Information Fusion 112 (2024) 102557
+
+
+is the impact of evaluating PALADIN shape schema when following                   Table 5
+                                                                                  Statistics of the synthetic data. #triples - number of triples in the KG, #subjects -
+different tree traversal strategies?; (RQ2) Which parameters impact the
+                                                                                  number of distinct subjects in the KG, invalid - percentage of invalid entities in the
+performance of PALADIN?; (RQ3) What is the impact of the size and                 KG based on validating the network of shapes, |𝑃 | - number of patients modeled in
+heterogeneity of the data sources on the performance of PALADIN?;                 the data.
+and (RQ4) How does the size of a PALADIN shape schema affect the                   Small data set: |𝑃 | = 1000
+validation time? The source code of a prototype implementation of a                Clean                             Mid                        Dirty
+PALADIN validator is available on GitHub [69], and the data and scripts
+                                                                                   #triples:      169,315            #triples:    165,163       #triples:     167,677
+used in the experiments are published in [26].                                     #subjects:     34,765             #subjects:   33,717        #subjects:    34,911
+                                                                                   invalid:       00.00%             invalid:     28.99%        invalid:      58.81%
+6.1. Synthetic data sets                                                           Medium-sized data set: |𝑃 | = 10, 000
+                                                                                   Clean                             Mid                        Dirty
+     As far as the authors know, there are no benchmarks to evaluate
+                                                                                   #triples:      1,629,469          #triples:    1,632,856     #triples:     1,631,477
+the performance of process-based data validators. In order to answer               #subjects:     334,224            #subjects:   335,128       #subjects:    340,604
+the research questions, several synthetic data sets are created, with the          invalid:       00.00%             invalid:     30.01%        invalid:      58.57%
+synthetic data being based on the data from the breast cancer use case             Large data set: |𝑃 | = 100, 000
+presented in Section 5.4. The structure and variable distributions of the
+                                                                                   Clean                             Mid                        Dirty
+synthetic data are the same as in the use case data, and the synthetic
+                                                                                   #triples:      16,341,271         #triples:    16,366,749    #triples:     16,192,269
+data preserves the patients’ privacy.
+                                                                                   #subjects:     3,355,799          #subjects:   3,364,188     #subjects:    3,376,842
+     For the purpose of creating these synthetic data sets, the Synthetic          invalid:       00.00%             invalid:     30.02%        invalid:      58.68%
+Data Generator (SDG) [25] is implemented. SDG generates data with a
+given mutation probability 𝑚 for each single datum that is going to be
+included. In this context, a mutation is defined as the substitution of
+the original datum with another randomly chosen value from the same               process can be leveraged to validate the data against a standardized
+domain (e.g., changing the age at diagnosis of a patient even if the birth        process. Hence, no artificial constraints need to be crafted for the per-
+and diagnosis dates are not changed). A mutation probability of 𝑚 = 0.0           formance assessment; the evaluated constraints follow an established
+will generate clean data which are compliant with the process of breast           medical guideline. Additionally to the 18 synthetic data sets described
+cancer treatment according to medical guidelines [68]. These mutations            in Section 6.1, the real-world data from the use case (see Section 5.4),
+allow the introduction of incorrect data in different and controlled              on which the synthetic data are based, form part of the evaluation.
+proportions in order to evaluate the performance of PALADIN over data             The real-world data is used in the form of an RDB and an RDF-based
+sets with different percentages of valid and invalid data (according to           KG. Hence, the total number of data sets is 20. In order to compare
+the given constraints).                                                           PALADIN with SHACL, the data set with the real-world data from the
+     The SDG can generate the data using two different DIS systems: a             use case is extended with 15 artificial classes representing the nodes in
+relational database (RDB), and an RDF-based KG, so that the efficiency            the breast cancer treatment guideline shown in Fig. 9(a).
+and usability of PALADIN can be verified using different final DISs.              PALADIN Shape Schemas. Additionally to the different data sets,
+Moreover, the SDG can generate data for different population sizes so             the study of the performance of PALADIN includes multiple PALADIN
+that the scalability of PALADIN can also be studied. With this in mind,           shape schemas. The main shape schema concerns the treatment of
+a data set, 𝐷𝑆, that is produced with the SDG, has three parameters,              breast cancer patients with an amplified HER2 gene, as shown in
+i.e., 𝐷𝑆(𝑚, 𝐷𝐼𝑆, 𝑝), where: 𝑚 ∈ [0, 1] ⊂ R is the mutation probability;           Fig. 9(a). This shape schema comprises 15 nodes and is imbalanced;
+𝐷𝐼𝑆 ∈ {𝑅𝐷𝐵, 𝐾𝐺} is the final DIS used to store the unified schema;                most shapes are on the left side of the tree. Additionally, PALADIN
+and 𝑝 ∈ N is the size of the population (number of patients to model).            shape schemas of varying size are used to test the impact of the size of
+A total of 18 data sets were produced with the SDG using all the                  the tree. The target and validation constraints for these PALADIN shape
+combinations of the following subsets of values for these parameters:             schemas are simple: they divide the entities based on ranges over the
+𝑚 ∈ {0.0, 0.2, 1.0}, 𝐷𝐼𝑆 ∈ {𝑅𝐷𝐵, 𝐾𝐺}, and 𝑝 ∈ {1000, 10000, 100000}.              ID. The different shape schemas for evaluating the scalability have 16,
+Thus, according to the quality of the data and for each different DIS,            32, 64, 128, 256, 512, and 1024 nodes, which leads to a total of eight
+three types of data sets were produced, and these were called clean,              different PALADIN shape schemas. For the comparison with SHACL,
+mid, and dirty. Similarly, according to the size of the population and for        a SHACL shape schema simulating the main PALADIN shape schema
+each DIS, three data sets were, with these being called small, medium-            is created. The SHACL shape schema consists of 15 SHACL shapes
+sized, and large. To illustrate the volume of data that each of these data        which target the artificial classes mentioned before. Since SHACL is not
+sets include, Table 5 presents the statistics for how many triples and            process oriented, the shapes are not connected. Due to the complexity
+subjects are contained in the data sets which are stored using a KG, and          of the validation constraints and the KG design, not all constraints can
+the proportion of invalid data present in each data set (i.e., those that         be directly expressed in SHACL, e.g., the comparison of the treatment
+have suffered a mutation). The said data sets, together with Comma-               and surgery date. The satisfaction value for these constraints is mate-
+Separated Values (CVS) files containing the same data, are publicly               rialized in the KG. Constraints that can be expressed with a SPARQL
+available for their use by the scientific community in the context of             query or by introducing further shapes without a target definition are
+process-based data quality. The data has been made public in [26].                defined as SPARQL constraints. However, SPARQL constraints cannot
+                                                                                  be expressed in ShEx. Hence, for the comparison of PALADIN and ShEx,
+6.2. Experimental configuration                                                   a ShEx schema consisting of a total of 21 shapes modeling the same
+                                                                                  constraints is used.
+   Data Sets. PALADIN is evaluated over process-based data defined                Configurations. For the empirical evaluation of PALADIN, we consider
+from a process that represents a breast cancer patient treatment. The             the combination of DIS and traversal strategy as a configuration. The
+real-world dataset utilized in this study comprises data from breast              DIS can be a relational database (RDB) or an RDF-based knowledge
+cancer patients, selected due to the well-established and detailed treat-         graph (KG). The traversal strategies are BFS and DFS. This results in
+ment guidelines existing within this medical domain. The guidelines               four different configurations of PALADIN, namely RDB+BFS, RDB+DFS,
+induce a process in which patients can be modeled as process-based                KG+BFS, and KG+DFS. In the case of the real data, we compare
+data points in the context of PALADIN. The use of this dataset offers a           PALADIN with the state-of-the-art SHACL validator Trav-SHACL [70].
+unique advantage, as the natural constraints inherent to the treatment            The details of the SHACL shape schema and changes to the data set
+
+                                                                             17
+A.J. Diaz-Honrubia et al.                                                                                                    Information Fusion 112 (2024) 102557
+
+
+have been mentioned above. Since the SHACL shape schema requires                      Fig. 11 reports the average execution time of different validation
+a logical or, a comparison with SHACL2SPARQL [71] is not possible;                engines based on ShEx or SHACL in comparison with PALADIN. It
+the software currently does not support disjunction. PALADIN is also              can be observed that PALADIN is significantly faster. The second best
+compared to Shaclex [72] and PyShEx [73] in order to cover another                engine is Trav-SHACL. One reason for the performance difference is
+constraint language based on shapes, namely ShEx. Shaclex provides                how the evaluation of SPARQL constraints is handled in SHACL, as
+a feature for validating SHACL, however without SPARQL constraints.               SPARQL constraints are evaluated by firing the query for each entity
+Hence, for Shaclex the SHACL shape schema is rewritten in order                   of the shape. Hence, the same query is executed multiple times, only
+to include shapes without a target definition instead of the SPARQL               differing in the value bound to the placeholder for the entity. When
+constraints. As with the SHACL shape schema, the ShEx schema and                  comparing the evaluated ShEx engines, i.e., Shaclex and PyShEx, it
+necessary changes to the data are described above.                                can be observed that their performance is similar but still they require
+Metrics. We report the following metrics: (a) Average Validation Time:            about twice as much time as Trav-SHACL. The performance of Shaclex
+average time spent on the validation of a PALADIN shape schema,                   (SHACL), i.e., Shaclex validating a SHACL shape schema, is the worst
+which corresponds to the absolute wall-clock system time in seconds;              one recorded in the empirical evaluation. As discussed before, SHACL
+(b) Standard Deviation: the standard deviation of the validation time;            and ShEx require additional information to be materialized in order
+(c) 𝑑𝑖𝑒𝑓 @𝑡: a measurement of the continuous efficiency of an engine              to be capable of validating process-based data, here the treatment
+in the first 𝑡 time units of the validation [64], with a higher value             of breast cancer patients. Hence, they require a two-fold approach:
+indicating a steadier answer generation; (d) 𝑑𝑖𝑒𝑓 @𝑘: a measurement               materialization then validation. PALADIN requires only the validation
+of the continuous efficiency of an engine while producing the first 𝑘             step. The overhead in time and memory for the materialization of the
+answers [64], for which only the time between the first and 𝑘th answer            necessary information is not recorded in this experiment. Still PALADIN
+is considered. A lower value equates to a faster generation of the first          outperforms the state-of-the-art validators for SHACL and ShEx. This
+𝑘 results.                                                                        is due to the fact that PALADIN executes only a single query for the
+Experimental Setup. The PALADIN shape schema from the use case                    validation of a shape in the PALADIN shape schema. Note that SHACL
+is validated with all four configurations of PALADIN over the real                and ShEx validators may perform several queries for the validation
+and synthetic data. Additionally, Trav-SHACL (version 1.5.1) and the              of a shape. In doing so, PALADIN does not require any inference or
+SHACL shape schema simulating the said PALADIN shape schema is                    deductive database to decide whether an entity in the data is valid.
+evaluated against the KG containing the use case data. For the scala-             Furthermore, the computation of the invalid entities of a shape is the set
+bility study, the seven PALADIN shape schemas of different sizes are              difference between the set representing the population of the shape and
+validated with all four configurations of PALADIN over the data set               the set of the valid entities. In terms of the PALADIN architecture, the
+Mid Large. This results in a total of 69 testbeds, each of which is run           shape schema traversal engine, especially the Target Population Validation,
+                                                                                  exhibits great performance compared to the state-of-the-art approaches.
+ten times, flushing the caches between every two executions. MySQL
+                                                                                  Synthetic Data. The validation time of the different PALADIN config-
+Community Server 8.1.0 is used as the database management system
+                                                                                  urations over the synthetic data sets is shown in Fig. 12(a). It can be
+for queries to the relational database, and Virtuoso 7.20.3237 is used
+                                                                                  seen that the validation time increases linearly with the size of the data
+as the SPARQL endpoint for the RDF-based knowledge graph. The
+                                                                                  set. The RDB configurations are faster for the small data sets, while
+experiments are executed on an Ubuntu 18.04.6 LTS 64-bit machine
+                                                                                  starting with the medium-sized data sets, the KG configurations are
+with an Intel® Xeon® W-2133 CPU (six physical cores, twelve threads),
+                                                                                  faster. The differences in the execution times of KG+BFS and KG+DFS
+and 64 GiB DDR4 RAM. The PALADIN engine is implemented in Python
+                                                                                  result from the variance of Virtuoso’s performance (cf. relatively big
+and is run using Python 3.11. The entire experimental environment
+                                                                                  standard deviation for KG+DFS in Clean Small). The diefficiency over
+is publicly accessible [26] and dockerized, i.e., PALADIN and all the
+                                                                                  time for the KG configurations over the data set Mid Large is shown in
+data sets are served from their own Docker container. The data sets are
+                                                                                  Fig. 13(a). The RDB configurations are omitted for better readability as
+configured to use up to 16 GiB of RAM, while PALADIN is allowed to
+                                                                                  they lead to the same conclusions. Since the overall behavior of both
+use up to 32 GiB of RAM.
+                                                                                  traversal strategies is the same, no differences between KG+BFS and
+                                                                                  KG+DFS can be observed in the plot. However, when comparing the di-
+6.3. Results and discussion                                                       efficiency based on the generation of 𝑘 answers, as shown in Fig. 13(b),
+                                                                                  differences are noticeable. In the beginning, due to the structure of the
+Real-world Data. Fig. 10 presents the results of validating the PAL-              PALADIN tree and the number of instances (see Fig. 9), DFS produces
+ADIN shape schema from the use case under the real-world data. The                the first half of the results at a faster rate than BFS. It is important to
+average execution time of the validation is shown in Fig. 10(b), in               note here that the order of the results is different due to the different
+which it can be observed that the validation of the PALADIN shape                 order in which the nodes of the tree are validated. DFS benefits from the
+schema is slightly faster over the KG compared to the RDB, while                  fact that the execution of a validation constraint produces more results
+there is no significant difference in the execution time when comparing           on the left side of the tree. Naturally, the performance of both traversal
+the two traversal strategies. Fig. 10(a) depicts the generation of the            strategies is the same when 𝑘 = 100%, as already observed with dief@t.
+validation results of the different PALADIN configurations. The RDB               Scalability. The results of the scalability study are shown in Fig. 12(b).
+configurations start producing the first results slightly before the KG           The PALADIN shape schemas of different size are validated against the
+ones. However, the KG-based configurations produce the results at a               data set Mid Large. The main outcome of the study is that the execution
+faster rate, and therefore they finish earlier. Fig. 10(c) shows the dief-        time increases linearly with the number of nodes in the PALADIN tree.
+ficiency of the PALADIN configurations, where (TFFT)∧ -1 is the inverse           Doubling the number of shapes in the shape schema results in an
+time to the first reported answer. It is obvious that RDB+BFS produces            increase of the validation time by a factor of 1.95. These results are
+the first answer ahead of all the other configurations. However, it is            coherent with the complexity analysis since the complexity of PALADIN
+the slowest approach overall, which can be seen in the lowest value               is bound to the complexity of the query language used. It is also worth
+for the inverse execution time (ET)∧ -1. All the approaches produce               noting that the RDB configurations outperform the KG configurations
+the same number of validations, as reported by the measure Comp.                  in this experiment. This is due to the validation constraints used in the
+The throughput T represents the pace at which results are reported.               shape schemas. As mentioned above, the validation constraints divide
+As discussed above, the KG-based configurations outperform the RDB-               the entities on the basis of ranges over the ID. Range queries over the
+based ones in this metric. When combining all the observations, the               primary key can be executed very efficiently in relational databases,
+diefficiency over time (dief@t) is similar for all the configurations.            but KGs are not optimized for this type of queries.
+
+                                                                             18
+A.J. Diaz-Honrubia et al.                                                                                                                     Information Fusion 112 (2024) 102557
+
+
+
+
+Fig. 10. Results over the real data. (a) shows the answer traces of the PALADIN configurations. All configurations start out competitively but the KG produces the results at a
+faster rate. (b) reports the execution times of the four PALADIN configurations. The validation over the KG is slightly faster compared to the validation over the RDB. (c) compares
+the PALADIN configurations with respect to their diefficiency. The RDB+BFS configuration produces the first result faster while the KG configurations are faster overall.
+
+
+
+
+Fig. 11. Comparison of PALADIN, SHACL, and ShEx over the Real Data. PALADIN performs the validation significantly faster than the other engines. Trav-SHACL is the second
+best engine. PyShEx and Shaclex (ShEx) have a similar performance. However, validating SHACL with Shaclex, i.e., Shaclex (SHACL), has the worst performance.
+
+
+
+
+Structure of the PALADIN shape schema. The structure of the PAL-                             validate all the validation constraints (or all instances invalidate all the
+ADIN shape schema itself does not imply a difference in the perfor-                          validation constraints) will still produce a degenerate tree, as the paths
+mance of the evaluation, since a balanced tree in which all instances                        not being traversed must be pruned in any practical implementation.
+
+                                                                                        19
+A.J. Diaz-Honrubia et al.                                                                                                                      Information Fusion 112 (2024) 102557
+
+
+
+
+Fig. 12. Further validation times. (a) shows the overall execution times for the validation of the synthetic data sets. The execution time increases linearly with the data set size.
+The RDB configurations are faster for the small data sets, while the KG configurations excel at larger data sets. (b) presents the results from the scaling experiment. Again, the
+execution time increases linear with the data set size. The RDB configurations outperform the KG configurations due to the constraints used for validation.
+
+
+
+
+Fig. 13. Diefficiency over the synthetic data. (a) shows the diefficiency over time. There is no noticeable difference in the different metrics between DFS and BFS. (b) shows the
+diefficiency over the percentage of results produced. Due to the nature of the PALADIN shape schema and number of entities per node, DFS performs better around the halfway
+mark. In the end, both approaches have the same overall performance again.
+
+
+Therefore, more than the structure of the PALADIN shape schema itself,                        Results. The traversal strategy does not impact the performance of the
+what needs to be considered is the structure formed by the shapes                             PALADIN validation. However, the continuous behavior is affected by
+that are actually evaluated. With this in mind, the data sets Clean                           it. The difference in the continuous behavior lies in the structure of
+and Dirty will result in degenerate traversals of the PALADIN shape                           the PALADIN tree and the number of entities belonging to the different
+schemas, while the data set Mid will result in a balanced traversal of                        nodes. This answers RQ1. The parameters impacting the performance
+the PALADIN shape schemas. Thus, all the results stated for them are                          of PALADIN are the size of the data set, the DIS used, the number
+valid regarding the structure of the PALADIN shape schemas too.                               of nodes in the PALADIN tree, and the number of entities belonging
+
+                                                                                         20
+A.J. Diaz-Honrubia et al.                                                                                                   Information Fusion 112 (2024) 102557
+
+
+to the different nodes. However, none of these parameters causes a                articles, their research data, and the procedures implemented for com-
+non-linear increase in execution time. These findings are in line with            puting the results reported in each article: We intend to apply PALADIN
+the performed complexity analysis since PALADIN is bound by the                   to the scholarly publishing domain, where it will verify that research
+complexity of the query language used. With these observations, RQ2               articles comply with journal guidelines, ensure data integrity, and
+is answered. Concerning RQ3, the type of DIS impacts the performance              validate the methods used to generate results. This will help increase
+of PALADIN depending on the type of queries used for the target and               the reproducibility and reliability of published research findings. (iii)
+validation constraints, e.g., range queries over indexes are much faster          Validating the application of clinical guidelines followed in the treat-
+in relational databases. The execution time of PALADIN validations                ments prescribed to a group of patients: We plan to use PALADIN with
+increases linearly with the size of the data set, the scalability study           EHRs and clinical decision support systems to ensure that healthcare
+shows that the answer to RQ4 is that the execution time increases                 providers adhere to evidence-based guidelines when treating patients.
+linearly with the size of the PALADIN tree, i.e., the number of nodes.            This will help improve patient outcomes, reduce medical errors, and
+                                                                                  enhance the overall quality of care. Furthermore, we plan to integrate
+7. Conclusions and future work                                                    PALADIN into pipelines that integrate heterogeneous data sources into
+                                                                                  knowledge graphs. By doing so, PALADIN empowers the pipeline with
+    This work introduces PALADIN, a data model-agnostic data vali-                the capabilities to trace in which step of the knowledge graph creation
+dation language that operates on a process-based model. PALADIN is                pipeline an error occurred, e.g., the original data is already violating
+designed to seamlessly integrate with various data integration systems            the PALADIN shape schema or a preprocessing step is producing false
+that result from data fusion processes, and it provides both syntactic            data. Besides the validation of PALADIN shape schemas, we plan to
+and semantic formalization. PALADIN effectively addresses a gap in                work on the (semi-)automatic extraction of PALADIN shape schemas. In
+the current state-of-the-art data validation language, SHACL, which               contrast to existing work for generating SHACL shape schemas like the
+has limitations in its scope of applicability. In addition to formalizing         approaches by Rabbani et al. [74] and Ghiasnezhad Omran et al. [75],
+PALADIN, we have presented the methodology and architecture for the               the (semi-)automatic extraction of PALADIN shape schemas not only
+validation of PALADIN shape schemas. To illustrate its practicality, we           requires the data as input put also the process that has to be followed,
+have provided a real-world use case where PALADIN validates data                  e.g., the treatment guideline for breast cancer. We envision the SDG to
+extracted from the electronic health records of breast cancer patients.           play a crucial role in the investigation since it is capable of producing
+    For our experimental evaluation, we have used a diverse dataset,              mutated data that still has to satisfy the same clinical guidelines. In
+incorporating real-world data as well as synthetic data generated with            the future, the SDG may be improved not to add completely random
+a dedicated synthetic data generator, yielding a total of 18 synthetic            mutations, but mutations that actually introduce errors that are realistic
+datasets. These synthetic datasets are openly accessible to the scientific        in the use case, since many times these errors are biased and happen in
+community for further research and exploration. Furthermore, we have              the same direction. These mutated data will help to study the impact
+designed eight distinct PALADIN shape schemas, each of which was                  of the data on the generated shape schemas.
+employed by a PALADIN validator, utilizing two different evaluation
+strategies: depth-first search (DFS) and breadth-first search (BFS). Our          CRediT authorship contribution statement
+experiments yielded compelling results, demonstrating that PALADIN
+significantly outperforms existing SHACL engines, particularly in terms               Antonio Jesus Diaz-Honrubia: Writing – review & editing, Writ-
+of validation time for process-based data. Additionally, we have illus-           ing – original draft, Software, Project administration, Investigation,
+trated the versatility of PALADIN over various data integration systems,          Funding acquisition, Formal analysis, Conceptualization. Philipp D.
+with slight variations in evaluation times observed when applying it              Rohde: Writing – review & editing, Writing – original draft, Visual-
+to relational databases and RDF-based knowledge graphs. Notably, the              ization, Validation, Software, Resources, Methodology, Investigation,
+choice of traversal strategy also had a subtle impact on evaluation               Conceptualization. Emetis Niazmand: Software, Resources, Methodol-
+times, contingent on the number of instances that each shape within               ogy, Visualization, Writing – review & editing, Writing – original draft.
+the PALADIN shape schema validates. Finally, our findings have re-                Ernestina Menasalvas: Writing – review & editing, Writing – origi-
+vealed a linear relationship between evaluation time, the number of               nal draft, Supervision, Project administration, Investigation, Funding
+shapes within the shape schema, and the size of the population being              acquisition, Conceptualization. Maria-Esther Vidal: Writing – review
+validated. These insights offer valuable guidance for those considering           & editing, Writing – original draft, Supervision, Project administra-
+the adoption of PALADIN in their data validation processes.                       tion, Methodology, Investigation, Funding acquisition, Formal analysis,
+    Thus, our work expands the repertoire of techniques available for             Conceptualization.
+assessing the correctness of data collected from data sources in various
+formats. We envision PALADIN as a tool for knowledge engineers,                   Declaration of competing interest
+enabling them to define constraints that rely on specific process execu-
+tions for validation. Furthermore, we hope that this research will stim-              The authors declare the following financial interests/personal rela-
+ulate the creation of novel execution techniques aimed at efficiently             tionships which may be considered as potential competing interests:
+assessing PALADIN shape schemas.                                                  Maria-Esther Vidal and Ernestina Menasalvas reports financial support
+    In the future, we plan to enhance PALADIN by enabling the trace-              was provided by European Commission. Antonio Jesus Diaz-Honrubia
+ability of validated data and the processes involved in their creation.           reports financial support was provided by Government of Spain Min-
+This will involve developing a robust auditing mechanism that allows              istry of Universities. Maria-Esther Vidal reports financial support was
+users to track the origin, processing history, and provenance of data             provided by Leibniz Association. If there are other authors, they declare
+used in various applications. By doing so, we aim to increase trans-              that they have no known competing financial interests or personal
+parency, accountability, and trustworthiness of the systems validated             relationships that could have appeared to influence the work reported
+by PALADIN. Additionally, we will extend the evaluation of PALADIN                in this paper.
+in other use cases, which will include: (i) Enforcing constraints on the
+procedures at each step of a value chain: We plan to integrate PALADIN            Data availability
+with business process management systems to ensure that each step in
+a value chain adheres to predefined rules, regulations, and standards.               Part of the data cannot be published since it is about real patients.
+(ii) Validating the constraints to be met in the publication of scientific        Synthetic data has been made public and linked and cited in the paper.
+
+                                                                             21
+A.J. Diaz-Honrubia et al.                                                                                                                      Information Fusion 112 (2024) 102557
+
+
+Acknowledgments                                                                               [16] H. Knublauch, D. Kontokostas, Shapes Constraint Language (SHACL), W3C Rec-
+                                                                                                   ommendation, 2017, URL https://www.w3.org/TR/2017/REC-shacl-20170720/.
+                                                                                              [17] H. Solbrig, E. Prud’hummeaux, Shape Expressions 1.0 Definition, W3C Sub-
+    This work was supported by the European Commission under the
+                                                                                                   mission, 2014, URL https://www.w3.org/Submission/2014/SUBM-shex-defn-
+Horizon 2020 Programme, through funding of the CLARIFY project                                     20140602/.
+(G.A. n 875160); the ‘‘Leibniz Best Minds: Programme for Women                                [18] A. Scherp, G. Groener, P. Škoda, K. Hose, M.-E. Vidal, Semantic web: Past,
+Professors’’, through funding of the ‘‘TrustKG-Transforming Data in                                present, and future, Trans. Graph Data Knowl. (2024) http://dx.doi.org/10.4230/
+Trustable Insights’’ project (Grant P99/2020); and the José Castillejo                             TGDK.2.1.3.
+                                                                                              [19] B. Motik, I. Horrocks, U. Sattler, Bridging the gap between OWL and relational
+program of the Spanish Ministerio de Universidades, through the
+                                                                                                   databases, Web Semant.: Sci. Serv. Agents World Wide Web 7 (2) (2009) 74–89,
+‘‘Creación de un lenguaje formal para validación de datos sujetos a                                http://dx.doi.org/10.1016/j.websem.2009.02.001.
+procesos temporales provenientes de fuentes heterogéneas’’ project                            [20] J. Tao, E. Sirin, J. Bao, D.L. McGuinness, Integrity constraints in OWL, in:
+(Grant CAS22/00554).                                                                               AAAI Conference on Artificial Intelligence, AAAI, 2010, pp. 1443–1448, URL
+                                                                                                   https://ojs.aaai.org/index.php/AAAI/article/view/7525/7386.
+                                                                                              [21] J.E. Labra-Gayo, H. García-González, D. Fernández-Alvarez, E. Prud’hommeaux,
+Appendix A. Supplementary data
+                                                                                                   Challenges in RDF validation, in: Current Trends in Semantic Web Technologies:
+                                                                                                   Theory and Practice, Springer, 2019, pp. 121–151, http://dx.doi.org/10.1007/
+    Supplementary material related to this article can be found online                             978-3-030-06149-4_6.
+at https://github.com/SDM-TIB/PALADIN (PALADIN Validator Pro-                                 [22] J.E.L. Gayo, E. Prud’hommeaux, I. Boneva, D. Kontokostas, Validating RDF
+                                                                                                   Data, in: Synthesis Lectures on the Semantic Web: Theory and Tech-
+totype) [69], https://github.com/SDM-TIB/Synthetic-Data-Generator
+                                                                                                   nology, Morgan & Claypool Publishers, 2017, http://dx.doi.org/10.2200/
+(Synthetic Data Generator) [25], and https://doi.org/10.57702/kf5tc                                S00786ED1V01Y201707WBE016.
+88r (Experiment data and scripts) [26].                                                       [23] L. Moreau, P. Groth, J. Cheney, T. Lebo, S. Miles, The rationale of PROV, J. Web
+                                                                                                   Semant. 35 (2015) 235–257, http://dx.doi.org/10.1016/J.WEBSEM.2015.04.001.
+References                                                                                    [24] K. Belhajjame, J. Cheney, D. Corsar, D. Garijo, S. Soiland-Reyes, S. Zednik,
+                                                                                                   J. Zhao, PROV-O: The PROV Ontology, W3C Recommendation, 2013, URL
+                                                                                                   https://www.w3.org/TR/2013/REC-prov-o-20130430/.
+ [1] M. Govindarajan, Challenges in big data analysis, in: Encyclopedia of Information
+                                                                                              [25] A.J. Diaz-Honrubia, P.D. Rohde, Synthetic Data Generator, GitHub, 2023, URL
+     Science and Technology, Fifth Edition, IGI Global, 2021, pp. 577–585, http:
+                                                                                                   https://github.com/SDM-TIB/Synthetic-Data-Generator.
+     //dx.doi.org/10.4018/978-1-7998-3479-3.
+                                                                                              [26] P.D. Rohde, A.J. Diaz-Honrubia, E. Niazmand, M.-E. Vidal, Dataset: PALADIN:
+ [2] J.F. Roddick, Schema evolution, in: L. Liu, M.T. Özsu (Eds.), Encyclopedia of
+                                                                                                   Benchmarks, Experimental Settings, and Evaluation, Leibniz Data Manager, 2023,
+     Database Systems, second ed., Springer, 2018, http://dx.doi.org/10.1007/978-1-
+                                                                                                   http://dx.doi.org/10.57702/kf5tc88r.
+     4614-8265-9_1532.
+                                                                                              [27] C. Gutiérrez, J.F. Sequeda, Knowledge graphs, Commun. ACM 64 (3) (2021)
+ [3] J.F. Roddick, Schema vacuuming in temporal databases, IEEE Trans. Knowl. Data
+                                                                                                   96–104, http://dx.doi.org/10.1145/3418294.
+     Eng. 21 (5) (2009) 744–747, http://dx.doi.org/10.1109/TKDE.2008.201.
+                                                                                              [28] S. Das, S. Sundara, R. Cyganiak, R2RML: RDB to RDF Mapping Language,
+ [4] A. Polleres, R. Pernisch, A. Bonifati, D. Dell’Aglio, D. Dobriy, S. Dumbrava, L.
+                                                                                                   W3C Recommendation, 2012, URL https://www.w3.org/TR/2012/REC-r2rml-
+     Etcheverry, N. Ferranti, K. Hose, E. Jiménez-Ruiz, M. Lissandrini, A. Scherp,
+                                                                                                   20120927/.
+     R. Tommasini, J. Wachs, How does knowledge evolve in open knowledge
+     graphs? Trans. Graph Data Knowl. 1 (1) (2023) 11:1–11:59, http://dx.doi.org/             [29] F. Manola, E. Miller, RDF Primer, W3C Recommendation, 2004, URL https:
+     10.4230/TGDK.1.1.11.                                                                          //www.w3.org/TR/2004/REC-rdf-primer-20040210/.
+ [5] J. Gao, C. Xie, C. Tao, Big data validation and quality assurance – issuses,             [30] M. Namici, G. De Giacomo, Comparing query answering in OBDA tools over
+     challenges, and needs, in: 2016 IEEE Symposium on Service-Oriented System                     W3C-compliant specifications, in: Description Logics, CEUR-WS.org, 2018, URL
+     Engineering, SOSE, 2016, pp. 433–441, http://dx.doi.org/10.1109/SOSE.2016.                    https://ceur-ws.org/Vol-2211/paper-25.pdf.
+     63.                                                                                      [31] E. Iglesias, S. Jozashoori, M. Vidal, Scaling up knowledge graph creation to large
+ [6] S.R. Joseph, H. Hlomani, K. Letsholo, F. Kaniwa, K. Sedimo, Natural language                  and heterogeneous data sources, J. Web Semant. 75 (2023) http://dx.doi.org/
+     processing: A review, Int. J. Res. Eng. Appl. Sci. 6 (3) (2016) 207–210.                      10.1016/j.websem.2022.100755.
+ [7] E.F. Codd, The Relational Model for Database Management: Version 2,                      [32] S. Jozashoori, D. Chaves-Fraga, E. Iglesias, M. Vidal, Ó. Corcho, FunMap:
+     Addison-Wesley Longman Publishing Co., Inc., 1990.                                            Efficient execution of functional mappings for knowledge graph creation, in: J.Z.
+ [8] A. Hogan, E. Blomqvist, M. Cochez, C. d’Amato, G. de Melo, C. Gutierrez,                      Pan, V.A.M. Tamma, C. d’Amato, K. Janowicz, B. Fu, A. Polleres, O. Seneviratne,
+     S. Kirrane, J.E.L. Gayo, R. Navigli, S. Neumaier, A.N. Ngomo, A. Polleres,                    L. Kagal (Eds.), The Semantic Web - ISWC 2020 - 19th International Semantic
+     S.M. Rashid, A. Rula, L. Schmelzeisen, J. Sequeda, S. Staab, A. Zimmer-                       Web Conference, Athens, Greece, November 2-6, 2020, Proceedings, Part I, in:
+     mann, Knowledge Graphs, in: Synthesis Lectures on Data, Semantics, and                        Lecture Notes in Computer Science, vol. 12506, Springer, 2020, pp. 276–293.
+     Knowledge, Morgan & Claypool Publishers, 2021, http://dx.doi.org/10.2200/                [33] A. Adamou, M. d’Aquin, Relaxing global-as-view in mediated data integration
+     S01125ED1V01Y202109DSK022.                                                                    from linked data, in: S. Groppe, L. Gruenwald, V. Presutti (Eds.), Proceedings of
+ [9] E. Prud’hommeaux, J.E. Labra Gayo, H. Solbrig, Shape expressions: An RDF                      the International Workshop on Semantic Big Data, SBD@SIGMOD 2020, Portland,
+     validation and transformation language, in: Proceedings of the 10th International             Oregon, USA, June 19, 2020, ACM, 2020, pp. 4:1–4:6, http://dx.doi.org/10.
+     Conference on Semantic Systems, SEM ’14, ACM, New York, NY, USA, 2014, pp.                    1145/3391274.3393635.
+     32–40, http://dx.doi.org/10.1145/2660517.2660523.                                        [34] A. Dimou, M.V. Sande, P. Colpaert, R. Verborgh, E. Mannens, R.V. de Walle,
+[10] D. Xiang, G. Liu, C. Yan, C. Jiang, Detecting data-flow errors based on Petri                 RML: A generic language for integrated RDF mappings of heterogeneous data,
+     nets with data operations, IEEE/CAA J. Autom. Sin. 5 (1) (2018) 251–260,                      in: Proceedings of the Workshop on Linked Data on the Web Co-Located with
+     http://dx.doi.org/10.1109/JAS.2017.7510766.                                                   WWW, 2014, URL https://ceur-ws.org/Vol-1184/ldow2014_paper_01.pdf.
+[11] X.L. Dong, Generations of knowledge graphs: The crazy ideas and the business             [35] F. Croce, R. Valentini, M. Maranghi, G. Grani, M. Lenzerini, R. Rosati, Ontology-
+     impact, 2023, http://dx.doi.org/10.48550/arXiv.2308.14217, CoRR abs/2308.                     based data preparation in healthcare: The case of the AMD-STITCH project, SN
+     14217.                                                                                        Comput. Sci. 5 (4) (2024) 437, http://dx.doi.org/10.1007/S42979-024-02757-W.
+[12] J. Debattista, C. Lange, S. Auer, D. Cortis, Evaluating the quality of the LOD           [36] M. Lenzerini, Managing data through the lens of an ontology, AI Mag. 39 (2)
+     cloud: An empirical investigation, Semant. Web 9 (6) (2018) 859–901, http:                    (2018) 65–74, http://dx.doi.org/10.1609/AIMAG.V39I2.2802.
+     //dx.doi.org/10.3233/SW-180306.                                                          [37] B. De Meester, W. Maroy, A. Dimou, R. Verborgh, E. Mannens, Declarative data
+[13] A. Zaveri, A. Rula, A. Maurino, R. Pietrobon, J. Lehmann, S. Auer, Quality                    transformations for Linked Data generation: the case of DBpedia, in: European
+     assessment for linked data: A survey, Semant. Web J. 7 (1) (2015) 63–93,                      Semantic Web Conference, 2017.
+     http://dx.doi.org/10.3233/SW-150175, URL http://www.semantic-web-journal.                [38] P. Buneman, S. Khanna, W.C. Tan, Why and where: A characterization of data
+     net/system/files/swj556.pdf.                                                                  provenance, in: J.V. den Bussche, V. Vianu (Eds.), Database Theory - ICDT 2001,
+[14] W3C OWL Working Group, OWL 2 Web Ontology Language Document Overview,                         8th International Conference, London, UK, January 4-6, 2001, Proceedings, in:
+     second ed., W3C Recommendation, 2012, URL https://www.w3.org/TR/2012/                         Lecture Notes in Computer Science, vol. 1973, Springer, 2001, pp. 316–330,
+     REC-owl2-overview-20121211/.                                                                  http://dx.doi.org/10.1007/3-540-44503-X_20.
+[15] G. Lausen, M. Meier, M. Schmidt, SPARQLing constraints for RDF, in: A. Kemper,           [39] S. Auer, T. Dalamagas, H.E. Parkinson, F. Bancilhon, G. Flouris, D. Sacharidis,
+     P. Valduriez, N. Mouaddib, J. Teubner, M. Bouzeghoub, V. Markl, L. Amsaleg,                   P. Buneman, D. Kotzinos, Y. Stavrakas, V. Christophides, G. Papastefanatos, K.
+     I. Manolescu (Eds.), EDBT 2008, 11th International Conference on Extending                    Thiveos, Diachronic linked data: towards long-term preservation of structured
+     Database Technology, Nantes, France, March 25-29, 2008, Proceedings, in: ACM                  interrelated information, in: G. Raschia, M. Theobald (Eds.), International Work-
+     International Conference Proceeding Series, vol. 261, ACM, 2008, pp. 499–509,                 shop on Open Data, WOD ’12, Nantes, France, May 25, 2012, ACM, 2012, pp.
+     http://dx.doi.org/10.1145/1353343.1353404.                                                    31–39, http://dx.doi.org/10.1145/2422604.2422610.
+
+
+                                                                                         22
+A.J. Diaz-Honrubia et al.                                                                                                                      Information Fusion 112 (2024) 102557
+
+
+[40] E. Prud’hommeaux, A. Seaborne, SPARQL Query Language for RDF, W3C Rec-                    [57] T. Delva, A. Dimou, J. Maxime, J. Van den Bussche, Data provenance for SHACL,
+     ommendation, 2008, URL https://www.w3.org/TR/2008/REC-rdf-sparql-query-                        in: Proceedings 26th International Conference on Extending Database Technology
+     20080115/.                                                                                     (EDBT 2023), OpenProceedings.org, Konstanz, Germany, 2023, pp. 285–297,
+[41] J. Corman, F. Florenzano, J.L. Reutter, O. Savković, Validating SHACL constraints              http://dx.doi.org/10.48786/edbt.2023.23.
+     over a SPARQL endpoint, in: International Semantic Web Conference ISWC,                   [58] C. Liu, Q. Zeng, H. Duan, L. Wang, J. Tan, C. Ren, W. Yu, Petri net based data-
+     Springer, 2019, pp. 145–163, http://dx.doi.org/10.1007/978-3-030-30793-6_9.                    flow error detection and correction strategy for business processes, IEEE Access
+[42] J. Pérez, M. Arenas, C. Gutiérrez, Semantics and complexity of SPARQL, ACM                     8 (2020) 43265–43276, http://dx.doi.org/10.1109/ACCESS.2020.2976124.
+     Trans. Database Syst. 34 (3) (2009) 16:1–16:45, http://dx.doi.org/10.1145/                [59] M. Kvet, K. Matiaško, Temporal transaction integrity constraints management,
+     1567274.1567278.                                                                               Cluster Comput. 20 (2017) 673–688, http://dx.doi.org/10.1007/s10586-017-
+[43] P. Groth, L. Moreau, PROV-Overview. An Overview of the PROV Family of                          0740-8.
+     Documents, W3C Working Group Note, 2013, URL https://www.w3.org/TR/                       [60] L. Zeng, B. Benatallah, M. Dumas, J. Kalagnanam, Q.Z. Sheng, Quality driven
+     2013/NOTE-prov-overview-20130430/.                                                             web services composition, in: Proceedings of the 12th International Conference
+[44] E. Iglesias, M. Vidal, KGSaw: One size does not fit all- planning methods for data             on World Wide Web, WWW ’03, ACM, New York, NY, USA, 2003, pp. 411—-421,
+     fragmentation for efficiently creating knowledge graphs, in: J. Hong, J.W. Park                http://dx.doi.org/10.1145/775152.775211.
+     (Eds.), Proceedings of the 39th ACM/SIGAPP Symposium on Applied Computing,                [61] M. Schmidt, M. Meier, G. Lausen, Foundations of SPARQL query optimization, in:
+     SAC 2024, Avila, Spain, April 8-12, 2024, ACM, 2024, pp. 1668–1670, http:                      Proceedings of the 13th International Conference on Database Theory, ICDT ’10,
+     //dx.doi.org/10.1145/3605098.3636186.                                                          ACM, New York, NY, USA, 2010, pp. 4–33, http://dx.doi.org/10.1145/1804669.
+[45] J.D. Ullman, Protecting the database against misuse, in: Principles of Database                1804675.
+     and Knowledge-Base Systems, Volume I, Computer Science Press, 1988, pp.                   [62] A.K. Chandra, P.M. Merlin, Optimal implementation of conjunctive queries in
+     446–466, Ch. 8.                                                                                relational data bases, in: Proceedings of the Ninth Annual ACM Symposium on
+[46] P. Godfrey, J. Grant, J. Gryz, J. Minker, Integrity constraints: Semantics and                 Theory of Computing, STOC ’77, ACM, New York, NY, USA, 1977, pp. 77–90,
+     applications, in: Logics for Databases and Information Systems, Springer Sci-                  http://dx.doi.org/10.1145/800105.803397.
+     ence+Business Media, Boston, MA, USA, 1998, pp. 265–306, http://dx.doi.org/               [63] M. Yannakakis, Algorithms for acyclic database schemes, in: Proceedings of the
+     10.1007/978-1-4615-5643-5_9, Ch. 9.                                                            Seventh International Conference on Very Large Data Bases - Volume 7, VLDB
+[47] J. Chomicki, D. Toman, Temporal logic in information systems, in: Logics for                   ’81, VLDB Endowment, 1981, pp. 82–94.
+     Databases and Information Systems, Springer Science+Business Media, Boston,               [64] M. Acosta, M.-E. Vidal, Y. Sure-Vetter, Diefficiency metrics: Measuring the
+     MA, USA, 1998, pp. 31–70, http://dx.doi.org/10.1007/978-1-4615-5643-5_3,                       continuous efficiency of query processing approaches, in: International Semantic
+     Ch. 3.                                                                                         Web Conference ISWC, Springer, 2017, pp. 3–19, http://dx.doi.org/10.1007/978-
+[48] D.L. McGuinness, F. van Harmelen, OWL - Web Ontology Language Overview,                        3-319-68204-4_1.
+     W3C Recommendation, 2004, URL https://www.w3.org/TR/2004/REC-owl-                         [65] CLARIFY horizon 2020 research and innovation action, 2020, Online; (Accessed
+     features-20040210/.                                                                            4 October 2023). URL https://www.clarify2020.eu/.
+[49] B. Motik, I. Horrocks, U. Sattler, Adding integrity constraints to OWL, in: OWLED         [66] W. Gradishar, K.E. Salerno, NCCN guidelines update: breast cancer, J. Natl.
+     2007 - OWL: Experiences and Directions, Vol. 258, CEUR Workshop Proceedings                    Compr. Cancer Netw. 14 (5S) (2016) 641–644.
+     (CEUR-WS.org), Aachen, 2007, URL https://ceur-ws.org/Vol-258/paper11.pdf.                 [67] U. Krishnamurti, J.F. Silverman, HER2 in breast cancer: A review and update,
+[50] H. Knublauch, J.A. Hendler, K. Idehen, SPIN - Overview and Motivation,                         Adv. Anat. Pathol. 21 (2) (2014) 100–107, http://dx.doi.org/10.1097/PAP.
+     W3C Submission, 2011, URL https://www.w3.org/Submission/2011/SUBM-spin-                        0000000000000015.
+     overview-20110222/.                                                                       [68] S. Maximiano, P. Magalhaes, M.P. Guerreiro, M. Morgado, Trastuzumab in the
+[51] J. Corman, J.L. Reutter, O. Savković, Semantics and validation of recursive                    treatment of breast cancer, BioDrugs 30 (2016) 75–86, http://dx.doi.org/10.
+     SHACL, in: International Semantic Web Conference ISWC, Springer, 2018, pp.                     1007/s40259-016-0162-9.
+     318–336, http://dx.doi.org/10.1007/978-3-030-00671-6_19.                                  [69] P.D. Rohde, A.J. Diaz-Honrubia, PALADIN, GitHub, 2023, URL https://github.
+[52] S. Staworko, I. Boneva, J.E.L. Gayo, S. Hym, E.G. Prud’hommeaux, H.R. Solbrig,                 com/SDM-TIB/PALADIN.
+     Complexity and expressiveness of ShEx for RDF, in: M. Arenas, M. Ugarte (Eds.),           [70] M. Figuera, P.D. Rohde, M.-E. Vidal, Trav-SHACL: Efficiently validating networks
+     18th International Conference on Database Theory, ICDT 2015, March 23-27,                      of SHACL constraints, in: Proceedings of the Web Conference 2021, WWW ’21,
+     2015, Brussels, Belgium, in: LIPIcs, vol. 31, Schloss Dagstuhl - Leibniz-Zentrum               ACM, New York, NY, USA, 2021, pp. 3337—-3348, http://dx.doi.org/10.1145/
+     für Informatik, 2015, pp. 195–211, http://dx.doi.org/10.4230/LIPIcs.ICDT.2015.                 3442381.3449877.
+     195.                                                                                      [71] J. Corman, F. Florenzano, J.L. Reutter, O. Savković, SHACL2SPARQL: Validating
+[53] I. Boneva, J.E. Labra Gayo, E.G. Prud’hommeaux, Semantics and validation                       a SPARQL endpoint against recursive SHACL constraints, in: Proceedings of the
+     of shapes schemas for RDF, in: International Semantic Web Conference ISWC,                     ISWC 2019 Satellite Tracks, CEUR-WS.org, 2019, pp. 165–168, URL https://ceur-
+     Springer, 2017, pp. 104–120, http://dx.doi.org/10.1007/978-3-319-68288-4_7.                    ws.org/Vol-2456/paper43.pdf.
+[54] K. Thornton, H. Solbrig, G.S. Stupp, J.E. Labra Gayo, D. Mietchen, E.                     [72] J.E. Labra Gayo, E. Prud’hommeaux, B. Roman, T. Cebrían, A. Berezovskyi,
+     Prud’hommeaux, A. Waagmeester, Using shape expressions (ShEx) to share RDF                     Shaclex v0.2.2, GitHub, 2022, URL https://github.com/weso/shaclex.
+     data models and to guide curation with rigorous validation, in: The Semantic              [73] H. Solbrig, A. González Hevia, V. Emonet, E. Willighagen, J. Moore, A. Waag-
+     Web – ESWC 2019, Springer, 2019, pp. 606–620, http://dx.doi.org/10.1007/                       meester, B. McAlister, PyShEx v0.8.2, GitHub, 2023, URL https://github.com/
+     978-3-030-21348-0_39.                                                                          hsolbrig/PyShEx.
+[55] H. Garica-Gonzalez, J.E. Labra-Gayo, XMLSchema2ShEx: Converting XML valida-               [74] K. Rabbani, M. Lissandrini, K. Hose, Extraction of validating shapes from very
+     tion to RDF validation, Semant. Web 11 (2) (2020) 235–253, http://dx.doi.org/                  large knowledge graphs, Proc. VLDB Endow. 16 (5) (2023) 1023—-1032, http:
+     10.3233/SW-180329.                                                                             //dx.doi.org/10.14778/3579075.3579078.
+[56] P. Pareti, G. Konstantinidis, F. Mogavero, Satisfiability and containment of              [75] P. Ghiasnezhad Omran, K. Taylor, S. Rodríguez Méndez, A. Haller, Learning
+     recursive SHACL, J. Web Semant. 74 (2022) 100721, http://dx.doi.org/10.1016/                   SHACL shapes from knowledge graphs, Semant. Web 14 (1) (2022) 101–121,
+     j.websem.2022.100721.                                                                          http://dx.doi.org/10.3233/SW-223063.
+
+
+
+
+                                                                                          23
+

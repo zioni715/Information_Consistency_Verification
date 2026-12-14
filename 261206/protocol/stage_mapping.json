@@ -1,0 +1,47 @@
+{
+  "stages": [
+    {
+      "number": 1,
+      "name": "Information Extraction",
+      "implementation": "Schema-to-JSON",
+      "implementation_status": "existing"
+    },
+    {
+      "number": 2,
+      "name": "Semantic Candidate Retrieval",
+      "implementation": "Sudowoodo",
+      "implementation_status": "existing"
+    },
+    {
+      "number": 3,
+      "name": "Cross-document Item Alignment",
+      "implementation": "SMUTF",
+      "implementation_status": "existing"
+    },
+    {
+      "number": 4,
+      "name": "Numerical Consistency Verification",
+      "implementation": "PALADIN",
+      "implementation_status": "existing"
+    },
+    {
+      "number": 5,
+      "name": "Error Explanation",
+      "implementation": "run_explanation.py",
+      "implementation_status": "newly_implemented_for_261206_bounded_output_only",
+      "planned_model": "GPT-4",
+      "role": "불일치가 발생한 문서·항목과 차이 원인을 설명",
+      "document_evidence": {
+        "file": "lab_meeting/261026_weekly_progress_Summary(Sonjiwon).pdf",
+        "pages": [
+          11,
+          12
+        ]
+      },
+      "execution_scope": "검증 결과의 설명 출력. 독립 설명 품질 평가는 이번 핵심 정량평가 범위 밖.",
+      "api_policy": "앞 단계 API 재사용 의도. 실제 모델 및 프롬프트는 실행 설정에서 고정.",
+      "actual_model": "gpt-4.1-mini-2025-04-14"
+    }
+  ],
+  "explanation_note": "설계는 확인됨. 코드 검색에서 독립 오류 설명 모듈은 발견하지 못했으나 미구현으로 단정하지 않음. PALADIN 보류 reason과 생성 설명은 구분."
+}

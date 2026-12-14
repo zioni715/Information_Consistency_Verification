@@ -1,0 +1,57 @@
+{
+  "status": "completed",
+  "started_utc": "2026-12-07T11:51:45.893048+00:00",
+  "request_sha256": "99561b6b3222b657129d375ae9f0dd438e22c5d0a33591288ba872cb253081e4",
+  "model_requested": "gpt-6-astra",
+  "reasoning_requested": {
+    "effort": "max"
+  },
+  "max_output_tokens": 65536,
+  "python": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/s2j/bin/python",
+  "automatic_retries": 0,
+  "tools_requested": [],
+  "original_files": [
+    {
+      "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+      "sha256": "f0611c43f47370618b89dd6797cab216792b065b98d6605e4f66ad22bae8a2f9",
+      "bytes": 1851904
+    },
+    {
+      "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+      "sha256": "6a49bd9aea8b4859f27c5758aa44839a1661794896edf572f416f6c18f08cbaf",
+      "bytes": 69632
+    }
+  ],
+  "input_condition": "original_XLS_files_direct_base64",
+  "provider_processing": "spreadsheet augmentation; up to first 1000 rows/sheet per official docs",
+  "http_status": 200,
+  "request_id": "req_e4a06980e54e4e5ca3e40c0cc5a52093",
+  "finished_utc": "2026-12-07T11:55:52.231461+00:00",
+  "wall_seconds": 246.33827180997469,
+  "first_output_seconds": 206.01567876711488,
+  "returned_model": "gpt-6-astra",
+  "returned_reasoning": {
+    "context": "all_turns",
+    "effort": "max",
+    "mode": "standard",
+    "summary": null
+  },
+  "response_id": "resp_0126a48deb308bb0016b169dd34cf087d09b4de41c399de351",
+  "usage": {
+    "input_tokens": 172042,
+    "input_tokens_details": {
+      "cache_write_tokens": 172039,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 172039
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 15773,
+    "output_tokens_details": {
+      "reasoning_tokens": 11625
+    },
+    "total_tokens": 187815
+  },
+  "incomplete_details": null
+}

@@ -1,0 +1,29 @@
+보고 수치 대조 및 분모 보완
+결과 passed; 80/80 검사 일치.
+같은 에이전트가 별도 코드 경로로 저장 원시 출력·정답·평가 파일을 재계산한 감사다. 독립 사람 검증 아님.
+원본 파일 hash, 정답 수량 반올림, 셀 반환 수, 후보 순위/구성관계, 대응 수용, 보류 상태, 추적표를 대조.
+
+검색: 전체 분모9관계와 입력 생존 조건부 분모7관계를 함께 보고.
+Top-20의 7/9는 검색 구분 성능이 아니라 전처리 생존 경로의 전체 포함 결과다.
+Top-20 조건부7/7, 구성관계15/15. 후보쌍 감축률0%. Top-1/5의 순위 능력과 구분.
+
+distilbert pretrained K=1: 전체 1/9, 조건부 1/7; 후보 13/117, 감축 88.9%
+distilbert pretrained K=5: 전체 4/9, 조건부 4/7; 후보 65/117, 감축 44.4%
+distilbert pretrained K=10: 전체 7/9, 조건부 7/7; 후보 117/117, 감축 0.0%
+distilbert pretrained K=20: 전체 7/9, 조건부 7/7; 후보 117/117, 감축 0.0%
+distilbert ssl K=1: 전체 1/9, 조건부 1/7; 후보 13/117, 감축 88.9%
+distilbert ssl K=5: 전체 3/9, 조건부 3/7; 후보 65/117, 감축 44.4%
+distilbert ssl K=10: 전체 7/9, 조건부 7/7; 후보 117/117, 감축 0.0%
+distilbert ssl K=20: 전체 7/9, 조건부 7/7; 후보 117/117, 감축 0.0%
+distilbert_multilingual pretrained K=1: 전체 2/9, 조건부 2/7; 후보 13/117, 감축 88.9%
+distilbert_multilingual pretrained K=5: 전체 6/9, 조건부 6/7; 후보 65/117, 감축 44.4%
+distilbert_multilingual pretrained K=10: 전체 7/9, 조건부 7/7; 후보 117/117, 감축 0.0%
+distilbert_multilingual pretrained K=20: 전체 7/9, 조건부 7/7; 후보 117/117, 감축 0.0%
+distilbert_multilingual ssl K=1: 전체 1/9, 조건부 1/7; 후보 13/117, 감축 88.9%
+distilbert_multilingual ssl K=5: 전체 6/9, 조건부 6/7; 후보 65/117, 감축 44.4%
+distilbert_multilingual ssl K=10: 전체 7/9, 조건부 7/7; 후보 117/117, 감축 0.0%
+distilbert_multilingual ssl K=20: 전체 7/9, 조건부 7/7; 후보 117/117, 감축 0.0%
+
+검증: 기간 조건 불명은 현재 내역서/수량산출서 과업과 응용 코드의 불일치로 해석한다.
+최초 보류104/2는 상호 배타적인 순차 경로 빈도이며 모든 원인의 상대 중요도가 아니다.
+이번 실험 성격은 탐색적 적용 및 기술적 한계 분석. 모든 모듈 정확도·불일치 탐지 검증 완료가 아니다.

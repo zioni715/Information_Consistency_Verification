@@ -1,0 +1,1 @@
+{"evidence_ids": ["item_00001__D23", "item_00020__I8"], "grounding_review": "not_independently_reviewed", "label": "non_correspondence", "reason": "왼쪽은 '흙쌓기' 노상, 오른쪽은 '부대공' 되메우기 항목으로 공종과 명칭이 다름 (source_text_evidence)", "status": "valid"}

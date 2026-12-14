@@ -1,0 +1,8 @@
+method	original_task	evaluation_context	provisional_role	adaptation_or_limit	primary_reference	code_or_spec
+Schema-to-JSON	표+스키마 → 셀별 구조화 레코드	4개 도메인 표; 추출 F1	추출 baseline 유지 후보	수량 역할·계층·근거 필드를 과업에 맞게 정의; 집계 대응은 별도	https://aclanthology.org/2024.findings-emnlp.600/	https://github.com/bflashcp3f/schema-to-json
+Sudowoodo	항목 표현 학습 → 후보 검색/쌍 대응 등	DI&P의 검색·매칭 등 과업별 지표	기존 검색 비교군	22개 텍스트 SSL 결과로 일반 성능 판단 금지; 집계 계산 별도	https://arxiv.org/abs/2207.04122	https://github.com/megagonlabs/sudowoodo
+SMUTF	열 정보·태그·혼합 특징 → 열 대응	HDXSM 등; macro-F1/macro-AUC	스키마 대응 참고; 주 항목 baseline 우선순위 낮음	열 분포 특징을 개별 공사 항목에 전이한 정당성 검토 필요	https://doi.org/10.1016/j.is.2025.102570	https://github.com/fireindark707/Python-Schema-Matching/tree/hxl_tag
+PALADIN	데이터+프로세스 제약 스키마 → 제약 충족 결과	20개 데이터셋/53 testbeds; 검증 시간 중심	제약 검증 참고 비교군	관계·수량 규칙을 자동 발견하는 전체 시스템 아님; 공식 prototype 연결 부담	https://doi.org/10.1016/j.inffus.2024.102557	https://github.com/SDM-TIB/PALADIN
+MatchGPT	두 엔터티 설명+프롬프트 → 대응 판단	엔터티 대응 벤치마크; 원 논문 세부 점수 재검토 필요	새 대응 baseline 우선 타당성 검토 후보	수량 대응 정의로 프롬프트 변경은 과업 적응; 집계/정밀도 검증은 확장	https://github.com/wbsg-uni-mannheim/MatchGPT	https://github.com/wbsg-uni-mannheim/MatchGPT
+Ditto	직렬화된 항목쌍 → 이진 대응 분류	ER_Magellan/WDC; 대응 평가	라벨 확보 후 학습 비교군	소량 9관계로 학습·검증·시험 분리 불충분; 한국어 적용 별도 확인	https://arxiv.org/abs/2004.00584	https://github.com/megagonlabs/ditto
+SHACL	RDF 그래프+shapes → 검증 보고서	표준 명세; 학습 모델의 SOTA 점수 없음	KG 제약 표현 선택지	RDF 구축과 집계 질의 설계 필요; 자동 매칭 방법이 아님	https://www.w3.org/TR/shacl/	https://www.w3.org/TR/shacl/

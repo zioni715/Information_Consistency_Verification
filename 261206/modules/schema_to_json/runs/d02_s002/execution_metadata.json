@@ -1,0 +1,58 @@
+{
+  "started_at_utc": "2026-12-07T06:30:58.152335+00:00",
+  "finished_at_utc": "2026-12-07T06:33:17.158203+00:00",
+  "wall_seconds": 139.00587041093968,
+  "requested_model": "gpt-4.1-mini-2025-04-14",
+  "python_executable": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/s2j/bin/python",
+  "environment_prefix": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/s2j",
+  "input_sha256": "4b197c2d45a479a718b054abd270006442b9262562c340a3b0208ebde2828cdc",
+  "responses": [
+    {
+      "file": "pass_0_response.json",
+      "response_id": "chatcmpl-EsMXTft2cefGK8bvHVQgax4UgdTii",
+      "returned_model": "gpt-4.1-mini-2025-04-14",
+      "usage": {
+        "prompt_tokens": 6861,
+        "completion_tokens": 7000,
+        "total_tokens": 13861,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "finish_reasons": [
+        "length"
+      ]
+    },
+    {
+      "file": "pass_1_response.json",
+      "response_id": "chatcmpl-EsMYsMdgXiIh7da8xDUn87FEelrgz",
+      "returned_model": "gpt-4.1-mini-2025-04-14",
+      "usage": {
+        "prompt_tokens": 19080,
+        "completion_tokens": 3828,
+        "total_tokens": 22908,
+        "prompt_tokens_details": {
+          "cached_tokens": 6656,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "finish_reasons": [
+        "stop"
+      ]
+    }
+  ],
+  "note": "wall time includes retries; saved responses count only successful API returns."
+}

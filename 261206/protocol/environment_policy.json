@@ -1,0 +1,32 @@
+{
+  "policy": "모듈별 전용 Conda prefix; 261118 환경은 복제 원본으로만 사용",
+  "prefixes": {
+    "s2j": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/s2j",
+    "sudowoodo": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/sudowoodo",
+    "SMUTF": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/SMUTF",
+    "PALADIN": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/PALADIN"
+  },
+  "launcher": "python3 261206/run_in_environment.py <environment> <script> [arguments]",
+  "isolation": [
+    "PYTHONPATH/PYTHONHOME 제거",
+    "PYTHONNOUSERSITE=1",
+    "모듈별 명시적 Python 경로",
+    "실험별 HF/Torch/tiktoken 캐시",
+    "기존 환경에 pip/conda 설치 금지"
+  ],
+  "records": [
+    "conda-explicit.txt",
+    "environment.yml",
+    "pip-freeze.txt",
+    "pip-check.txt",
+    "runtime.json"
+  ],
+  "dependencies_note": "기존 모듈별 Python·패키지 버전 유지. 환경 재구축과 모델 개선을 혼합하지 않음.",
+  "stage_environments": {
+    "Information Extraction": "s2j",
+    "Semantic Candidate Retrieval": "sudowoodo",
+    "Cross-document Item Alignment": "SMUTF",
+    "Numerical Consistency Verification": "PALADIN",
+    "Error Explanation": "s2j"
+  }
+}

@@ -1,0 +1,396 @@
+{
+  "status": "quantity_correspondences_reviewed_final_numerical_labels_pending",
+  "accepted_quantity_correspondences": [
+    {
+      "item_id": "bill_earthwork_r023",
+      "name": "..흙쌓기",
+      "specification": "노상",
+      "bill_quantity": "4041.0",
+      "takeoff_cell": "C4",
+      "takeoff_quantity": "4040.8",
+      "difference_bill_minus_takeoff": "0.2",
+      "matches_nearest_integer_half_up": true,
+      "label_status": "quantity_correspondence_reviewed_by_user",
+      "relation_candidate": "direct_quantity",
+      "semantic_review": "accepted_for_project_quantity_correspondence_only",
+      "precision_review": "pending",
+      "final_label": null,
+      "notes": "수량 대응 후보이며 규격·시공조건 전체의 동등성을 증명하지 않는다.",
+      "quantity_match_label": true,
+      "full_entity_equivalence_label": null,
+      "reviewer": "user",
+      "bill_source": {
+        "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+        "sheet": "공종별내역서",
+        "name_cell": "A23",
+        "specification_cell": "B23",
+        "quantity_cell": "D23"
+      },
+      "takeoff_source": {
+        "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+        "sheet": "전체토공집계표",
+        "quantity_cell": "C4"
+      },
+      "relation_type": "direct_quantity",
+      "direction": "bill_to_takeoff",
+      "contributing_cells": [],
+      "pending": [
+        "프로젝트 적용 수량 처리 기준",
+        "전체 항목의 의미·규격 동등성"
+      ],
+      "review_evidence": "사용자가 해당 프로젝트의 수량 대응을 인정. 구조물 터파기·되메우기는 5공종 집계 대응. 전체 매칭으로 확장 금지."
+    },
+    {
+      "item_id": "bill_earthwork_r024",
+      "name": "..흙쌓기",
+      "specification": "노체",
+      "bill_quantity": "33560.0",
+      "takeoff_cell": "D4",
+      "takeoff_quantity": "33560.356",
+      "difference_bill_minus_takeoff": "-0.356",
+      "matches_nearest_integer_half_up": true,
+      "label_status": "quantity_correspondence_reviewed_by_user",
+      "relation_candidate": "direct_quantity",
+      "semantic_review": "accepted_for_project_quantity_correspondence_only",
+      "precision_review": "pending",
+      "final_label": null,
+      "notes": "수량 대응 후보이며 규격·시공조건 전체의 동등성을 증명하지 않는다.",
+      "quantity_match_label": true,
+      "full_entity_equivalence_label": null,
+      "reviewer": "user",
+      "bill_source": {
+        "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+        "sheet": "공종별내역서",
+        "name_cell": "A24",
+        "specification_cell": "B24",
+        "quantity_cell": "D24"
+      },
+      "takeoff_source": {
+        "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+        "sheet": "전체토공집계표",
+        "quantity_cell": "D4"
+      },
+      "relation_type": "direct_quantity",
+      "direction": "bill_to_takeoff",
+      "contributing_cells": [],
+      "pending": [
+        "프로젝트 적용 수량 처리 기준",
+        "전체 항목의 의미·규격 동등성"
+      ],
+      "review_evidence": "사용자가 해당 프로젝트의 수량 대응을 인정. 구조물 터파기·되메우기는 5공종 집계 대응. 전체 매칭으로 확장 금지."
+    },
+    {
+      "item_id": "bill_earthwork_r026",
+      "name": "..땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "bill_quantity": "182.0",
+      "takeoff_cell": "E4",
+      "takeoff_quantity": "182.2",
+      "difference_bill_minus_takeoff": "-0.2",
+      "matches_nearest_integer_half_up": true,
+      "label_status": "quantity_correspondence_reviewed_by_user",
+      "relation_candidate": "direct_quantity",
+      "semantic_review": "accepted_for_project_quantity_correspondence_only",
+      "precision_review": "pending",
+      "final_label": null,
+      "notes": "수량 대응 후보이며 규격·시공조건 전체의 동등성을 증명하지 않는다.",
+      "quantity_match_label": true,
+      "full_entity_equivalence_label": null,
+      "reviewer": "user",
+      "bill_source": {
+        "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+        "sheet": "공종별내역서",
+        "name_cell": "A26",
+        "specification_cell": "B26",
+        "quantity_cell": "D26"
+      },
+      "takeoff_source": {
+        "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+        "sheet": "전체토공집계표",
+        "quantity_cell": "E4"
+      },
+      "relation_type": "direct_quantity",
+      "direction": "bill_to_takeoff",
+      "contributing_cells": [],
+      "pending": [
+        "프로젝트 적용 수량 처리 기준",
+        "전체 항목의 의미·규격 동등성"
+      ],
+      "review_evidence": "사용자가 해당 프로젝트의 수량 대응을 인정. 구조물 터파기·되메우기는 5공종 집계 대응. 전체 매칭으로 확장 금지."
+    },
+    {
+      "item_id": "bill_earthwork_r028",
+      "name": "..구조물터파기(토사)",
+      "specification": "기계90%, 인력10%",
+      "bill_quantity": "16210",
+      "takeoff_cell": "G13",
+      "takeoff_quantity": "16210.369999999999",
+      "difference_bill_minus_takeoff": "-0.369999999999",
+      "matches_nearest_integer_half_up": true,
+      "label_status": "quantity_correspondence_reviewed_by_user",
+      "relation_candidate": "derived_quantity",
+      "semantic_review": "accepted_for_project_quantity_correspondence_only",
+      "precision_review": "pending",
+      "final_label": null,
+      "notes": "수량 대응 후보이며 규격·시공조건 전체의 동등성을 증명하지 않는다.",
+      "quantity_match_label": true,
+      "full_entity_equivalence_label": null,
+      "reviewer": "user",
+      "bill_source": {
+        "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+        "sheet": "공종별내역서",
+        "name_cell": "A28",
+        "specification_cell": "B28",
+        "quantity_cell": "D28"
+      },
+      "takeoff_source": {
+        "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+        "sheet": "전체토공집계표",
+        "quantity_cell": "G13"
+      },
+      "relation_type": "aggregation",
+      "direction": "bill_to_takeoff",
+      "contributing_cells": [
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "pending": [
+        "프로젝트 적용 수량 처리 기준",
+        "전체 항목의 의미·규격 동등성"
+      ],
+      "review_evidence": "사용자가 해당 프로젝트의 수량 대응을 인정. 구조물 터파기·되메우기는 5공종 집계 대응. 전체 매칭으로 확장 금지."
+    },
+    {
+      "item_id": "bill_earthwork_r029",
+      "name": "..건축물터파기(토사)",
+      "specification": "기계100%",
+      "bill_quantity": "83714.0",
+      "takeoff_cell": "H10",
+      "takeoff_quantity": "83714.0",
+      "difference_bill_minus_takeoff": "0.0",
+      "matches_nearest_integer_half_up": true,
+      "label_status": "quantity_correspondence_reviewed_by_user",
+      "relation_candidate": "direct_quantity",
+      "semantic_review": "accepted_for_project_quantity_correspondence_only",
+      "precision_review": "pending",
+      "final_label": null,
+      "notes": "수량 대응 후보이며 규격·시공조건 전체의 동등성을 증명하지 않는다.",
+      "quantity_match_label": true,
+      "full_entity_equivalence_label": null,
+      "reviewer": "user",
+      "bill_source": {
+        "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+        "sheet": "공종별내역서",
+        "name_cell": "A29",
+        "specification_cell": "B29",
+        "quantity_cell": "D29"
+      },
+      "takeoff_source": {
+        "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+        "sheet": "전체토공집계표",
+        "quantity_cell": "H10"
+      },
+      "relation_type": "direct_quantity",
+      "direction": "bill_to_takeoff",
+      "contributing_cells": [],
+      "pending": [
+        "프로젝트 적용 수량 처리 기준",
+        "전체 항목의 의미·규격 동등성"
+      ],
+      "review_evidence": "사용자가 해당 프로젝트의 수량 대응을 인정. 구조물 터파기·되메우기는 5공종 집계 대응. 전체 매칭으로 확장 금지."
+    },
+    {
+      "item_id": "bill_earthwork_r031",
+      "name": "..구조물 되메우기및다짐",
+      "specification": "기계90%,인력10%",
+      "bill_quantity": "13106",
+      "takeoff_cell": "I13",
+      "takeoff_quantity": "13105.550000000001",
+      "difference_bill_minus_takeoff": "0.449999999999",
+      "matches_nearest_integer_half_up": true,
+      "label_status": "quantity_correspondence_reviewed_by_user",
+      "relation_candidate": "derived_quantity",
+      "semantic_review": "accepted_for_project_quantity_correspondence_only",
+      "precision_review": "pending",
+      "final_label": null,
+      "notes": "수량 대응 후보이며 규격·시공조건 전체의 동등성을 증명하지 않는다.",
+      "quantity_match_label": true,
+      "full_entity_equivalence_label": null,
+      "reviewer": "user",
+      "bill_source": {
+        "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+        "sheet": "공종별내역서",
+        "name_cell": "A31",
+        "specification_cell": "B31",
+        "quantity_cell": "D31"
+      },
+      "takeoff_source": {
+        "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+        "sheet": "전체토공집계표",
+        "quantity_cell": "I13"
+      },
+      "relation_type": "aggregation",
+      "direction": "bill_to_takeoff",
+      "contributing_cells": [
+        "I5",
+        "I6",
+        "I7",
+        "I8",
+        "I9"
+      ],
+      "pending": [
+        "프로젝트 적용 수량 처리 기준",
+        "전체 항목의 의미·규격 동등성"
+      ],
+      "review_evidence": "사용자가 해당 프로젝트의 수량 대응을 인정. 구조물 터파기·되메우기는 5공종 집계 대응. 전체 매칭으로 확장 금지."
+    },
+    {
+      "item_id": "bill_earthwork_r032",
+      "name": "..건축물 되메우기및다짐",
+      "specification": "래머 80KG",
+      "bill_quantity": "11604.0",
+      "takeoff_cell": "J10",
+      "takeoff_quantity": "11604.0",
+      "difference_bill_minus_takeoff": "0.0",
+      "matches_nearest_integer_half_up": true,
+      "label_status": "quantity_correspondence_reviewed_by_user",
+      "relation_candidate": "direct_quantity",
+      "semantic_review": "accepted_for_project_quantity_correspondence_only",
+      "precision_review": "pending",
+      "final_label": null,
+      "notes": "수량 대응 후보이며 규격·시공조건 전체의 동등성을 증명하지 않는다.",
+      "quantity_match_label": true,
+      "full_entity_equivalence_label": null,
+      "reviewer": "user",
+      "bill_source": {
+        "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+        "sheet": "공종별내역서",
+        "name_cell": "A32",
+        "specification_cell": "B32",
+        "quantity_cell": "D32"
+      },
+      "takeoff_source": {
+        "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+        "sheet": "전체토공집계표",
+        "quantity_cell": "J10"
+      },
+      "relation_type": "direct_quantity",
+      "direction": "bill_to_takeoff",
+      "contributing_cells": [],
+      "pending": [
+        "프로젝트 적용 수량 처리 기준",
+        "전체 항목의 의미·규격 동등성"
+      ],
+      "review_evidence": "사용자가 해당 프로젝트의 수량 대응을 인정. 구조물 터파기·되메우기는 5공종 집계 대응. 전체 매칭으로 확장 금지."
+    },
+    {
+      "item_id": "bill_earthwork_r034",
+      "name": "..사토(토사)",
+      "specification": "L=20km",
+      "bill_quantity": "86819",
+      "takeoff_cell": "F16",
+      "takeoff_quantity": "86818.81999999999",
+      "difference_bill_minus_takeoff": "0.18000000001",
+      "matches_nearest_integer_half_up": true,
+      "label_status": "quantity_correspondence_reviewed_by_user",
+      "relation_candidate": "derived_quantity",
+      "semantic_review": "accepted_for_project_quantity_correspondence_only",
+      "precision_review": "pending",
+      "final_label": null,
+      "notes": "수량 대응 후보이며 규격·시공조건 전체의 동등성을 증명하지 않는다.",
+      "review_scope": "문서 간 수량 대응만 인정. 일반 동의어 또는 전체 규격 동등성 아님.",
+      "bill_source": {
+        "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+        "sheet": "공종별내역서",
+        "name_cell": "A34",
+        "specification_cell": "B34",
+        "quantity_cell": "D34"
+      },
+      "takeoff_source": {
+        "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+        "sheet": "전체토공집계표",
+        "quantity_cell": "F16"
+      },
+      "quantity_match_label": true,
+      "term_equivalence_label": null,
+      "calculation_evidence": {
+        "id": "export_soil",
+        "sheet": "전체토공집계표",
+        "target": "F16",
+        "candidate_expression": "L13-I13",
+        "computed": "86818.819999999999",
+        "cached_value": "86818.81999999999",
+        "difference": "9E-12",
+        "status": "arithmetic_reconstruction_not_original_excel_formula"
+      },
+      "pending": [
+        "프로젝트 적용 수량 처리 기준",
+        "전체 항목의 의미·규격 동등성",
+        "운반거리 L=20km 근거"
+      ],
+      "reviewer": "user",
+      "review_evidence": "사용자가 해당 프로젝트의 수량 대응을 인정. 구조물 터파기·되메우기는 5공종 집계 대응. 전체 매칭으로 확장 금지.",
+      "full_entity_equivalence_label": null,
+      "relation_type": "derived_quantity",
+      "direction": "bill_to_takeoff",
+      "contributing_cells": []
+    },
+    {
+      "item_id": "bill_earthwork_r035",
+      "name": "..순성토(토사)",
+      "specification": "L=20km",
+      "bill_quantity": "56234.0",
+      "takeoff_cell": "F18",
+      "takeoff_quantity": "56234.464",
+      "difference_bill_minus_takeoff": "-0.464",
+      "matches_nearest_integer_half_up": true,
+      "label_status": "quantity_correspondence_reviewed_by_user",
+      "relation_candidate": "derived_quantity",
+      "semantic_review": "accepted_for_project_quantity_correspondence_only",
+      "precision_review": "pending",
+      "final_label": null,
+      "notes": "수량 대응 후보이며 규격·시공조건 전체의 동등성을 증명하지 않는다.",
+      "review_scope": "문서 간 수량 대응만 인정. 일반 동의어 또는 전체 규격 동등성 아님.",
+      "bill_source": {
+        "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+        "sheet": "공종별내역서",
+        "name_cell": "A35",
+        "specification_cell": "B35",
+        "quantity_cell": "D35"
+      },
+      "takeoff_source": {
+        "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+        "sheet": "전체토공집계표",
+        "quantity_cell": "F18"
+      },
+      "quantity_match_label": true,
+      "term_equivalence_label": null,
+      "calculation_evidence": {
+        "id": "import_soil",
+        "sheet": "전체토공집계표",
+        "target": "F18",
+        "candidate_expression": "B13+(C13+D13+J13)/0.875",
+        "computed": "56234.464",
+        "cached_value": "56234.464",
+        "difference": "0.000",
+        "status": "arithmetic_reconstruction_not_original_excel_formula"
+      },
+      "pending": [
+        "프로젝트 적용 수량 처리 기준",
+        "전체 항목의 의미·규격 동등성",
+        "운반거리 L=20km 근거"
+      ],
+      "reviewer": "user",
+      "review_evidence": "사용자가 해당 프로젝트의 수량 대응을 인정. 구조물 터파기·되메우기는 5공종 집계 대응. 전체 매칭으로 확장 금지.",
+      "full_entity_equivalence_label": null,
+      "relation_type": "derived_quantity",
+      "direction": "bill_to_takeoff",
+      "contributing_cells": []
+    }
+  ],
+  "remaining_semantic_review_count": 0,
+  "note": "독립 전문가 검수로 주장하지 않음. 수량 대응만 사용자 검토 완료. 최종 수치 판정 미확정."
+}

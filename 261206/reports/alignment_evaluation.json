@@ -1,0 +1,803 @@
+{
+  "status": "quantity_positive_reference_acceptance_only",
+  "results": [
+    {
+      "model": "distilbert",
+      "scored_pairs": 117,
+      "variants": [
+        {
+          "variant": "smutf_base_match",
+          "accepted_pairs": 115,
+          "accepted_known_positive_pairs": 15,
+          "available_known_positive_pairs": 15,
+          "source_relation_hits": 15,
+          "source_relation_denominator": 17,
+          "complete_relations": 7,
+          "relation_denominator": 9,
+          "accepted_unreviewed_pairs": 100,
+          "precision": null,
+          "f1": null,
+          "relations": [
+            {
+              "id": "bill_earthwork_r023",
+              "left": "item_00001",
+              "rights": [
+                "item_00012"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r024",
+              "left": "item_00002",
+              "rights": [
+                "item_00013"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r026",
+              "left": "item_00003",
+              "rights": [
+                "item_00015"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r028",
+              "left": "item_00004",
+              "rights": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "accepted_source_relations": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r029",
+              "left": "item_00005",
+              "rights": [
+                "item_00022"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r031",
+              "left": "item_00006",
+              "rights": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "accepted_source_relations": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r032",
+              "left": "item_00007",
+              "rights": [
+                "item_00022"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r034",
+              "left": "item_00008",
+              "rights": [
+                null
+              ],
+              "accepted_source_relations": [
+                false
+              ],
+              "whole_relation_accepted": false
+            },
+            {
+              "id": "bill_earthwork_r035",
+              "left": "item_00009",
+              "rights": [
+                null
+              ],
+              "accepted_source_relations": [
+                false
+              ],
+              "whole_relation_accepted": false
+            }
+          ]
+        },
+        {
+          "variant": "smutf_provisional_match",
+          "accepted_pairs": 106,
+          "accepted_known_positive_pairs": 15,
+          "available_known_positive_pairs": 15,
+          "source_relation_hits": 15,
+          "source_relation_denominator": 17,
+          "complete_relations": 7,
+          "relation_denominator": 9,
+          "accepted_unreviewed_pairs": 91,
+          "precision": null,
+          "f1": null,
+          "relations": [
+            {
+              "id": "bill_earthwork_r023",
+              "left": "item_00001",
+              "rights": [
+                "item_00012"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r024",
+              "left": "item_00002",
+              "rights": [
+                "item_00013"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r026",
+              "left": "item_00003",
+              "rights": [
+                "item_00015"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r028",
+              "left": "item_00004",
+              "rights": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "accepted_source_relations": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r029",
+              "left": "item_00005",
+              "rights": [
+                "item_00022"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r031",
+              "left": "item_00006",
+              "rights": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "accepted_source_relations": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r032",
+              "left": "item_00007",
+              "rights": [
+                "item_00022"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r034",
+              "left": "item_00008",
+              "rights": [
+                null
+              ],
+              "accepted_source_relations": [
+                false
+              ],
+              "whole_relation_accepted": false
+            },
+            {
+              "id": "bill_earthwork_r035",
+              "left": "item_00009",
+              "rights": [
+                null
+              ],
+              "accepted_source_relations": [
+                false
+              ],
+              "whole_relation_accepted": false
+            }
+          ]
+        },
+        {
+          "variant": "smutf_tag_zeroed_match",
+          "accepted_pairs": 115,
+          "accepted_known_positive_pairs": 15,
+          "available_known_positive_pairs": 15,
+          "source_relation_hits": 15,
+          "source_relation_denominator": 17,
+          "complete_relations": 7,
+          "relation_denominator": 9,
+          "accepted_unreviewed_pairs": 100,
+          "precision": null,
+          "f1": null,
+          "relations": [
+            {
+              "id": "bill_earthwork_r023",
+              "left": "item_00001",
+              "rights": [
+                "item_00012"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r024",
+              "left": "item_00002",
+              "rights": [
+                "item_00013"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r026",
+              "left": "item_00003",
+              "rights": [
+                "item_00015"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r028",
+              "left": "item_00004",
+              "rights": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "accepted_source_relations": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r029",
+              "left": "item_00005",
+              "rights": [
+                "item_00022"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r031",
+              "left": "item_00006",
+              "rights": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "accepted_source_relations": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r032",
+              "left": "item_00007",
+              "rights": [
+                "item_00022"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r034",
+              "left": "item_00008",
+              "rights": [
+                null
+              ],
+              "accepted_source_relations": [
+                false
+              ],
+              "whole_relation_accepted": false
+            },
+            {
+              "id": "bill_earthwork_r035",
+              "left": "item_00009",
+              "rights": [
+                null
+              ],
+              "accepted_source_relations": [
+                false
+              ],
+              "whole_relation_accepted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "distilbert_multilingual",
+      "scored_pairs": 117,
+      "variants": [
+        {
+          "variant": "smutf_base_match",
+          "accepted_pairs": 115,
+          "accepted_known_positive_pairs": 15,
+          "available_known_positive_pairs": 15,
+          "source_relation_hits": 15,
+          "source_relation_denominator": 17,
+          "complete_relations": 7,
+          "relation_denominator": 9,
+          "accepted_unreviewed_pairs": 100,
+          "precision": null,
+          "f1": null,
+          "relations": [
+            {
+              "id": "bill_earthwork_r023",
+              "left": "item_00001",
+              "rights": [
+                "item_00012"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r024",
+              "left": "item_00002",
+              "rights": [
+                "item_00013"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r026",
+              "left": "item_00003",
+              "rights": [
+                "item_00015"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r028",
+              "left": "item_00004",
+              "rights": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "accepted_source_relations": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r029",
+              "left": "item_00005",
+              "rights": [
+                "item_00022"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r031",
+              "left": "item_00006",
+              "rights": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "accepted_source_relations": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r032",
+              "left": "item_00007",
+              "rights": [
+                "item_00022"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r034",
+              "left": "item_00008",
+              "rights": [
+                null
+              ],
+              "accepted_source_relations": [
+                false
+              ],
+              "whole_relation_accepted": false
+            },
+            {
+              "id": "bill_earthwork_r035",
+              "left": "item_00009",
+              "rights": [
+                null
+              ],
+              "accepted_source_relations": [
+                false
+              ],
+              "whole_relation_accepted": false
+            }
+          ]
+        },
+        {
+          "variant": "smutf_provisional_match",
+          "accepted_pairs": 106,
+          "accepted_known_positive_pairs": 15,
+          "available_known_positive_pairs": 15,
+          "source_relation_hits": 15,
+          "source_relation_denominator": 17,
+          "complete_relations": 7,
+          "relation_denominator": 9,
+          "accepted_unreviewed_pairs": 91,
+          "precision": null,
+          "f1": null,
+          "relations": [
+            {
+              "id": "bill_earthwork_r023",
+              "left": "item_00001",
+              "rights": [
+                "item_00012"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r024",
+              "left": "item_00002",
+              "rights": [
+                "item_00013"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r026",
+              "left": "item_00003",
+              "rights": [
+                "item_00015"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r028",
+              "left": "item_00004",
+              "rights": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "accepted_source_relations": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r029",
+              "left": "item_00005",
+              "rights": [
+                "item_00022"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r031",
+              "left": "item_00006",
+              "rights": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "accepted_source_relations": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r032",
+              "left": "item_00007",
+              "rights": [
+                "item_00022"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r034",
+              "left": "item_00008",
+              "rights": [
+                null
+              ],
+              "accepted_source_relations": [
+                false
+              ],
+              "whole_relation_accepted": false
+            },
+            {
+              "id": "bill_earthwork_r035",
+              "left": "item_00009",
+              "rights": [
+                null
+              ],
+              "accepted_source_relations": [
+                false
+              ],
+              "whole_relation_accepted": false
+            }
+          ]
+        },
+        {
+          "variant": "smutf_tag_zeroed_match",
+          "accepted_pairs": 115,
+          "accepted_known_positive_pairs": 15,
+          "available_known_positive_pairs": 15,
+          "source_relation_hits": 15,
+          "source_relation_denominator": 17,
+          "complete_relations": 7,
+          "relation_denominator": 9,
+          "accepted_unreviewed_pairs": 100,
+          "precision": null,
+          "f1": null,
+          "relations": [
+            {
+              "id": "bill_earthwork_r023",
+              "left": "item_00001",
+              "rights": [
+                "item_00012"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r024",
+              "left": "item_00002",
+              "rights": [
+                "item_00013"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r026",
+              "left": "item_00003",
+              "rights": [
+                "item_00015"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r028",
+              "left": "item_00004",
+              "rights": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "accepted_source_relations": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r029",
+              "left": "item_00005",
+              "rights": [
+                "item_00022"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r031",
+              "left": "item_00006",
+              "rights": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "accepted_source_relations": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r032",
+              "left": "item_00007",
+              "rights": [
+                "item_00022"
+              ],
+              "accepted_source_relations": [
+                true
+              ],
+              "whole_relation_accepted": true
+            },
+            {
+              "id": "bill_earthwork_r034",
+              "left": "item_00008",
+              "rights": [
+                null
+              ],
+              "accepted_source_relations": [
+                false
+              ],
+              "whole_relation_accepted": false
+            },
+            {
+              "id": "bill_earthwork_r035",
+              "left": "item_00009",
+              "rights": [
+                null
+              ],
+              "accepted_source_relations": [
+                false
+              ],
+              "whole_relation_accepted": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metric_notes": [
+    "수량 대응 정답의 수용 여부이며 전체 의미·규격 동등성 평가는 아님.",
+    "비정답 후보에 대한 완전한 부정 정답이 없어 Precision/F1 미산출.",
+    "여러 구성 셀을 묶는 집계 연산을 모델이 생성했다는 뜻이 아님.",
+    "두 검색 경로는 Top-20에서 같은 117쌍이므로 매칭 점수는 동일할 수 있음."
+  ]
+}

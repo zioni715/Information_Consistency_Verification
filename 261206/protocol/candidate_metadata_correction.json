@@ -1,0 +1,12 @@
+[
+  {
+    "stage": "pretrained",
+    "pairs": 117,
+    "scores_ranks_and_ids_unchanged": true
+  },
+  {
+    "stage": "ssl",
+    "pairs": 117,
+    "scores_ranks_and_ids_unchanged": true
+  }
+]

@@ -1,0 +1,12 @@
+# Archive branch: explicit selection; other local work remains untouched.
+/*
+!/.gitignore
+!/README.md
+!/261206/
+.env
+.env.*
+
+# Keep presentation materials out of Git.
+**/lab_meeting/
+*.ppt
+*.pptx

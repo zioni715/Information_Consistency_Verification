@@ -1,0 +1,8 @@
+{
+  "job": "d01_s002",
+  "status": "failed_before_successful_response",
+  "reason": "sandbox DNS resolution failed for api.openai.com",
+  "successful_responses": 0,
+  "action": "same command retried with escalated network access",
+  "note": "최초 연결 실패는 별도 실행 장애 기록이며 추출 의미 정확도와 구분한다."
+}

@@ -1,0 +1,70 @@
+{
+  "pairs": {
+    "population": 106,
+    "terminal_counts": {
+      "held_different_earthwork_operation": 104,
+      "held_numeric_role_unit_or_multiplicity": 2
+    },
+    "bfs_dfs_identical": true,
+    "seconds": {
+      "BFS": 0.0002952180802822113,
+      "DFS": 0.0002431690227240324
+    }
+  },
+  "formulae": {
+    "population": 28,
+    "terminal_counts": {
+      "no_explicit_formula": 28
+    },
+    "bfs_dfs_identical": true,
+    "seconds": {
+      "BFS": 0.00014589494094252586,
+      "DFS": 0.00012882309965789318
+    }
+  },
+  "distilbert": {
+    "pairs": 106,
+    "terminal_counts": {
+      "held_different_earthwork_operation": 104,
+      "held_numeric_role_unit_or_multiplicity": 2
+    }
+  },
+  "distilbert_multilingual": {
+    "pairs": 106,
+    "terminal_counts": {
+      "held_different_earthwork_operation": 104,
+      "held_numeric_role_unit_or_multiplicity": 2
+    }
+  },
+  "participating_items": 22,
+  "confirmed_document_errors": 0,
+  "scope": {
+    "scope": "사용자 확정 토공 범위와 계산 문맥. 건축 기여값 포함. 추출·매칭 출력은 수정하지 않음.",
+    "items": 22,
+    "decisions": {
+      "included": 22
+    },
+    "legacy_scope_decisions": {
+      "included": 6,
+      "review": 13,
+      "excluded": 3
+    },
+    "pairs": {
+      "distilbert": {
+        "upstream_pairs": 106,
+        "source_scoped_pairs": 106,
+        "legacy_heuristic_pairs": 0
+      },
+      "distilbert_multilingual": {
+        "upstream_pairs": 106,
+        "source_scoped_pairs": 106,
+        "legacy_heuristic_pairs": 0
+      }
+    },
+    "constraint_policy": "기존 PALADIN 작업 의미·역할·단위·메타데이터·기간·허용오차·수식 조건 유지",
+    "quantity_rule_note": "정수 반올림은 평가 정답의 비교 규칙. 기존 near 함수는 수정하지 않음.",
+    "gold_injected": false
+  },
+  "elapsed_seconds": 0.17358756065368652,
+  "interpretation": "Pair differences remain conditional on alignment, units, period and coverage. Formula validation compares upstream cached values, not recalculated workbooks."
+}

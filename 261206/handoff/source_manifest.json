@@ -1,0 +1,72 @@
+{
+  "report": "GPT_experiment_full_handoff.txt",
+  "report_sha256": "174980a299a7f05397754132468088392d00caaf0d9d114f60d33bef3b1c8ef3",
+  "status": "final_current_scope_only",
+  "previous_version": "history/GPT_experiment_full_handoff_before_final_cleanup.txt",
+  "sources": [
+    {
+      "path": "ground_truth/quantity_reference_v1.json",
+      "sha256": "a8e3541b4e6911f7b8cd83435c09bbfc83453188239b22211a36de8ff71523cd"
+    },
+    {
+      "path": "reports/extraction_summary.txt",
+      "sha256": "4c923927f56325774cea1cb27eae34ad669b7ec08f2925e381a82fc8c5f18d3f"
+    },
+    {
+      "path": "reports/retrieval_evaluation.json",
+      "sha256": "029c9a5fee2b3778f4c9c629348b1947ac94ae3f386c1c5ee51407d42eb17abe"
+    },
+    {
+      "path": "reports/alignment_evaluation.json",
+      "sha256": "1f3e6acba9ff639fe19a98ddf92e63fc67f4189ea4731c2fbdc3e2c7199ce21b"
+    },
+    {
+      "path": "reports/verification_evaluation.json",
+      "sha256": "c3d349c3f703311091c94cb735f3d2c25d16ec4b2ec68bfbecbccc0ea671293b"
+    },
+    {
+      "path": "reports/explanation_summary.txt",
+      "sha256": "a45513b63928e611919fc73e72f6f3a8c2f30fcdc863cb9aa3f5476c0b127164"
+    },
+    {
+      "path": "reports/rq2_item_trace.tsv",
+      "sha256": "fd0ee4412b7ae07f54b1f7a224ad5112182502e4ffdec048eb49ab81d1897937"
+    },
+    {
+      "path": "review/evidence_audit.json",
+      "sha256": "1efad60367d889c25227e544b4490631e622a7940fde4381939b3e7b8758fe17"
+    },
+    {
+      "path": "commercial_comparison/results/original_files/astra_max_v1/metrics.json",
+      "sha256": "6dc7ae9e76270246b1135f9efb84a2348a19af2787ca544e9f38c7c9a5ce768a"
+    },
+    {
+      "path": "commercial_comparison/results/original_files/astra_max_v1/output.json",
+      "sha256": "762853805d1d68df4e45cb7b30a0dc7c64771a0f5315bde34341ed63339a00f1"
+    },
+    {
+      "path": "commercial_comparison/results/original_files/astra_max_v1/evaluation.json",
+      "sha256": "409e1c1ee4e1cb07c5c1304262004965099682bfb842c19005a768cfe06ae07a"
+    },
+    {
+      "path": "commercial_comparison/results/original_files/astra_max_v1/extra_source_evidence_check.json",
+      "sha256": "9f1c6593af21bfe0076c24e16fd9913103233ac9aef04817f102603b4f76d03a"
+    },
+    {
+      "path": "commercial_comparison/results/B_api/astra_max_v1/metrics.json",
+      "sha256": "a37749fb85e0b62055ad11bb0dcbaf0dca64df1e609b5ee09f0560b85302fbe6"
+    },
+    {
+      "path": "baseline_review/relation_v2/evaluation.json",
+      "sha256": "df4507c27281055d2c3be810e1237f19d874143e973a079be871e7b3561cb5b4"
+    },
+    {
+      "path": "reports/stage_time_and_tokens.txt",
+      "sha256": "b96004a4057a7c4fca38f2a48dbf9648716d29a8987923db4c73ea8e9a21ae8a"
+    },
+    {
+      "path": "reports/stage_time_and_tokens.json",
+      "sha256": "dc62270105cb823eab00ed726e2a3db36cd3a205347c27e5646a1732f7ff9662"
+    }
+  ]
+}

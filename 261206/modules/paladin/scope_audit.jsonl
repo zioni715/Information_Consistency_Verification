@@ -1,0 +1,22 @@
+{"item_id": "item_00001", "decision": "included", "reason": "frozen_source_scope", "operations": ["fill"]}
+{"item_id": "item_00002", "decision": "included", "reason": "frozen_source_scope", "operations": ["fill"]}
+{"item_id": "item_00003", "decision": "included", "reason": "frozen_source_scope", "operations": []}
+{"item_id": "item_00004", "decision": "included", "reason": "frozen_source_scope", "operations": ["excavation"]}
+{"item_id": "item_00005", "decision": "included", "reason": "frozen_source_scope", "operations": ["excavation"]}
+{"item_id": "item_00006", "decision": "included", "reason": "frozen_source_scope", "operations": ["backfill", "compaction"]}
+{"item_id": "item_00007", "decision": "included", "reason": "frozen_source_scope", "operations": ["backfill", "compaction"]}
+{"item_id": "item_00008", "decision": "included", "reason": "frozen_source_scope", "operations": ["surplus"]}
+{"item_id": "item_00009", "decision": "included", "reason": "frozen_source_scope", "operations": ["fill"]}
+{"item_id": "item_00010", "decision": "included", "reason": "frozen_source_scope", "operations": []}
+{"item_id": "item_00011", "decision": "included", "reason": "frozen_source_scope", "operations": []}
+{"item_id": "item_00012", "decision": "included", "reason": "frozen_source_scope", "operations": []}
+{"item_id": "item_00013", "decision": "included", "reason": "frozen_source_scope", "operations": []}
+{"item_id": "item_00014", "decision": "included", "reason": "frozen_source_scope", "operations": []}
+{"item_id": "item_00015", "decision": "included", "reason": "frozen_source_scope", "operations": []}
+{"item_id": "item_00016", "decision": "included", "reason": "frozen_source_scope", "operations": []}
+{"item_id": "item_00017", "decision": "included", "reason": "frozen_source_scope", "operations": []}
+{"item_id": "item_00018", "decision": "included", "reason": "frozen_source_scope", "operations": []}
+{"item_id": "item_00019", "decision": "included", "reason": "frozen_source_scope", "operations": []}
+{"item_id": "item_00020", "decision": "included", "reason": "frozen_source_scope", "operations": []}
+{"item_id": "item_00021", "decision": "included", "reason": "frozen_source_scope", "operations": []}
+{"item_id": "item_00022", "decision": "included", "reason": "frozen_source_scope", "operations": ["excavation"]}

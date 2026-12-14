@@ -1,0 +1,6 @@
+{
+  "started_at_utc": "2026-12-07T10:00:37.401334+00:00",
+  "error_type": "ConnectionError",
+  "message": "HTTPSConnectionPool(host='api.openai.com', port=443): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x75e5eba84cd0>: Failed to establish a new connection: [Errno -2] Name or service not known'))",
+  "wall_seconds": 0.0018672680016607046
+}

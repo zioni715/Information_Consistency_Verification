@@ -1,0 +1,1 @@
+{"evidence_ids": ["item_00003__D26", "item_00017__G5"], "grounding_review": "not_independently_reviewed", "label": "non_correspondence", "reason": "왼쪽은 '땅깍기(토사)' 토공사 항목, 오른쪽은 '우수공' 터파기 항목으로 공종과 작업명이 다름", "status": "valid"}

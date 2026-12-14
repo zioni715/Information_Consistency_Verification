@@ -1,0 +1,121 @@
+{
+  "experiment": "261206",
+  "stages": [
+    {
+      "number": 1,
+      "name": "Information Extraction",
+      "execution": "completed",
+      "evaluation": "source_and_structure_diagnostics_completed_semantic_gold_partial",
+      "report": "reports/extraction_summary.txt"
+    },
+    {
+      "number": 2,
+      "name": "Semantic Candidate Retrieval",
+      "execution": "completed",
+      "evaluation": "quantity_relation_candidate_coverage_completed",
+      "report": "reports/retrieval_summary.txt"
+    },
+    {
+      "number": 3,
+      "name": "Cross-document Item Alignment",
+      "execution": "completed",
+      "evaluation": "known_quantity_positive_acceptance_completed_precision_F1_pending_negative_review",
+      "report": "reports/alignment_summary.txt"
+    },
+    {
+      "number": 4,
+      "name": "Numerical Consistency Verification",
+      "execution": "completed",
+      "evaluation": "all_deferred_or_not_reached_no_answered_accuracy",
+      "report": "reports/verification_summary.txt"
+    },
+    {
+      "number": 5,
+      "name": "Error Explanation",
+      "execution": "completed_new_output_stage",
+      "evaluation": "structural_checks_and_agent_review_only_not_independent_quality_evaluation",
+      "report": "reports/explanation_summary.txt"
+    }
+  ],
+  "overall_status": "five_stage_execution_completed_evaluation_limitations_and_review_pending",
+  "rq_reporting": {
+    "status": "descriptive_rq1_rq2_synthesis_completed",
+    "report": "reports/rq1_rq2_report.txt",
+    "item_trace": "reports/rq2_item_trace.tsv",
+    "independent_review": "not_performed",
+    "precision_f1": "not_evaluable_with_current_reviewed_labels",
+    "stage_causal_effect": "not_estimated"
+  },
+  "baseline_diagnostics": {
+    "status": "reported_separately_from_primary_experiment",
+    "main_baseline_selected": false,
+    "decision_report": "reports/experiment_closure_and_baseline_decision.txt",
+    "additional_paid_experiments_for_primary_report": "not_required"
+  },
+  "evidence_audit": {
+    "status": "80_checks_matched",
+    "report": "review/evidence_audit_summary.txt",
+    "independent_human_review": false
+  },
+  "commercial_comparison": {
+    "status": "original_XLS_API_primary_completed_JSON_auxiliary_completed",
+    "tracks": [
+      "A_service_original_files",
+      "B_api_structured_source"
+    ],
+    "reference_relations": 9,
+    "protocol": "commercial_comparison/comparison_design_and_metrics.txt",
+    "access": "OpenAI_key_present; browser_not_connected",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "max",
+    "vendors": [
+      "OpenAI"
+    ],
+    "scope_note": "Supersedes A/B UI-vs-API scope; per user original-documents clarification",
+    "report": "commercial_comparison/results/B_api/astra_max_v1/comparison_summary.txt",
+    "automatic_relation_hits": 9,
+    "automatic_decisions_correct": 9,
+    "independent_human_review": false,
+    "agent_source_review": "28_anchors_and_9_arithmetic_checks_completed",
+    "final_comparison_report": "reports/final_pipeline_astra_comparison.txt",
+    "A_service_status": "superseded_not_required",
+    "general_service_required": false,
+    "primary_condition": "same_original_XLS_files_direct_API",
+    "primary_report": "reports/final_pipeline_astra_comparison.txt",
+    "primary_usage": {
+      "input_tokens": 172042,
+      "input_tokens_details": {
+        "cache_write_tokens": 172039,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 172039
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 15773,
+      "output_tokens_details": {
+        "reasoning_tokens": 11625
+      },
+      "total_tokens": 187815
+    },
+    "primary_wall_seconds": 246.33827180997469
+  },
+  "final_handoff": {
+    "status": "rebuilt_current_scope_only",
+    "report": "handoff/GPT_experiment_full_handoff.txt",
+    "history_preserved": true,
+    "scope": "exploratory_initial_pipeline_and_same_original_XLS_Astra_comparison",
+    "main_comparison_completed": true,
+    "future_method_selection": "not_decided",
+    "remaining_evaluations": "explicit_limits_not_required_for_this_scope_closure"
+  },
+  "resource_report": {
+    "status": "saved_measurements_aggregated",
+    "report": "reports/stage_time_and_tokens.txt",
+    "main_api_input_tokens": 40300,
+    "main_api_output_tokens": 16149,
+    "main_api_total_tokens": 56449,
+    "whole_pipeline_wall_seconds": null,
+    "rerun_performed": false
+  }
+}

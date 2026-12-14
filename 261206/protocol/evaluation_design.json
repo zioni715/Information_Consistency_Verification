@@ -1,0 +1,96 @@
+{
+  "status": "quantity_rule_frozen_execution_configuration_pending",
+  "questions": [
+    "단계별 및 End-to-End 성능",
+    "오류 유형·빈도와 최종 결과 연결"
+  ],
+  "primary_denominator": "내역서 토공 세부 9항목. 수량 대응 사용자 검토 및 실험 비교 규칙 확정. 누락·보류·실패도 전체 처리 결과에 포함.",
+  "stage_metrics": [
+    {
+      "stage": "extraction",
+      "unit": "고정된 원문 대상 셀·필드",
+      "metrics": [
+        "필드별 정답·오답·누락 건수",
+        "필드별 정확도"
+      ],
+      "rule": "명칭·규격·단위·계층·수량과 근거 좌표를 별도 채점. 수치값 파싱과 의미 추출 구분. 평가 필드 및 정답 수는 확정 후 산정."
+    },
+    {
+      "stage": "retrieval",
+      "unit": "문서 간 수량 대응 질의",
+      "metrics": [
+        "정답 대응 검색 가능 질의 수",
+        "Recall@K"
+      ],
+      "rule": "검색 방향과 K 고정. 허용되는 대안 집계 셀 및 필요한 구성 셀 집합을 정답셋에서 구분. K가 후보 전체보다 크면 검색 감축 효과 없음을 명시."
+    },
+    {
+      "stage": "matching",
+      "unit": "검토 완료 대응쌍 또는 대응집합",
+      "metrics": [
+        "TP",
+        "FP",
+        "FN",
+        "Precision",
+        "Recall",
+        "F1"
+      ],
+      "rule": "정답 관계 집합을 먼저 확정. 집계와 구성 항목 중복 집계 금지. 임의로 1:N 정답을 생성하지 않음."
+    },
+    {
+      "stage": "numerical_verification",
+      "unit": "항목별 검증 판정",
+      "metrics": [
+        "판정 건수",
+        "보류 건수",
+        "불일치 탐지 Precision·Recall·F1(정답 분포가 허용하는 경우)"
+      ],
+      "rule": "quantity_integer_comparison_v1: 원시값 보존, 집계는 원시값 합산 후 정수 반올림. 공식 기준 준수·규격 동등성은 별도 미검토."
+    },
+    {
+      "stage": "error_explanation",
+      "unit": "검증 결과별 설명",
+      "metrics": [
+        "설명 생성 건수",
+        "원문 근거 정확성",
+        "수치·계산 정확성",
+        "근거 없는 원인 주장 건수",
+        "보류 사유 정확성"
+      ],
+      "status": "구현 및 실행 경로 확인 후 확정",
+      "rule": "문서·항목·실제/기대 수치·근거 위치 보존. 정상 사례에 오류 원인을 생성하지 않음. 보류와 불일치 구분. 미실행 시 N/A."
+    }
+  ],
+  "end_to_end": {
+    "success": "정답 대응과 필요한 근거 및 수치 판정이 사전 정의 기준을 모두 충족",
+    "coverage": "판정 반환 수 / 전체 고정 대상 수; 보류·누락·실패 별도 표시",
+    "accuracy": "최종 정답이 확정된 항목에 한해 계산하고 전체 대비 채점 가능 수를 함께 보고",
+    "undefined_metrics": "분모 0인 지표는 N/A. 정상만 있는 원본으로 불일치 탐지 Recall을 주장하지 않음."
+  },
+  "error_analysis": {
+    "record_fields": [
+      "item_id",
+      "first_observed_failure_stage",
+      "error_type",
+      "downstream_outcome",
+      "evidence",
+      "cause_confidence"
+    ],
+    "interpretation": "최초 관찰 실패와 인과적 원인 구분. 빈도만으로 개선 효과나 최대 병목 확정 금지.",
+    "optional_oracle": "필요한 단계만 정답 출력 교체 실험; 미실행 시 효과 추정 불가 명시."
+  },
+  "execution_gates": [
+    "원본과 합성 오류 실험 분리 여부 결정",
+    "Error Explanation 실행 경로 확인 또는 이번 평가 미실행 명시"
+  ],
+  "legacy_audit": {
+    "source": "261118/scripts/connect_stages.py 및 report.py",
+    "findings": [
+      "기존 구현 폴더 4개: schema_to_json,sudowoodo,smutf,paladin",
+      "시트당 최대 24개 숫자 표본은 9항목 전수 평가와 다름",
+      "기존 건축 관련 제외 정책은 이번 계산 의존값 보존 정책과 다름",
+      "기존 문자열 anchor 회수율을 정답 Recall로 재사용 금지"
+    ]
+  },
+  "quantity_reference": "ground_truth/quantity_reference_v1.json"
+}

@@ -1,2 +1,7 @@
-# Information_Consistency_Verification
-Inter-Document Information Consistency Checking of Progress Payment Inspection Documents on Construction Sites: Verifying whether distributed information on amounts, quantities, work items, and aggregated totals is logically consistent across documents
+# Information Consistency Verification
+
+건설 문서 간 수량 및 수치 정합성 검증 연구.
+
+현재 브랜치 `archive/experiment-01`은 초기 1차 실험의 종료 기록을 보존한다. 이 구현은 후속 주 방법론으로 채택하지 않았다.
+
+실험 범위, 결과, 제한사항과 자료 위치는 [1차 실험 보관 안내](261206/README.md)를 참조한다. 로컬의 다른 실험 폴더는 이 브랜치의 업로드 대상에 포함하지 않는다.

@@ -1,0 +1,1 @@
+{"elapsed_seconds": 1.8831801388878375, "event": {"type": "error", "error": {"message": "Response input messages must contain the word 'json' in some form to use 'text.format' of type 'json_object'.", "type": "invalid_request_error", "param": "input", "code": null}}}

@@ -1,0 +1,79 @@
+{
+  "status": "source_grounded_proposal_no_model_execution",
+  "old_items": 22,
+  "source_cells": 28,
+  "proposed_cell_items": 28,
+  "mixed_groups": [
+    {
+      "old_item_id": "item_00017",
+      "cells": [
+        "G5",
+        "I5"
+      ],
+      "roles": [
+        "터파기",
+        "되메우기"
+      ]
+    },
+    {
+      "old_item_id": "item_00018",
+      "cells": [
+        "G6",
+        "I6"
+      ],
+      "roles": [
+        "터파기",
+        "되메우기"
+      ]
+    },
+    {
+      "old_item_id": "item_00019",
+      "cells": [
+        "G7",
+        "I7"
+      ],
+      "roles": [
+        "터파기",
+        "되메우기"
+      ]
+    },
+    {
+      "old_item_id": "item_00020",
+      "cells": [
+        "G8",
+        "I8"
+      ],
+      "roles": [
+        "터파기",
+        "되메우기"
+      ]
+    },
+    {
+      "old_item_id": "item_00021",
+      "cells": [
+        "G9",
+        "I9"
+      ],
+      "roles": [
+        "터파기",
+        "되메우기"
+      ]
+    },
+    {
+      "old_item_id": "item_00022",
+      "cells": [
+        "H10",
+        "J10"
+      ],
+      "roles": [
+        "터파기",
+        "되메우기"
+      ]
+    }
+  ],
+  "explicit_text_unit_evidence_cells": 9,
+  "source_hash": "d01bc3c584f986582c1f4cb0b01489db3fbaf44b2acfb2d8a21a56f0964d3f01",
+  "gold_files_read": false,
+  "previous_inputs_modified": false,
+  "limitation": "Only 28 already retained cells; does not recover earlier excluded cells or missing reference paths."
+}

@@ -1,0 +1,1 @@
+{"evidence_ids": ["item_00007__D32", "item_00018__I6"], "grounding_review": "not_independently_reviewed", "label": "non_correspondence", "reason": "왼쪽은 '건축물 되메우기및다짐' (래머 80KG, 토공사), 오른쪽은 '오수공' (되메우기, 기계90%+인력10%)로 공종과 명칭이 다르며, 오른쪽은 합계 수량이고 왼쪽은 개별 항목으로 직접 또는 집계 구성 대응 근거 부족", "status": "valid"}

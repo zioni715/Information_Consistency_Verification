@@ -1,0 +1,22 @@
+[
+  {
+    "source": "261118/modules/schema_to_json/run_experiment.py",
+    "copy": "261206/modules/schema_to_json/run_experiment.py",
+    "sha256": "ec8db6535851f6a85523f5abb21f51f137584424ee53b87b5f4c9e0e2640bb76"
+  },
+  {
+    "source": "261118/modules/schema_to_json/construction_task.py",
+    "copy": "261206/modules/schema_to_json/construction_task.py",
+    "sha256": "dfe1e9ceafc9c224d7a8c36230f950d41bdba406cef6fd4c932ab11a2a88c353"
+  },
+  {
+    "source": "261118/modules/schema_to_json/prepare_documents.py",
+    "copy": "261206/modules/schema_to_json/prepare_documents.py",
+    "sha256": "0850c127252aafec4dc93b492c656bc18bf96b2d1cfe0cc2844686c03ac9f313"
+  },
+  {
+    "source": "261118/modules/schema_to_json/construction_template.txt",
+    "copy": "261206/modules/schema_to_json/construction_template.txt",
+    "sha256": "71f79678dc3a0877a3c690aaada18ac66da15e13634fda436b503634babe73e6"
+  }
+]

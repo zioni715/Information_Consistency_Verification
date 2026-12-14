@@ -1,0 +1,322 @@
+{
+  "status": "agent_source_anchor_and_arithmetic_review_completed",
+  "items": [
+    {
+      "target_id": "bill_earthwork_r023",
+      "source_anchor_checks": [
+        {
+          "sheet_id": "d01_s002",
+          "cell": "A22",
+          "source_value": " .1) 성토",
+          "expected_claim_anchor": "성토",
+          "matched": true
+        },
+        {
+          "sheet_id": "d01_s002",
+          "cell": "B23",
+          "source_value": "노상",
+          "expected_claim_anchor": "노상",
+          "matched": true
+        },
+        {
+          "sheet_id": "d02_s001",
+          "cell": "B2",
+          "source_value": "성     토",
+          "expected_claim_anchor": "성토",
+          "matched": true
+        },
+        {
+          "sheet_id": "d02_s001",
+          "cell": "C3",
+          "source_value": "노상",
+          "expected_claim_anchor": "노상",
+          "matched": true
+        },
+        {
+          "sheet_id": "d02_s002",
+          "cell": "E3",
+          "source_value": "노상",
+          "expected_claim_anchor": "노상",
+          "matched": true
+        }
+      ],
+      "recomputed_sum": "4040.8",
+      "recomputed_rounded": "4041",
+      "rounding_matches": true,
+      "source_coordinate_evidence_verified": true,
+      "agent_review_note": "원문 위치·헤더·값 및 사용자 검토 수량 범위와 대조.",
+      "independent_human_review": false,
+      "evidence_level_minimum_verified": 2,
+      "evidence_level_3": "not_assigned_pending_independent_scope_review"
+    },
+    {
+      "target_id": "bill_earthwork_r024",
+      "source_anchor_checks": [
+        {
+          "sheet_id": "d01_s002",
+          "cell": "B24",
+          "source_value": "노체",
+          "expected_claim_anchor": "노체",
+          "matched": true
+        },
+        {
+          "sheet_id": "d02_s001",
+          "cell": "D3",
+          "source_value": "노체",
+          "expected_claim_anchor": "노체",
+          "matched": true
+        },
+        {
+          "sheet_id": "d02_s002",
+          "cell": "G3",
+          "source_value": "노체",
+          "expected_claim_anchor": "노체",
+          "matched": true
+        }
+      ],
+      "recomputed_sum": "33560.356",
+      "recomputed_rounded": "33560",
+      "rounding_matches": true,
+      "source_coordinate_evidence_verified": true,
+      "agent_review_note": "원문 위치·헤더·값 및 사용자 검토 수량 범위와 대조.",
+      "independent_human_review": false,
+      "evidence_level_minimum_verified": 2,
+      "evidence_level_3": "not_assigned_pending_independent_scope_review"
+    },
+    {
+      "target_id": "bill_earthwork_r026",
+      "source_anchor_checks": [
+        {
+          "sheet_id": "d01_s002",
+          "cell": "A25",
+          "source_value": " .2) 절토",
+          "expected_claim_anchor": "절토",
+          "matched": true
+        },
+        {
+          "sheet_id": "d02_s001",
+          "cell": "E2",
+          "source_value": "절        토",
+          "expected_claim_anchor": "절토",
+          "matched": true
+        },
+        {
+          "sheet_id": "d02_s001",
+          "cell": "E3",
+          "source_value": "토  사",
+          "expected_claim_anchor": "토사",
+          "matched": true
+        }
+      ],
+      "recomputed_sum": "182.2",
+      "recomputed_rounded": "182",
+      "rounding_matches": true,
+      "source_coordinate_evidence_verified": true,
+      "agent_review_note": "원문 위치·헤더·값 및 사용자 검토 수량 범위와 대조.",
+      "independent_human_review": false,
+      "evidence_level_minimum_verified": 2,
+      "evidence_level_3": "not_assigned_pending_independent_scope_review"
+    },
+    {
+      "target_id": "bill_earthwork_r028",
+      "source_anchor_checks": [
+        {
+          "sheet_id": "d01_s002",
+          "cell": "B28",
+          "source_value": "기계90%, 인력10%",
+          "expected_claim_anchor": "기계90%, 인력10%",
+          "matched": true
+        },
+        {
+          "sheet_id": "d02_s001",
+          "cell": "G2",
+          "source_value": "터파기",
+          "expected_claim_anchor": "터파기",
+          "matched": true
+        },
+        {
+          "sheet_id": "d02_s001",
+          "cell": "G3",
+          "source_value": "기계90%+인력10%",
+          "expected_claim_anchor": "기계90%+인력10%",
+          "matched": true
+        }
+      ],
+      "recomputed_sum": "16210.37",
+      "recomputed_rounded": "16210",
+      "rounding_matches": true,
+      "source_coordinate_evidence_verified": true,
+      "agent_review_note": "정답 구성G5:G9와 합산은 일치. G4 제외를0수량으로 설명한 부분은 범위 근거로 불충분; 사용자 확정 공종 범위 근거로만 인정.",
+      "independent_human_review": false,
+      "evidence_level_minimum_verified": 2,
+      "evidence_level_3": "not_assigned_pending_independent_scope_review"
+    },
+    {
+      "target_id": "bill_earthwork_r029",
+      "source_anchor_checks": [
+        {
+          "sheet_id": "d01_s002",
+          "cell": "B29",
+          "source_value": "기계100%",
+          "expected_claim_anchor": "기계100%",
+          "matched": true
+        },
+        {
+          "sheet_id": "d02_s001",
+          "cell": "A10",
+          "source_value": "건축터파기",
+          "expected_claim_anchor": "건축터파기",
+          "matched": true
+        },
+        {
+          "sheet_id": "d02_s001",
+          "cell": "H3",
+          "source_value": "기계100%",
+          "expected_claim_anchor": "기계100%",
+          "matched": true
+        }
+      ],
+      "recomputed_sum": "83714.0",
+      "recomputed_rounded": "83714",
+      "rounding_matches": true,
+      "source_coordinate_evidence_verified": true,
+      "agent_review_note": "원문 위치·헤더·값 및 사용자 검토 수량 범위와 대조.",
+      "independent_human_review": false,
+      "evidence_level_minimum_verified": 2,
+      "evidence_level_3": "not_assigned_pending_independent_scope_review"
+    },
+    {
+      "target_id": "bill_earthwork_r031",
+      "source_anchor_checks": [
+        {
+          "sheet_id": "d01_s002",
+          "cell": "A30",
+          "source_value": " .3) 되메우기",
+          "expected_claim_anchor": "되메우기",
+          "matched": true
+        },
+        {
+          "sheet_id": "d02_s001",
+          "cell": "I2",
+          "source_value": "되 메 우 기",
+          "expected_claim_anchor": "되메우기",
+          "matched": true
+        },
+        {
+          "sheet_id": "d02_s001",
+          "cell": "I3",
+          "source_value": "기계90%+인력10%",
+          "expected_claim_anchor": "기계90%+인력10%",
+          "matched": true
+        }
+      ],
+      "recomputed_sum": "13105.55",
+      "recomputed_rounded": "13106",
+      "rounding_matches": true,
+      "source_coordinate_evidence_verified": true,
+      "agent_review_note": "원문 위치·헤더·값 및 사용자 검토 수량 범위와 대조.",
+      "independent_human_review": false,
+      "evidence_level_minimum_verified": 2,
+      "evidence_level_3": "not_assigned_pending_independent_scope_review"
+    },
+    {
+      "target_id": "bill_earthwork_r032",
+      "source_anchor_checks": [
+        {
+          "sheet_id": "d01_s002",
+          "cell": "B32",
+          "source_value": "래머 80KG",
+          "expected_claim_anchor": "래머 80KG",
+          "matched": true
+        },
+        {
+          "sheet_id": "d02_s001",
+          "cell": "J3",
+          "source_value": "기계100%",
+          "expected_claim_anchor": "기계100%",
+          "matched": true
+        },
+        {
+          "sheet_id": "d02_s001",
+          "cell": "I2",
+          "source_value": "되 메 우 기",
+          "expected_claim_anchor": "되메우기",
+          "matched": true
+        }
+      ],
+      "recomputed_sum": "11604.0",
+      "recomputed_rounded": "11604",
+      "rounding_matches": true,
+      "source_coordinate_evidence_verified": true,
+      "agent_review_note": "행명 건축터파기와 J열 되메우기 헤더를 구분. 래머80KG와 기계100%의 규격 동등성은 미확정으로 유지.",
+      "independent_human_review": false,
+      "evidence_level_minimum_verified": 2,
+      "evidence_level_3": "not_assigned_pending_independent_scope_review"
+    },
+    {
+      "target_id": "bill_earthwork_r034",
+      "source_anchor_checks": [
+        {
+          "sheet_id": "d01_s002",
+          "cell": "A33",
+          "source_value": " .4) 반입 및 반출토",
+          "expected_claim_anchor": "반입 및 반출토",
+          "matched": true
+        },
+        {
+          "sheet_id": "d02_s001",
+          "cell": "A15",
+          "source_value": "■ 반출토량",
+          "expected_claim_anchor": "■ 반출토량",
+          "matched": true
+        },
+        {
+          "sheet_id": "d02_s001",
+          "cell": "B16",
+          "source_value": "터파기-구조물 되메우기",
+          "expected_claim_anchor": "터파기-구조물 되메우기",
+          "matched": true
+        }
+      ],
+      "recomputed_sum": "86818.81999999999",
+      "recomputed_rounded": "86819",
+      "rounding_matches": true,
+      "source_coordinate_evidence_verified": true,
+      "agent_review_note": "프로젝트 한정으로 사용자가 검토한 수량 대응 유지. 일반 동의어·공식 수량 기준·운반거리 동등성으로 확대하지 않음.",
+      "independent_human_review": false,
+      "evidence_level_minimum_verified": 2,
+      "evidence_level_3": "not_assigned_pending_independent_scope_review"
+    },
+    {
+      "target_id": "bill_earthwork_r035",
+      "source_anchor_checks": [
+        {
+          "sheet_id": "d02_s001",
+          "cell": "A17",
+          "source_value": "■ 반입토량",
+          "expected_claim_anchor": "■ 반입토량",
+          "matched": true
+        },
+        {
+          "sheet_id": "d02_s001",
+          "cell": "B18",
+          "source_value": "(비다짐+(노상+노체+건축 되메우기) / 다짐계수(0.875))  =",
+          "expected_claim_anchor": "(비다짐+(노상+노체+건축 되메우기) / 다짐계수(0.875))  =",
+          "matched": true
+        }
+      ],
+      "recomputed_sum": "56234.464",
+      "recomputed_rounded": "56234",
+      "rounding_matches": true,
+      "source_coordinate_evidence_verified": true,
+      "agent_review_note": "프로젝트 한정으로 사용자가 검토한 수량 대응 유지. 일반 동의어·공식 수량 기준·운반거리 동등성으로 확대하지 않음.",
+      "independent_human_review": false,
+      "evidence_level_minimum_verified": 2,
+      "evidence_level_3": "not_assigned_pending_independent_scope_review"
+    }
+  ],
+  "anchor_checks": 28,
+  "all_anchor_checks_passed": true,
+  "independent_review": false,
+  "note": "Selected anchors checked, not exhaustive automatic verification of every natural language claim. No independent explanation quality score."
+}

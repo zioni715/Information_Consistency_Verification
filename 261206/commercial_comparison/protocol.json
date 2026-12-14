@@ -1,0 +1,100 @@
+{
+  "status": "prepared_not_executed",
+  "tracks": {
+    "primary_original_files": "original_XLS_direct_input_to_Astra_Max_API",
+    "auxiliary_structured_source": "existing_three_sheet_JSON_API_result"
+  },
+  "vendors": [
+    "OpenAI"
+  ],
+  "reference_relations": 9,
+  "normal_only": true,
+  "source_files": [
+    {
+      "id": "d01",
+      "filename": "전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+      "sha256": "f0611c43f47370618b89dd6797cab216792b065b98d6605e4f66ad22bae8a2f9"
+    },
+    {
+      "id": "d02",
+      "filename": "전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+      "sha256": "6a49bd9aea8b4859f27c5758aa44839a1661794896edf572f416f6c18f08cbaf"
+    }
+  ],
+  "targets": [
+    {
+      "target_id": "bill_earthwork_r023",
+      "file_id": "d01",
+      "sheet": "공종별내역서",
+      "quantity_cell": "D23"
+    },
+    {
+      "target_id": "bill_earthwork_r024",
+      "file_id": "d01",
+      "sheet": "공종별내역서",
+      "quantity_cell": "D24"
+    },
+    {
+      "target_id": "bill_earthwork_r026",
+      "file_id": "d01",
+      "sheet": "공종별내역서",
+      "quantity_cell": "D26"
+    },
+    {
+      "target_id": "bill_earthwork_r028",
+      "file_id": "d01",
+      "sheet": "공종별내역서",
+      "quantity_cell": "D28"
+    },
+    {
+      "target_id": "bill_earthwork_r029",
+      "file_id": "d01",
+      "sheet": "공종별내역서",
+      "quantity_cell": "D29"
+    },
+    {
+      "target_id": "bill_earthwork_r031",
+      "file_id": "d01",
+      "sheet": "공종별내역서",
+      "quantity_cell": "D31"
+    },
+    {
+      "target_id": "bill_earthwork_r032",
+      "file_id": "d01",
+      "sheet": "공종별내역서",
+      "quantity_cell": "D32"
+    },
+    {
+      "target_id": "bill_earthwork_r034",
+      "file_id": "d01",
+      "sheet": "공종별내역서",
+      "quantity_cell": "D34"
+    },
+    {
+      "target_id": "bill_earthwork_r035",
+      "file_id": "d01",
+      "sheet": "공종별내역서",
+      "quantity_cell": "D35"
+    }
+  ],
+  "input_hashes": {
+    "target_locations.json": "11162d02fa9750bf5efaa06739769c0d68ff1ac100a84a5f51ad6c04537b7ef2",
+    "B_structured_source.json": "15278f5cc54deab50d3f2915c92af7faa7e6e62d6aad9c83306d3223dd216fad",
+    "common_task_prompt.txt": "56c0431085ec42cc14dc4a93b1380f53bfe56b2eead1e222bf0b74159d77ffaf"
+  },
+  "gold_is_not_in_inputs": true,
+  "source_context_is_shared_across_api_vendors": true,
+  "track_difference": "A sees full original workbooks and native service tools; B gets same scoped three-sheet JSON and no external tools by default.",
+  "model": "gpt-6-astra",
+  "reasoning": {
+    "effort": "max"
+  },
+  "model_selection": "user_explicit_and_prior_lab_meeting",
+  "excluded_vendors": [
+    "Anthropic",
+    "Google"
+  ],
+  "general_service_comparison_required": false,
+  "scope_correction": "User clarified same original documents, not separate service-vs-API study",
+  "provider_file_processing": "Responses spreadsheet augmentation; up to 1000 rows/sheet; not bitwise model-context equivalence"
+}

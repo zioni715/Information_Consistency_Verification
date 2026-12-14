@@ -1,0 +1,95 @@
+{
+  "status": "complete",
+  "target_cells": 207,
+  "returned_cells": 207,
+  "sheets": [
+    {
+      "id": "d01_s002",
+      "sheet": "공종별내역서",
+      "targets": 9,
+      "returned": 9,
+      "missing": [],
+      "duplicate": [],
+      "extra": [],
+      "api_response_count": 1,
+      "usage": {
+        "prompt_tokens": 5335,
+        "completion_tokens": 845,
+        "total_tokens": 6180
+      },
+      "types": {
+        "Quantity": 9
+      },
+      "row_roles": {
+        "item": 9
+      }
+    },
+    {
+      "id": "d02_s001",
+      "sheet": "전체토공집계표",
+      "targets": 37,
+      "returned": 37,
+      "missing": [],
+      "duplicate": [],
+      "extra": [],
+      "api_response_count": 1,
+      "usage": {
+        "prompt_tokens": 2858,
+        "completion_tokens": 3039,
+        "total_tokens": 5897
+      },
+      "types": {
+        "Quantity": 37
+      },
+      "row_roles": {
+        "item": 19,
+        "subtotal": 11,
+        "other": 6,
+        "total": 1
+      }
+    },
+    {
+      "id": "d02_s002",
+      "sheet": "부지정지(횡단)",
+      "targets": 161,
+      "returned": 161,
+      "missing": [],
+      "duplicate": [],
+      "extra": [],
+      "api_response_count": 2,
+      "usage": {
+        "prompt_tokens": 25941,
+        "completion_tokens": 10828,
+        "total_tokens": 36769
+      },
+      "types": {
+        "Other": 161
+      },
+      "row_roles": {
+        "item": 124,
+        "other": 31,
+        "total": 6
+      }
+    }
+  ],
+  "issue_counts": {
+    "missing_evidence": 548,
+    "evidence_outside_context": 11
+  },
+  "missing_evidence_by_field": {
+    "cost_component": 191,
+    "work_category": 196,
+    "unit": 161
+  },
+  "note": "구조·원문 값·근거 좌표 존재 검사. 의미 정확도 및 근거 내용의 타당성 정답 평가는 아님.",
+  "semantic_review_candidates": [
+    {
+      "sheet": "전체토공집계표",
+      "finding": "입력에 ㎥ 단위 명시가 없으나 37셀 모두 ㎥ 출력. 원문 명시 단위 추출과 문맥상 단위 추론 구분 필요."
+    },
+    {
+      "sheet": "부지정지(횡단)",
+      "finding": "161개 모두 Other. 거리·측점·체적·합계의 서로 다른 역할이 같은 유형으로 분류됨. 전체 161개를 의미 오류로 일괄 판정하지 않음."
+    }
+  ]
+}

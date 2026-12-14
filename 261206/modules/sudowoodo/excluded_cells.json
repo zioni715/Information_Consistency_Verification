@@ -1,0 +1,897 @@
+[
+  {
+    "sheet_id": "d02_s001",
+    "cell": "L9",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s001",
+    "cell": "M9",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s001",
+    "cell": "N9",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s001",
+    "cell": "B13",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s001",
+    "cell": "C13",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s001",
+    "cell": "D13",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s001",
+    "cell": "E13",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s001",
+    "cell": "F13",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s001",
+    "cell": "G13",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s001",
+    "cell": "H13",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s001",
+    "cell": "I13",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s001",
+    "cell": "J13",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s001",
+    "cell": "L13",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s001",
+    "cell": "L14",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s001",
+    "cell": "L15",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s001",
+    "cell": "F16",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s001",
+    "cell": "F17",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s001",
+    "cell": "F18",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "A6",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "B6",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "D6",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "F6",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "H6",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "J6",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "L6",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "N6",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "B7",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "D7",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "E7",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "F7",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "G7",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "H7",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "J7",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "L7",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "N7",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "B8",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "D8",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "E8",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "F8",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "G8",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "H8",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "J8",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "L8",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "N8",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "B9",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "D9",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "E9",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "F9",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "G9",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "H9",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "J9",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "L9",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "N9",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "B10",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "D10",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "E10",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "F10",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "G10",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "H10",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "J10",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "L10",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "N10",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "B11",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "D11",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "E11",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "F11",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "G11",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "H11",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "J11",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "L11",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "N11",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "B12",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "D12",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "E12",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "F12",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "G12",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "H12",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "J12",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "L12",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "N12",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "B13",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "D13",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "E13",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "F13",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "G13",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "H13",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "I13",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "J13",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "L13",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "N13",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "B14",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "D14",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "E14",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "F14",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "G14",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "H14",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "J14",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "L14",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "N14",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "B15",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "D15",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "E15",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "F15",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "G15",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "H15",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "J15",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "L15",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "N15",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "B16",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "D16",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "E16",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "F16",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "G16",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "H16",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "J16",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "L16",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "N16",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "B17",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "D17",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "E17",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "F17",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "G17",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "H17",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "J17",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "L17",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "N17",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "B18",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "D18",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "F18",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "G18",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "H18",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "J18",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "L18",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "N18",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "A19",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "B19",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "D19",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "F19",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "H19",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "J19",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "L19",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "N19",
+    "reason": "Other_type"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "F20",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "H20",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "J20",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "L20",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "N20",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "F21",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "H21",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "J21",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "L21",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "N21",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "F22",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "H22",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "J22",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "L22",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "N22",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "D23",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "F23",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "H23",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "J23",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "L23",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "N23",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "F24",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "H24",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "J24",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "L24",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "N24",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "F25",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "H25",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "J25",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "L25",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "N25",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "C26",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "E26",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "G26",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "I26",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "K26",
+    "reason": "not_item_row"
+  },
+  {
+    "sheet_id": "d02_s002",
+    "cell": "M26",
+    "reason": "not_item_row"
+  }
+]

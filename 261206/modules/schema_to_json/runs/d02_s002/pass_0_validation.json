@@ -1,0 +1,10 @@
+{
+  "accepted_before": 0,
+  "accepted_after": 104,
+  "rejections": [
+    {
+      "reason": "Unterminated string starting at: line 1 column 82 (char 81)",
+      "line": "{\"value\":\"2837.9999999999995\",\"type\":\"Other\",\"cell\":\"H17\",\"item_name\":\"성토 노체 체적\",\""
+    }
+  ]
+}

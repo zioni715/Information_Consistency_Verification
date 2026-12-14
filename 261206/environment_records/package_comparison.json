@@ -1,0 +1,24 @@
+[
+  {
+    "module": "s2j",
+    "removed": [
+      "-e git+https://github.com/zioni715/Information_Consistency_Verification.git@694cf038abc3be6274d168e7482540f91b4786e1#egg=schema_to_json&subdirectory=schema-to-json"
+    ],
+    "added": []
+  },
+  {
+    "module": "sudowoodo",
+    "removed": [],
+    "added": []
+  },
+  {
+    "module": "SMUTF",
+    "removed": [],
+    "added": []
+  },
+  {
+    "module": "PALADIN",
+    "removed": [],
+    "added": []
+  }
+]

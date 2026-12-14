@@ -1,0 +1,6 @@
+{
+  "reason": "explicit invalid_request_error before generation; input must mention JSON for JSON object mode",
+  "change": "prepend Return a JSON object as instructed to input",
+  "automatic_retry": false,
+  "usage": "not_reported"
+}

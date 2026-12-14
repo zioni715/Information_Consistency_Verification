@@ -1,0 +1,35 @@
+{
+  "started_at_utc": "2026-12-07T06:27:46.644242+00:00",
+  "finished_at_utc": "2026-12-07T06:27:58.178859+00:00",
+  "wall_seconds": 11.53461766988039,
+  "requested_model": "gpt-4.1-mini-2025-04-14",
+  "python_executable": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/s2j/bin/python",
+  "environment_prefix": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/s2j",
+  "input_sha256": "192a7b6e36b3cd14bf11700e3933b59e726b2326384c54525f8cb505d372eaf1",
+  "responses": [
+    {
+      "file": "pass_0_response.json",
+      "response_id": "chatcmpl-EsMUOMIltuaTO0boUDDHYd72Ilmmd",
+      "returned_model": "gpt-4.1-mini-2025-04-14",
+      "usage": {
+        "prompt_tokens": 5335,
+        "completion_tokens": 845,
+        "total_tokens": 6180,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "finish_reasons": [
+        "stop"
+      ]
+    }
+  ],
+  "note": "wall time includes retries; saved responses count only successful API returns."
+}

@@ -1,0 +1,9 @@
+{
+  "training_texts": 22,
+  "tokens": 1007,
+  "unknown_tokens": 46,
+  "item_name_spec_tokens": 410,
+  "item_name_spec_unknown_tokens": 17,
+  "texts_over_max_length": 0,
+  "unique_token_sequences": 22
+}

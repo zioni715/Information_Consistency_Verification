@@ -1,0 +1,44 @@
+{
+  "status": "offline_prepared_not_executed",
+  "user_confirmed_label_partition": true,
+  "labels": {
+    "direct": "원문 문맥상 두 항목의 수량 범위가 같아 직접 비교할 수 있는 대응 후보. 실제 수치 일치나 장비·규격 완전 동등성 확정은 아님.",
+    "aggregate_component": "방향 고정: 오른쪽 산출서 항목이 왼쪽 내역서 총량의 구성 부분인 후보. 나머지 구성 항목과 집계식은 별도 확인.",
+    "non_correspondence": "원문에서 서로 다른 수량 범위·역할·공종임을 뒷받침하는 근거가 있어 이번 방향의 직접/집계 구성 대응이 아닌 경우.",
+    "undetermined": "직접/집계 구성/비대응 중 하나를 판단할 근거가 부족하거나 모호·충돌하는 경우. 명칭 차이·값 부재만으로 비대응 처리하지 않음."
+  },
+  "direction": "bill_left_to_takeoff_right",
+  "items": 28,
+  "left_items": 9,
+  "right_items": 19,
+  "pairs": 171,
+  "source_sha256": "da9dc1736c7d24c071880ea3f5d75e4057e900b29e6cd51fee97f30066099bdd",
+  "model_proposal": "gpt-4.1-mini-2025-04-14",
+  "temperature": 0,
+  "max_output_tokens_proposal": 256,
+  "changes_from_v1": [
+    "cell splitting 22 to 28",
+    "source text evidence and column headers",
+    "four labels",
+    "structured explanation"
+  ],
+  "single_factor_ablation": false,
+  "gold_read_by_preparation": false,
+  "quantity_values_in_prompt": false,
+  "response_validation": {
+    "exact_keys": [
+      "label",
+      "evidence_ids",
+      "reason"
+    ],
+    "label_enum": [
+      "direct",
+      "aggregate_component",
+      "non_correspondence",
+      "undetermined"
+    ],
+    "evidence_ids": "only supplied left/right ids; both required for determinate labels",
+    "reason": "nonempty string; review grounding separately"
+  },
+  "execution": "Runner v1 is binary/Unknown and MUST NOT execute this packet; new schema-aware runner required."
+}

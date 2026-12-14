@@ -1,0 +1,25 @@
+{
+  "started_at_utc": "2026-12-07T10:01:06.902537+00:00",
+  "wall_seconds": 15.768832087051123,
+  "requested_model": "gpt-4.1-mini-2025-04-14",
+  "returned_model": "gpt-4.1-mini-2025-04-14",
+  "usage": {
+    "prompt_tokens": 3643,
+    "completion_tokens": 642,
+    "total_tokens": 4285,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "request_id": "req_1e835e357a2f4092bbd96a8675d74dc5",
+  "response_id": "chatcmpl-EsPoq3hk2cbGjZOJdGFwxFuSrRpgK",
+  "input_sha256": "78e59d29f27bafa1cd0ca0b975d138b4b301f26801809e4f3d8c70578fc032f2",
+  "note": "이번에 추가 구현한 결과 설명 단계. 기존 연구 구현 완료로 소급 표현하지 않음."
+}

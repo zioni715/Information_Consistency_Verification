@@ -1,0 +1,15 @@
+수량 정합성 정답 v1 — 모델 실행 결과가 아님
+
+규칙: 원시값 보존, 집계는 원시값 합산 후 정수 반올림(ROUND_HALF_UP).
+공식 기준 준수·장비·규격 동등성은 미검토.
+
+ID | 항목 | 내역 수량 | 산출서 비교 원시값 | 반올림값 | 정답
+bill_earthwork_r023 | ..흙쌓기 | 4041.0 | 4040.8 | 4041 | consistent
+bill_earthwork_r024 | ..흙쌓기 | 33560.0 | 33560.356 | 33560 | consistent
+bill_earthwork_r026 | ..땅깍기(토사) | 182.0 | 182.2 | 182 | consistent
+bill_earthwork_r028 | ..구조물터파기(토사) | 16210 | 16210.37 | 16210 | consistent
+bill_earthwork_r029 | ..건축물터파기(토사) | 83714.0 | 83714.0 | 83714 | consistent
+bill_earthwork_r031 | ..구조물 되메우기및다짐 | 13106 | 13105.55 | 13106 | consistent
+bill_earthwork_r032 | ..건축물 되메우기및다짐 | 11604.0 | 11604.0 | 11604 | consistent
+bill_earthwork_r034 | ..사토(토사) | 86819 | 86818.81999999999 | 86819 | consistent
+bill_earthwork_r035 | ..순성토(토사) | 56234.0 | 56234.464 | 56234 | consistent

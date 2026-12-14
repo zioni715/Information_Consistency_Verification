@@ -1,0 +1,20 @@
+{
+  "input_cells": 207,
+  "included_cells": 28,
+  "excluded_cells": 179,
+  "exclusion_reasons": {
+    "not_item_row": 55,
+    "Other_type": 124
+  },
+  "items": 22,
+  "unique_training_texts": 22,
+  "items_with_upstream_issues": 22,
+  "items_by_document": {
+    "d01": 9,
+    "d02": 13
+  },
+  "input_sha256": {
+    "extracted_cells.jsonl": "29d2276a1ac3feaa9c161ba70c09041ecfb782f2ecafa909416507ba9bc0a08a",
+    "validation_issues.json": "db95d4f3a596b60bc7ac232da78113ba228af4aa28c600c506bbe624106e5106"
+  }
+}

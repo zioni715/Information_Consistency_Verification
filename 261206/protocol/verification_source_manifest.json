@@ -1,0 +1,27 @@
+[
+  {
+    "source": "261118/modules/paladin/prepare_experiment.py",
+    "copy": "261206/modules/paladin/prepare_experiment.py",
+    "sha256": "55f7be1bd3797d0fa83954b0a9cc0135d95edba1056d66ad4da7b1f8c9c23fc3"
+  },
+  {
+    "source": "261118/modules/paladin/run_experiment.py",
+    "copy": "261206/modules/paladin/run_experiment.py",
+    "sha256": "a5c4718c5a3ad20bce7239168215849b7b3ab303b563f956eb61b5a96a131b4c"
+  },
+  {
+    "source": "261118/modules/paladin/formula_subset.py",
+    "copy": "261206/modules/paladin/formula_subset.py",
+    "sha256": "3ef52ff2d4242232405ade23557d45f1b07af1d8f59a2c87ba6fd1e0dcb5631e"
+  },
+  {
+    "source": "261118/modules/paladin/sqlite_runner.py",
+    "copy": "261206/modules/paladin/sqlite_runner.py",
+    "sha256": "5869484fedab0de3ed4e4fc6737dc47ab03b4b8f14cd564e4bc1f6b1ba83c992"
+  },
+  {
+    "source": "261118/modules/paladin/source/PALADIN.py",
+    "copy": "261206/modules/paladin/source/PALADIN.py",
+    "sha256": "0f8781786ae4d3c25aa3cf44f95482b6eb516869df134d1207c833b587b81db7"
+  }
+]

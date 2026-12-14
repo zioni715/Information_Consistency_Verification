@@ -1,0 +1,9 @@
+isodate==0.7.2
+mysql-connector-python==26.7.0
+packaging==26.3
+pip @ file:///home/task_178792879927882/croot/pip_1787928831568/work
+pyparsing==3.3.2
+rdflib==7.6.0
+setuptools==83.0.0
+SPARQLWrapper==2.0.0
+wheel==0.47.0

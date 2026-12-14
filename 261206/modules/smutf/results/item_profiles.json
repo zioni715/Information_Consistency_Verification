@@ -1,0 +1,374 @@
+{
+  "item_00001": {
+    "name": "흙쌓기",
+    "values": [
+      "item_name: 흙쌓기",
+      "specification: 노상",
+      "quantity_unit: ㎥",
+      "work_category: 1-1. 토공사"
+    ],
+    "tag": {
+      "tagname": "earth_fill",
+      "attributes": [
+        "roadbed",
+        "volume",
+        "earthwork"
+      ]
+    }
+  },
+  "item_00002": {
+    "name": "흙쌓기",
+    "values": [
+      "item_name: 흙쌓기",
+      "specification: 노체",
+      "quantity_unit: ㎥",
+      "work_category: 1-1. 토공사"
+    ],
+    "tag": {
+      "tagname": "earth_fill",
+      "attributes": [
+        "subgrade",
+        "volume",
+        "earthwork"
+      ]
+    }
+  },
+  "item_00003": {
+    "name": "땅깍기(토사)",
+    "values": [
+      "item_name: 땅깍기(토사)",
+      "specification: 굴삭기 0.7㎥",
+      "quantity_unit: ㎥",
+      "work_category: 1-1. 토공사"
+    ],
+    "tag": {
+      "tagname": "earth_excavation",
+      "attributes": [
+        "soil",
+        "excavator_0.7m3",
+        "volume",
+        "earthwork"
+      ]
+    }
+  },
+  "item_00004": {
+    "name": "구조물터파기(토사)",
+    "values": [
+      "item_name: 구조물터파기(토사)",
+      "specification: 기계90%, 인력10%",
+      "quantity_unit: ㎥",
+      "work_category: 1-1. 토공사"
+    ],
+    "tag": {
+      "tagname": "structure_excavation",
+      "attributes": [
+        "soil",
+        "machine_90_percent",
+        "labor_10_percent",
+        "volume",
+        "earthwork"
+      ]
+    }
+  },
+  "item_00005": {
+    "name": "건축물터파기(토사)",
+    "values": [
+      "item_name: 건축물터파기(토사)",
+      "specification: 기계100%",
+      "quantity_unit: ㎥",
+      "work_category: 1-1. 토공사"
+    ],
+    "tag": {
+      "tagname": "building_excavation",
+      "attributes": [
+        "soil",
+        "machine_100_percent",
+        "volume",
+        "earthwork"
+      ]
+    }
+  },
+  "item_00006": {
+    "name": "구조물 되메우기및다짐",
+    "values": [
+      "item_name: 구조물 되메우기및다짐",
+      "specification: 기계90%,인력10%",
+      "quantity_unit: ㎥",
+      "work_category: 1-1. 토공사"
+    ],
+    "tag": {
+      "tagname": "structure_backfill_compaction",
+      "attributes": [
+        "machine_90_percent",
+        "labor_10_percent",
+        "volume",
+        "earthwork"
+      ]
+    }
+  },
+  "item_00007": {
+    "name": "건축물 되메우기및다짐",
+    "values": [
+      "item_name: 건축물 되메우기및다짐",
+      "specification: 래머 80KG",
+      "quantity_unit: ㎥",
+      "work_category: 1-1. 토공사"
+    ],
+    "tag": {
+      "tagname": "building_backfill_compaction",
+      "attributes": [
+        "rammer_80kg",
+        "volume",
+        "earthwork"
+      ]
+    }
+  },
+  "item_00008": {
+    "name": "사토(토사)",
+    "values": [
+      "item_name: 사토(토사)",
+      "specification: L=20km",
+      "quantity_unit: ㎥",
+      "work_category: 1-1. 토공사"
+    ],
+    "tag": {
+      "tagname": "soil_backfill",
+      "attributes": [
+        "length_20km",
+        "volume",
+        "earthwork"
+      ]
+    }
+  },
+  "item_00009": {
+    "name": "순성토(토사)",
+    "values": [
+      "item_name: 순성토(토사)",
+      "specification: L=20km",
+      "quantity_unit: ㎥",
+      "work_category: 1-1. 토공사"
+    ],
+    "tag": {
+      "tagname": "soil_backfill",
+      "attributes": [
+        "length_20km",
+        "volume",
+        "earthwork"
+      ]
+    }
+  },
+  "item_00010": {
+    "name": "부지정지토공 기계100%",
+    "values": [
+      "item_name: 부지정지토공 기계100%",
+      "quantity_unit: ㎥",
+      "work_category: 되메우기"
+    ],
+    "tag": {
+      "tagname": "site_grading",
+      "attributes": [
+        "machine_100_percent",
+        "volume",
+        "backfill"
+      ]
+    }
+  },
+  "item_00011": {
+    "name": "부지정지토공 기계90%+인력10%",
+    "values": [
+      "item_name: 부지정지토공 기계90%+인력10%",
+      "quantity_unit: ㎥",
+      "work_category: 터파기"
+    ],
+    "tag": {
+      "tagname": "site_grading",
+      "attributes": [
+        "machine_90_percent",
+        "labor_10_percent",
+        "volume",
+        "excavation"
+      ]
+    }
+  },
+  "item_00012": {
+    "name": "부지정지토공 노상",
+    "values": [
+      "item_name: 부지정지토공 노상",
+      "quantity_unit: ㎥",
+      "work_category: 성토"
+    ],
+    "tag": {
+      "tagname": "site_grading",
+      "attributes": [
+        "roadbed",
+        "volume",
+        "fill"
+      ]
+    }
+  },
+  "item_00013": {
+    "name": "부지정지토공 노체",
+    "values": [
+      "item_name: 부지정지토공 노체",
+      "quantity_unit: ㎥",
+      "work_category: 성토"
+    ],
+    "tag": {
+      "tagname": "site_grading",
+      "attributes": [
+        "subgrade",
+        "volume",
+        "fill"
+      ]
+    }
+  },
+  "item_00014": {
+    "name": "부지정지토공 비다짐",
+    "values": [
+      "item_name: 부지정지토공 비다짐",
+      "quantity_unit: ㎥",
+      "work_category: 성토"
+    ],
+    "tag": {
+      "tagname": "site_grading",
+      "attributes": [
+        "uncompacted",
+        "volume",
+        "fill"
+      ]
+    }
+  },
+  "item_00015": {
+    "name": "부지정지토공 토사",
+    "values": [
+      "item_name: 부지정지토공 토사",
+      "quantity_unit: ㎥",
+      "work_category: 절토"
+    ],
+    "tag": {
+      "tagname": "earthwork_cut",
+      "attributes": [
+        "soil",
+        "cubic_meter",
+        "cut"
+      ]
+    }
+  },
+  "item_00016": {
+    "name": "부지정지토공 풍화암",
+    "values": [
+      "item_name: 부지정지토공 풍화암",
+      "quantity_unit: ㎥",
+      "work_category: 절토"
+    ],
+    "tag": {
+      "tagname": "site_grading",
+      "attributes": [
+        "weathered_rock",
+        "volume",
+        "cut"
+      ]
+    }
+  },
+  "item_00017": {
+    "name": "우수공 기계90%+인력10%",
+    "values": [
+      "item_name: 우수공 기계90%+인력10%",
+      "quantity_unit: ㎥",
+      "work_category: 되메우기 / 터파기"
+    ],
+    "tag": {
+      "tagname": "stormwater_excavation",
+      "attributes": [
+        "machine_90_percent",
+        "labor_10_percent",
+        "volume",
+        "backfill_excavation"
+      ]
+    }
+  },
+  "item_00018": {
+    "name": "오수공 기계90%+인력10%",
+    "values": [
+      "item_name: 오수공 기계90%+인력10%",
+      "quantity_unit: ㎥",
+      "work_category: 되메우기 / 터파기"
+    ],
+    "tag": {
+      "tagname": "sewage_excavation",
+      "attributes": [
+        "machine_90_percent",
+        "labor_10_percent",
+        "volume",
+        "backfill_excavation"
+      ]
+    }
+  },
+  "item_00019": {
+    "name": "상수공 기계90%+인력10%",
+    "values": [
+      "item_name: 상수공 기계90%+인력10%",
+      "quantity_unit: ㎥",
+      "work_category: 되메우기 / 터파기"
+    ],
+    "tag": {
+      "tagname": "water_supply_excavation",
+      "attributes": [
+        "machine_90_percent",
+        "labor_10_percent",
+        "volume",
+        "backfill_excavation"
+      ]
+    }
+  },
+  "item_00020": {
+    "name": "부대공 기계90%+인력10%",
+    "values": [
+      "item_name: 부대공 기계90%+인력10%",
+      "quantity_unit: ㎥",
+      "work_category: 되메우기 / 터파기"
+    ],
+    "tag": {
+      "tagname": "backfill",
+      "attributes": [
+        "machine_90_percent",
+        "labor_10_percent",
+        "cubic_meter",
+        "backfill_excavation"
+      ]
+    }
+  },
+  "item_00021": {
+    "name": "구조물공 기계90%+인력10%",
+    "values": [
+      "item_name: 구조물공 기계90%+인력10%",
+      "quantity_unit: ㎥",
+      "work_category: 되메우기 / 터파기"
+    ],
+    "tag": {
+      "tagname": "structure_backfill",
+      "attributes": [
+        "machine_90_percent",
+        "labor_10_percent",
+        "volume",
+        "backfill_excavation"
+      ]
+    }
+  },
+  "item_00022": {
+    "name": "건축터파기 기계100%",
+    "values": [
+      "item_name: 건축터파기 기계100%",
+      "quantity_unit: ㎥",
+      "work_category: 되메우기 / 터파기"
+    ],
+    "tag": {
+      "tagname": "building_excavation",
+      "attributes": [
+        "machine_100_percent",
+        "volume",
+        "backfill_excavation"
+      ]
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "items": 22,
+  "unique_candidate_pairs": 117,
+  "feature_dimensions": {
+    "base": 30,
+    "with_tags": 32
+  },
+  "thresholds": {
+    "base": [
+      0.12,
+      0.13,
+      0.13,
+      0.14,
+      0.14,
+      0.12,
+      0.12,
+      0.17,
+      0.14,
+      0.13,
+      0.14,
+      0.16,
+      0.14,
+      0.14,
+      0.13,
+      0.12
+    ],
+    "with_tags": [
+      0.13,
+      0.14,
+      0.13,
+      0.12,
+      0.14,
+      0.1,
+      0.1,
+      0.13,
+      0.12,
+      0.12,
+      0.12,
+      0.14,
+      0.13,
+      0.11,
+      0.12,
+      0.14
+    ]
+  },
+  "datasets": {
+    "distilbert": {
+      "smutf_base_match": 115,
+      "smutf_provisional_match": 106,
+      "smutf_tag_zeroed_match": 115,
+      "candidates": 117,
+      "retrieval_groups": 13,
+      "tag_changes_vs_zeroed": 9,
+      "top1_changed_from_sudowoodo": 12,
+      "accepted_with_upstream_issues": 106,
+      "tag_score_quantiles": [
+        0.06357508152723312,
+        0.36946916580200195,
+        0.5438764095306396,
+        0.8182973265647888,
+        0.8998993635177612,
+        0.9916471648216247,
+        0.994053304195404
+      ]
+    },
+    "distilbert_multilingual": {
+      "smutf_base_match": 115,
+      "smutf_provisional_match": 106,
+      "smutf_tag_zeroed_match": 115,
+      "candidates": 117,
+      "retrieval_groups": 13,
+      "tag_changes_vs_zeroed": 9,
+      "top1_changed_from_sudowoodo": 10,
+      "accepted_with_upstream_issues": 106,
+      "tag_score_quantiles": [
+        0.06357508152723312,
+        0.36946916580200195,
+        0.5438764095306396,
+        0.8182973265647888,
+        0.8998993635177612,
+        0.9916471648216247,
+        0.994053304195404
+      ]
+    }
+  },
+  "elapsed_seconds": 2.2019801139831543,
+  "status": "completed_transfer_inference_no_gold_labels"
+}

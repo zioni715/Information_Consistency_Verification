@@ -1,0 +1,161 @@
+{
+  "scope": "single_project_original_normal_quantity_relations",
+  "primary_denominator": 9,
+  "rq1": {
+    "extraction_returned_cells": 207,
+    "extraction_target_cells": 207,
+    "relation_candidate_coverage_top20": {
+      "numerator": 7,
+      "denominator": 9
+    },
+    "known_component_edges_accepted": {
+      "numerator": 15,
+      "denominator": 17
+    },
+    "alignment_unreviewed_accepted_pairs": 91,
+    "final_decision_coverage": {
+      "numerator": 0,
+      "denominator": 9,
+      "rate": 0
+    },
+    "answered_accuracy": null,
+    "anomaly_detection_recall": null
+  },
+  "rq2": {
+    "primary_item_outcomes": {
+      "deferred_before_numerical_decision": 7,
+      "not_reached_upstream": 2
+    },
+    "candidate_pair_first_terminal_counts": {
+      "held_different_earthwork_operation": 104,
+      "held_numeric_role_unit_or_multiplicity": 2
+    },
+    "item_trace": [
+      {
+        "item_id": "bill_earthwork_r023",
+        "bill_cell": "D23",
+        "item_name": "흙쌓기(노상)",
+        "quantity_reference": "consistent",
+        "required_relation_available": true,
+        "first_observed_block": "verification_constraint_not_satisfied",
+        "verification_pair_statuses": "held_different_earthwork_operation",
+        "final_outcome": "deferred_before_numerical_decision",
+        "predicted_quantity_label": null,
+        "evidence": "reports/verification_evaluation.json; reports/preprocessing_coverage.json",
+        "causal_effect": "not_estimated_no_stage_oracle_intervention"
+      },
+      {
+        "item_id": "bill_earthwork_r024",
+        "bill_cell": "D24",
+        "item_name": "흙쌓기(노체)",
+        "quantity_reference": "consistent",
+        "required_relation_available": true,
+        "first_observed_block": "verification_constraint_not_satisfied",
+        "verification_pair_statuses": "held_different_earthwork_operation",
+        "final_outcome": "deferred_before_numerical_decision",
+        "predicted_quantity_label": null,
+        "evidence": "reports/verification_evaluation.json; reports/preprocessing_coverage.json",
+        "causal_effect": "not_estimated_no_stage_oracle_intervention"
+      },
+      {
+        "item_id": "bill_earthwork_r026",
+        "bill_cell": "D26",
+        "item_name": "땅깎기(토사)",
+        "quantity_reference": "consistent",
+        "required_relation_available": true,
+        "first_observed_block": "verification_constraint_not_satisfied",
+        "verification_pair_statuses": "held_different_earthwork_operation",
+        "final_outcome": "deferred_before_numerical_decision",
+        "predicted_quantity_label": null,
+        "evidence": "reports/verification_evaluation.json; reports/preprocessing_coverage.json",
+        "causal_effect": "not_estimated_no_stage_oracle_intervention"
+      },
+      {
+        "item_id": "bill_earthwork_r028",
+        "bill_cell": "D28",
+        "item_name": "구조물터파기",
+        "quantity_reference": "consistent",
+        "required_relation_available": true,
+        "first_observed_block": "verification_constraint_not_satisfied",
+        "verification_pair_statuses": "held_different_earthwork_operation",
+        "final_outcome": "deferred_before_numerical_decision",
+        "predicted_quantity_label": null,
+        "evidence": "reports/verification_evaluation.json; reports/preprocessing_coverage.json",
+        "causal_effect": "not_estimated_no_stage_oracle_intervention"
+      },
+      {
+        "item_id": "bill_earthwork_r029",
+        "bill_cell": "D29",
+        "item_name": "건축물터파기",
+        "quantity_reference": "consistent",
+        "required_relation_available": true,
+        "first_observed_block": "verification_constraint_not_satisfied",
+        "verification_pair_statuses": "held_numeric_role_unit_or_multiplicity",
+        "final_outcome": "deferred_before_numerical_decision",
+        "predicted_quantity_label": null,
+        "evidence": "reports/verification_evaluation.json; reports/preprocessing_coverage.json",
+        "causal_effect": "not_estimated_no_stage_oracle_intervention"
+      },
+      {
+        "item_id": "bill_earthwork_r031",
+        "bill_cell": "D31",
+        "item_name": "구조물 되메우기",
+        "quantity_reference": "consistent",
+        "required_relation_available": true,
+        "first_observed_block": "verification_constraint_not_satisfied",
+        "verification_pair_statuses": "held_different_earthwork_operation",
+        "final_outcome": "deferred_before_numerical_decision",
+        "predicted_quantity_label": null,
+        "evidence": "reports/verification_evaluation.json; reports/preprocessing_coverage.json",
+        "causal_effect": "not_estimated_no_stage_oracle_intervention"
+      },
+      {
+        "item_id": "bill_earthwork_r032",
+        "bill_cell": "D32",
+        "item_name": "건축물 되메우기",
+        "quantity_reference": "consistent",
+        "required_relation_available": true,
+        "first_observed_block": "verification_constraint_not_satisfied",
+        "verification_pair_statuses": "held_different_earthwork_operation",
+        "final_outcome": "deferred_before_numerical_decision",
+        "predicted_quantity_label": null,
+        "evidence": "reports/verification_evaluation.json; reports/preprocessing_coverage.json",
+        "causal_effect": "not_estimated_no_stage_oracle_intervention"
+      },
+      {
+        "item_id": "bill_earthwork_r034",
+        "bill_cell": "D34",
+        "item_name": "사토(토사)",
+        "quantity_reference": "consistent",
+        "required_relation_available": false,
+        "first_observed_block": "extraction_preprocessing_source_excluded",
+        "verification_pair_statuses": "",
+        "final_outcome": "not_reached_upstream",
+        "predicted_quantity_label": null,
+        "evidence": "reports/verification_evaluation.json; reports/preprocessing_coverage.json",
+        "causal_effect": "not_estimated_no_stage_oracle_intervention"
+      },
+      {
+        "item_id": "bill_earthwork_r035",
+        "bill_cell": "D35",
+        "item_name": "순성토(토사)",
+        "quantity_reference": "consistent",
+        "required_relation_available": false,
+        "first_observed_block": "extraction_preprocessing_source_excluded",
+        "verification_pair_statuses": "",
+        "final_outcome": "not_reached_upstream",
+        "predicted_quantity_label": null,
+        "evidence": "reports/verification_evaluation.json; reports/preprocessing_coverage.json",
+        "causal_effect": "not_estimated_no_stage_oracle_intervention"
+      }
+    ],
+    "stage_improvement_effect": "not_estimated"
+  },
+  "evidence_files": [
+    "reports/extraction_summary.txt",
+    "reports/retrieval_evaluation.json",
+    "reports/alignment_evaluation.json",
+    "reports/verification_evaluation.json",
+    "reports/explanation_summary.txt"
+  ]
+}

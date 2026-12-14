@@ -1,0 +1,1563 @@
+                                           Sudowoodo: Contrastive Self-supervised Learning
+                                          for Multi-purpose Data Integration and Preparation
+                                                           Runhui Wang                                  Yuliang Li                                Jin Wang
+                                                 Computer Science Department                        Megagon Labs                               Megagon Labs
+                                                      Rutgers University                     Mountain View, United States              Mountain View, United States
+                                                 New Brunswick, United States                   yuliang@megagon.ai                           jin@megagon.ai
+                                                   runhui.wang@rutgers.edu
+arXiv:2207.04122v2 [cs.DB] 10 Oct 2022
+
+
+
+
+                                            Abstract—Machine learning (ML) is playing an increasingly           labeled entity pairs to achieve the best pairwise matching
+                                         important role in data management tasks, particularly in Data          performance [9], [10]. Creating high-quality datasets of such
+                                         Integration and Preparation (DI&P). The success of ML-based            cardinality can be quite expensive considering the required
+                                         approaches, however, heavily relies on the availability of large-
+                                         scale, high-quality labeled datasets for different tasks. Moreover,    human efforts, which make ML-based solutions less accessible
+                                         the wide variety of DI&P tasks and pipelines oftentimes requires       to new DI&P tasks and domains.
+                                         customizing ML solutions at a significant cost for model engi-
+                                         neering and experimentation. These factors inevitably hold back        Challenge 2: Task Variety. There is a wide scope of DI&P
+                                         the adoption of ML-based approaches to new domains and tasks.          tasks requiring ML models for different problem formulations.
+                                            In this paper, we propose Sudowoodo, a multi-purpose                This means that oftentimes, practitioners have to build a
+                                         DI&P framework based on contrastive representation learning.           specialized ML solution for each task, resulting in extra costs
+                                         Sudowoodo features a unified, matching-based problem definition
+                                         capturing a wide range of DI&P tasks including Entity Matching         of model engineering. For example, Entity Matching typically
+                                         (EM) in data integration, error correction in data cleaning,           consists of two tasks, blocking and matching [20], with the
+                                         semantic type detection in data discovery, and more. Contrastive       goal of (1) filtering out candidate matching pairs and (2)
+                                         learning enables Sudowoodo to learn similarity-aware data rep-         performing the pairwise comparison, respectively. The two
+                                         resentations from a large corpus of data items (e.g., entity           tasks are closely related, but because of their different problem
+                                         entries, table columns) without using any labels. The learned
+                                         representations can later be either directly used or facilitate        formulations, existing studies typically propose specialized
+                                         fine-tuning with only a few labels to support different DI&P           solutions [21], [9], [19], [22], [10] that require separate
+                                         tasks. Our experiment results show that Sudowoodo achieves             modeling, data annotation, and experimentation efforts for
+                                         multiple state-of-the-art results on different levels of supervision   each task. This has also been the case for other DI&P tasks in
+                                         and outperforms previous best specialized blocking or matching         data cleaning and data discovery [11], [12], [13], [14], [15],
+                                         solutions for EM. Sudowoodo also achieves promising results in
+                                         data cleaning and column matching tasks showing its versatility        [16], [17].
+                                         in DI&P applications.                                                     To address these two challenges, we proposed Sudowoodo,
+                                                                                                                a multi-purpose DI&P framework based on contrastive repre-
+                                                                I. I NTRODUCTION                                sentation learning [23]. Sudowoodo features a generic DI&P
+                                            Machine learning, particularly deep learning (DL), is play-         problem definition of data matching: given a collection of
+                                         ing an increasingly important role in almost all fields in             data items (e.g., entity entries, table columns, cell values),
+                                         computer science including data management [1], [2], [3],              identify all pairs of compatible items. This generic definition
+                                         [4]. More recently, this trend has extended to Data Integration        allows Sudowoodo to support a wide range of tasks in data
+                                         and Preparation (DI&P) [5], [6], [7], [8] with learning-based          integration, cleaning, and discovery. As Figure 1 illustrates,
+                                         solutions making promising progress and advancing the state-           EM can be formulated as a task of matching entity entries;
+                                         of-the-art in multiple tasks, including entity matching [9], [10],     error correction in data cleaning [12], [13], [14] can be
+                                         data cleaning [11], [12], [13], [14], and table annotation [15],       formulated as matching erroneous cell values with candidate
+                                         [16], [17]. For example, Entity Matching (EM) solutions                corrections; and column matching, which is widely used in
+                                         based on pre-trained language models such as BERT [18]                 data discovery [24], [15], can be formulated as matching table
+                                         achieve new state-of-the-art results across multiple matching          columns that have the same semantic type. The matching
+                                         tasks [19], [10]. While shown to be effective, as we describe          criteria are also customizable w.r.t the specific application.
+                                         next, existing learning-based solutions for DI&P suffer from           In this work, we consider any criteria that can be cast into
+                                         two major challenges making them less attractive in practice.          a general binary relation, such as whether two entity entries
+                                         Challenge 1: Label Requirement. The success of ML-based                refer to the same real-world entity for EM.
+                                         approaches comes at the cost of creating large-scale, high-               Sudowoodo addresses the label requirement challenge by
+                                         quality annotated datasets. For example, in Entity Matching,           leveraging contrastive learning to learn a data representation
+                                         learning-based methods typically require around 10k or more            model from a large collection of unlabeled data items, such
+ Data Cleaning:                                                                                                                                       Candidate                      Matched
+                                                                                                                   Table A:
+                                                   true                                                                                                 Pairs                         Pairs
+  Name           Address       State     zip                  Name          Address       State    zip
+                                                correction
+              One Microsoft                                              One Microsoft                                             Blocker                         Matcher
+ Microsoft                      CA     98052                 Microsoft                    WA      98052
+              Way, Redmond                                               Way, Redmond
+                                                 fals                    One Microsoft                                                          Sample &
+                                                     e       Microsoft                     CA     98052            Table B:
+                                                                         Way, San Diego                                                          Label
+ Entity Matching:
+                                                                                                                                                                   DL Model
+               Title                 Manf./Modelno                          Title                 Price                                                            Training
+   instant immersion spanish             topics          ✓
+                                                              instant immers spanish dlux 2       36.11                                                                              Sudowoodo
+            deluxe 2.0               entertainment                                                                             ②   Similarity    ③      Pseudo
+                                                                                                                                    Search              Labeling
+  adventure workshop 4th-6th            encore           ✗    encore inc adventure workshop
+                                                                                                  17.1         ①
+        grade 7th edition              software                  4th-6th grade 8th edition
+                                                                                                                Contrastive                                        Fine-tuning   ④
+ Column Type Detection:                    ✓ Same type                                                          Pre-training
+             State         Capital      Since                   City           State      Population                                    Data Representations
+
+         New York          Albany       1797                  New York       New York     8,804,190           Fig. 2: The Sudowoodo pipeline for EM (blocking+matching).
+         California    Sacramento       1854                 Los Angeles     California   3,898,747
+             Florida   Tallahassee      1824                  Chicago         Illinois    2,746,388       the matching task, practitioners can then fine-tune the pre-
+                                 ✗ Different type
+                                                                                                          trained representation model on a labeled training set. For
+Fig. 1: Sudowoodo supports any DI&P tasks that can be formulated                                          this step, Sudowoodo’s pseudo labeling module allows auto-
+as a general form of matching task.                                                                       matic creation of additional high-quality labels by extracting
+                                                                                                          match/unmatch pairs with high confidence from the learned
+as corpora of entity entries or table columns. Unlike that                                                representations. By doing so, Sudowoodo significantly reduces
+of language models such as BERT [18], the effectiveness                                                   the label requirement for training the matching model.
+of Sudowoodo’s pre-training process relies on its contrastive
+learning objective instead of learning linguistic characteristics.                                        Further optimizations. Based on the standard contrastive
+The contrastive objective allows Sudowoodo to learn how to                                                learning framework, Sudowoodo features several optimiza-
+distinguish pairs of similar data items from dissimilar ones that                                         tions to further boost the pre-training effectiveness. First,
+are likely to be distinct. In this way, without using any labels,                                         the quality of learned representations heavily depends on the
+Sudowoodo learns meaningful representations where similar                                                 generated pairs of data items that are semantic-preserving.
+data items are close in the representation space while pairs of                                           Sudowoodo obtain such pairs via data transformation such as
+dissimilar data items are far apart.                                                                      synonym replacement or span deletion. To obtain more fine-
+                                                                                                          grained transformations, Sudowoodo supports the cutoff data
+   After the pre-training process, the learned data representa-
+                                                                                                          augmentation (DA) technique [25] that transforms input data
+tion model is accessible to downstream tasks either directly in
+                                                                                                          items at the word-embedding level. Combining cutoff with a
+an unsupervised manner or by fine-tuning using a few labels.
+                                                                                                          package of DI&P data augmentation operators, Sudowoodo
+Unlike that in language models, fine-tuning is not always
+                                                                                                          obtains more diverse views for contrastive pre-training.
+necessary if the downstream task is similarity-based for which
+Sudowoodo already provides a reliable metrics space. When                                                    Another challenge for applying contrastive learning to DI&P
+fine-tuning is needed, Sudowoodo provides an optional pseudo                                              tasks is how to obtain more effective negative examples.
+labeling step that extracts training signals with high confidence                                         Negative examples allow the representation model to learn
+from the learned representations useful for further boosting                                              how to separate dissimilar data items. The standard con-
+the fine-tuning performance. As we will illustrate, pseudo                                                trastive learning approach uses uniformly sampled pairs as
+labeling together with a customized fine-tuning architecture                                              negative examples. This simple approach can be insufficient
+significantly improves Sudowoodo’s performance on DI&P                                                    when random pairs fail to provide strong enough negative
+tasks in low-resourced settings.                                                                          examples because they are easily separable. To address this
+   Example 1: We illustrate the Sudowoodo pipeline in Figure                                              issue, Sudowoodo splits the unlabeled data items into clusters
+2 using Entity Matching (EM), a typical application of data                                               and samples negative pairs within each cluster. By doing so,
+integration. The upper part of the figure shows a standard EM                                             Sudowoodo allows the representation model to learn “harder”
+pipeline consisting of the blocking and matching sub-tasks.                                               by distinguishing syntactically similar items.
+Given two collections of entity entries (Tables A and B), the                                                In summary, this paper makes the following contributions:
+goal of blocking is to select a candidate set of matching pairs                                           • We propose a generic matching problem definition that
+from the cross product to avoid the quadratic-size pairwise                                                 captures a wide variety of DI&P tasks including (1) EM
+comparison. Next, it trains a matching model on a labeled                                                   in data integration, (2) Error correction in data cleaning, (3)
+dataset sampled from the candidate set, before applying the                                                 Semantic type detection in data discovery, and more.
+model to all the candidate pairs for the final matching results.                                          • We propose Sudowoodo, a contrastive representation learn-
+   Sudowoodo starts with contrastive learning to learn the                                                  ing framework for the supported DI&P tasks. Sudowoodo
+similarity-aware data representations of all entity entries from                                            pre-trains a representation model from a large collection
+the two input tables. Because its model already captures                                                    of unlabeled data items. Practitioners can then apply the
+entity similarity, we can solve the blocking task by applying                                               representations to downstream tasks either directly or by
+nearest neighbor search to identify the top-k most similar                                                  fine-tuning with few labels.
+entity entries for all input entries as the candidate set. For                                            • We introduce 3 optimizations to Sudowoodo. Specifically,
+   we (1) augment the pre-training data using a novel cutoff         data item x ∈ D as input and outputs a real vector Memb (x) ∈
+   operator, (2) introduce “harder” negative samples via clus-       Rd . Given a similarity function sim, e.g., cosine, for every pair
+   tering, and (3) combine the standard contrastive loss with        of data items (x, x0 ), the value of sim(x, x0 ) is large if and
+   a non-contrastive learning objective through redundancy           only if (x, x0 ) matches.
+   regularization [26].                                                 For simplicity, we assume all output vectors are normalized,
+• We evaluate Sudowoodo on real-world datasets for EM, data          i.e. the L-2 norm kMemb (x)k2 = 1 for all data item x.
+   cleaning, and semantic type detection. Sudowoodo achieves            Definition 2 (Pairwise Matching): Given a collection D of
+   a series of new SOTA results under different label budgets,       data items, a pairwise matching model Mpm takes a pair (x, y)
+   highlighting its capability of holistically providing solutions   of data items as input and outputs Mpm (x, y) ∈ {0, 1} where
+   for multiple DI&P tasks.                                          Mpm (x, y) = 1 if (x, y) is a real match or 0 otherwise.
+   The rest of the paper is organized as follows. Section II            Note that we can also abuse the notation Mpm (x, y) as a
+defines the problem and introduces the overall architecture.         2-d real vector where each dimension indicates the predicted
+We introduce the contrastive learning algorithms in Section          probability of non-match / match denoted as Mpm (x, y)0 and
+III and their optimizations in Section IV. Section V extends         Mpm (x, y)1 respectively.
+Sudowoodo to data cleaning and column matching. Section VI           Entity Matching. With the help of Sudowoodo, it is rather
+summarizes the experiment results. We discuss related work           easy to build an effective EM pipeline. The embedding model
+in Section VII and conclude in Section VIII.                         provides the similarity measure for the blocking stage of
+                                                                     EM while the matching stage can directly use the pairwise
+        II. BACKGROUND AND S YSTEM OVERVIEW                          matching model that Sudowoodo provides. For the rest of the
+   In this section, we first define a general matching task for      paper, we will take EM as the main example when introducing
+capturing a broad set of DI&P tasks including Entity Matching        the Sudowoodo framework for clarity. We will describe how
+(EM), data cleaning, and column type detection. We then              to extend Sudowoodo to the data cleaning and column type
+review the baseline method of pre-trained language models and        detection tasks later in Section V.
+fine-tuning for solving the task. We also provide an overview
+                                                                     B. Fine-tuning language models
+of Sudowoodo’s architecture.
+                                                                        The goal of Sudowoodo is to (1) train high-quality embed-
+A. Task definition                                                   ding models without labels and (2) train the pairwise matching
+   In Sudowoodo, we consider DI&P tasks that can be for-             models using no or just a few labels. Pre-trained language
+mulated as a general problem of matching related data items.         models (LMs), such as BERT, provide a good baseline solution
+These data items can be of diverse formats across different          which has recently achieved promising results for EM [10],
+DI&P tasks. For example, as Figure 1 illustrates, these data         [29], [22], [30]. These models typically consist of 12 or more
+items can be entity entries, table columns, cell values, etc. The    Transformer layers [31] pre-trained on large unlabeled text cor-
+matching criteria can also be customizable binary relations          pora such as Wikipedia. In the process of pre-training, the LMs
+w.r.t the specific DI&P applications, such as: whether two           are trained in a self-supervised manner to perform auxiliary
+entity entries refer to the same real-world entity for EM;           tasks such as missing token and next-sentence prediction. In
+whether a row is a correct candidate correction to an erroneous      this way, LMs effectively capture lexical or semantic meanings
+row for data cleaning; or whether two table columns have the         of the input text sequences. Formally, a LM M encodes an
+same semantic type for data discovery.                               input token sequence x into a vector representation M (x).
+   It is commonly seen that within a DI&P task, the same                To apply pre-trained LMs in Sudowoodo, we first need to
+matching problem is formulated in different ways to address          serialize the input data items into sequences of tokens. For
+different application needs. For example, in an EM task, the         EM, we follow the serialization method in Ditto [10] which
+blocking stage requires quickly getting a small candidate set        converts an entity entry into the format:
+that contains filtered matching pairs with high recall while          [COL] Title [VAL] instant immers . . . [COL] Price [VAL] 36.11
+the matching stage requires both high recall and precision.
+                                                                     where [COL] and [VAL] are special tokens indicating the
+To facilitate their different needs, in Sudowoodo, we consider
+                                                                     start of an attribute or value. We denote by serialize(x) the
+two flavors of the matching tasks: embedding and pairwise
+                                                                     serialization of a data item x. We omit “serialize” when the
+matching. The embedding task aims at generating a vector
+                                                                     context is clear. After that, we can obtain a baseline embedding
+representation for each data item so that related data items are
+                                                                     model that first serializes an input data item and encodes it
+close in the vector space. The generated vectors can then be
+                                                                     using the pre-trained LM.
+indexed and queried to support fast similarity search [27] or
+                                                                        Next, one can obtain a baseline pairwise matching model
+clustering [28]. The goal of the pairwise matching task is to
+                                                                     via fine-tuning the pre-trained model on a downstream task-
+perform binary classification for determining whether a pair
+                                                                     specific training set. Pre-trained LMs like BERT support
+of data items are related or not. We formally define these two
+                                                                     sequence pair classification by concatenating the input pair
+tasks as follows:
+                                                                     (x, y) into a single sequence as
+   Definition 1 (Embedding): Given a collection D of data
+items, a d-dimensional embedding model Memb takes every                       [CLS] serialize(x) [SEP] serialize(y) [SEP]
+where the [SEP]’s are separator tokens and [CLS] is a special                                           Encoder   Projector
+token to obtain the sequence pair representation. Fine-tuning                                   Xori      Memb      g         ZX,ori
+typically consists of the following steps:
+
+
+
+
+                                                                                                                                     t
+                                                                                                                                   ec
+• Add task-specific layers after the last Transformer layer. In
+
+
+
+
+                                                                                                                                 nn
+                                                                                 X
+
+
+
+
+                                                                                                                                                       te
+                                                                                     Au
+
+
+
+
+                                                                                                                                co
+
+
+
+
+                                                                                                                                                  ara
+                                                                                       gm
+  our case, the task-specific layers consist of a linear fully
+
+
+
+
+                                                                                          en
+
+
+
+
+                                                                                                                                                   p
+                                                                                            t
+
+
+
+
+                                                                                                                                                se
+                                                                                                Xaug      Memb      g         ZX,aug
+  connected layer and a softmax layer for binary classification.
+
+
+
+
+                                                                                                                                            e
+                                                                                                                                         rat
+• Initialize the modified network with the pre-trained weights.
+
+
+
+
+                                                                                                                                       pa
+                                                                                                                                       se
+                                                                                     Augment
+• Train the modified network until convergence.                                  Y              Xaug
+                                                                                                Y         Mƒemb     g         ZY,aug
+                                                                                                  ori       θ
+
+  Since the LM is pre-trained to gain semantic understanding        Fig. 3: The SimCLR algorithm pre-trains representations (e.g., zx,ori ,
+capability, it is expected that the fine-tuning approach requires   zx,aug , and zy,aug ) by connecting similar data items (e.g., xori and
+fewer labels than training the model entirely from scratch.         xaug ) and separating distinct items (e.g., xaug and yaug ).
+C. Overview of Sudowoodo
+   The pre-trained LM approach works reasonably well, but it        learned representations, the blocking stage tends to produce a
+is sub-optimal in the DI&P tasks supported by Sudowoodo.            significantly smaller candidate set with high recall that leads
+The main reason is that the pre-training tasks do not train         to acceleration of the matching stage.
+the LM to explicitly capture the similarity between data
+                                                                                      III. C ONTRASTIVE L EARNING
+items. For the embedding model (i.e., blocker), without further
+fine-tuning [32], [16], [22], the LM representations for two          We overview contrastive learning in Section III-A and
+closely related data items may not be sufficiently close to         explain why directly applying the SimCLR algorithm is not
+support effective similarity search. The fine-tuning process        sufficient for Sudowoodo’s matching problem settings. We
+of concatenating input data items also does not model the           propose two novel techniques to address the issue: (1) a
+“differences” between data items potentially leading to lower       customized fine-tuning approach and (2) pseudo-labeling in
+matching accuracy or a higher label requirement.                    Section III-B and III-C respectively.
+   To address this challenge, Sudowoodo utilizes the con-
+                                                                    A. Representation learning with SimCLR
+trastive learning [23] technique. Unlike LM pre-training, con-
+trastive learning explicitly captures relatedness between data         Contrastive learning is a self-supervision approach that
+items. The pre-training objective is designed to enforce vector     learns data representations where similar data items are close
+representations of similar data items to be close and different     while different ones are far apart. In Sudowoodo, we choose
+items to be far apart. We will introduce the contrastive learning   SimCLR [23], which has shown effectiveness in learning vi-
+algorithm in Section III and its optimizations in Section IV.       sual representations and NLP tasks [33], as the base algorithm.
+   The lower part of Figure 2 illustrates the overall framework     At a high level, SimCLR pre-trains a representation model
+of Sudowoodo in the EM application. Sudowoodo starts with           by simultaneously (1) minimizing distance between pairs of
+a pre-training phase 1 with contrastive learning. During pre-       same/similar data items and (2) maximizing distance between
+training, Sudowoodo continuously updates a pre-trained LM           pairs of distinct items as Figure 3 illustrates.
+using positive/negative pairs of data items created by data            To achieve this goal without labels, for objective (1), we
+transformation and negative sampling methods. This process          utilize data augmentation operators to generate variants (i.e.,
+produces an embedding model more suitable to be used in step        multiple views) of the same data item. These operators are
+ 2 . For blocking, we apply the embedding model to vectorize        task-specific data transformations that preserve the semantics
+each data item and use high-dimensional similarity search           of the input data item. For example, in EM, such transforma-
+technique to filter out the k nearest items for every input as      tions can be permuting the attribute order or replacing a token
+the candidate set.                                                  with its synonym.
+   To further reduce the label requirement of fine-tuning,             Minimizing objective (1) only can result in a trivial solu-
+in step 3 , Sudowoodo applies pseudo labeling techniques            tion where all representations collapse into a single vector.
+(Section III-C) to automatically generate probabilistic training    SimCLR leverages negative sampling to address this issue
+examples. These examples are combined with the manually             in objective (2). The default negative sampling method uses
+labeled ones to form the training set for the fine-tuning step      uniformly sampled pairs as negative pairs. This is based on
+ 4 . For fine-tuning, Sudowoodo features a new task-specific        the observation that two randomly sampled items are likely to
+layer that captures the difference between data representations     be distinct in a large corpus.
+beyond simple concatenation.                                           We outline the pseudo code of SimCLR in Algorithm 1.
+Discussion about scalability. The design of the Sudowoodo           The algorithm consists of four major steps:
+pipeline is optimized towards delivering high-quality matching      • Data augmentation (DA, Line 7). This module contains a
+results. In practice, one might train and deploy the models            set of DA operators that generate semantically equivalent
+in different manners to achieve a good balance between                 distorted views (Bori and Baug ) of the same data item.
+quality and scalability, which is beyond the scope of this          • The embedding model Memb (·) is an encoder for extract-
+work. However, we notice that by utilizing Sudowoodo’s                 ing representation vectors from data items (Line 1). In
+                                                                                                                                 Linear layer
+ Algorithm 1: SimCLR pre-training                                                      X      Memb    ZX
+   Input: A dataset D of serialized data items
+   Variables : Number of training epochs n epoch;                           (X, Y)     Y      Memb    ZY     Cat ( ZXY, |ZX - ZY| )             Prediction
+                   Data augmentation operator op; Learning rate η          Data item
+   Output: An embedding model Memb                                           pairs
+                                                                                       XY     Memb    ZXY
+   /* encoder and projector                                    */
+ 1 Initialize Memb using a pre-trained LM;                                      Fig. 4: Fine-tuning for pairwise matching in Sudowoodo.
+ 2 Initialize g randomly;
+ 3 M ← g ◦ Memb ;              // appending g after Memb                  downstream tasks of DI&P need to handle pairs of data items
+ 4 for ep = 1 to n epoch do
+ 5      Randomly split D into mini-batches {B1 , . . . Bn };
+                                                                          as input. Without special treatment, the default fine-tuning
+ 6      for B ∈ {B1 , . . . Bn } do                                       option cannot make full use of the rich semantics captured
+             /* augment and encode every item */                          during pre-training. Next, we introduce two novel techniques
+ 7           Bori , Baug ← augment(B, op);                                to address this challenge.
+ 8           Zori , Zaug ← M (Bori ), M (Baug );
+             /* Equation (1) and (2)                           */         B. Fine-tuning in Sudowoodo
+ 9           L ← Lcontrast (Zori , Zaug );
+                                                                             After pre-training, the embedding model captures similarity
+             /* Back-prop to update Memb and g */
+10           M ← back-propagate(M, η, ∂L/∂M );                            among data items. For pairwise matching, the default option
+                                                                          of LM fine-tuning is to first concatenate the input pair of seri-
+11   return Memb , discard g;                                             alized data items and then encode the concatenated sequence
+                                                                          using Memb . This is not ideal because Memb is pre-trained to
+                                                                          encode single items instead of concatenated pairs. On the other
+  Sudowoodo, we design the encoder to be a Transformer-                   hand, encoding the two data items separately can miss cross
+  based pre-trained LM such as BERT and its variants. We                  entity information (e.g., the difference between two product
+  note that SimCLR uses the same encoder for both the                     ID spans), which can be captured by the LM’s self-attention
+  original and augmented data items.                                      mechanism applied to the concatenated pairs.
+• A small projection head g(·) (Line 2). The projector maps                  In Sudowoodo, we extend the default fine-tuning with an
+  representations to the space where the contrastive loss is              extra step for capturing similarity/difference between the input
+  applied. We use a linear layer as the projection head while             pairs. We illustrate the fine-tuning model architecture in Figure
+  vision tasks use a more complicated design [23]. Both the               4. Specifically, given a pair (x, y) of serialized data items,
+  encoder and projector are trainable and updated during the              we applied the pre-trained representation model Memb on x,
+  learning process (Line 10).                                             y individually and on the concatenation xy = concat(x, y).
+• A contrastive loss function (Line 9). See details below.                Let Zx , Zy and Zxy be the d-dimensional representations
+  The contrastive loss function works as follows. Let N be the            Memb (x), Memb (y), and Memb (xy). The task-specific layers
+batch size and Z = {zi }1≤i≤2N be the concatenation of the                of Sudowoodo consist of a linear layer Lineardiff of input
+two encoded views Zori and Zaug . Here zi is the i-th element             dimension 2d and a softmax function that predicts whether
+of Zori for i ≤ N and the (i − N )-th element of Zaug for                 the pair matches or not (0/1). The pairwise matching model
+i > N . We first define a single-pair loss `(i, j) for an element         Mpm is defined as
+pair (zi , zj ) to be
+                                                                             Mpm (x, y) = softmax (Lineardiff (Zxy ⊕ |Zx − Zy |))                       (3)
+                             exp (sim (z i , z j ) /τ )
+      `(i, j) = − log P2N                                       (1)
+                                                                          where ⊕ denotes vector concatenation. Computing the vector
+                         k=1 1[k6=i] exp (sim (z i , z k ) /τ )
+                                                                          subtraction and absolute values is done element-wise.
+where sim is a similarity function (e.g., cosine) and τ is a
+temperature hyper-parameter in the range (0, 1]. The single-              C. Pseudo labeling
+pair loss is applied to every pair of (zi , zj ) that are the                In addition to fine-tuning, Sudowoodo also utilizes a pseudo
+same views, such as (z1 , zN +1 ). By minimizing this loss, we            labeling step to extract similarity-based knowledge from the
+maximize the similarity term sim (z i , z j ) in the numerator            learned data item to further boost the performance of pairwise
+and minimize zi ’s similarity values with other elements in the           matching problems. This is realized by automatically generat-
+denominator. We can then obtain the contrastive loss L by                 ing probabilistic labels to augment the manually labeled set. It
+averaging all matching pairs:                                             works for pairwise matching tasks that are similarly-based, for
+                           N                                              which the embedding model Memb provides a reliable resource
+                        1 X
+         Lcontrast =        [`(k, k + N ) + `(k + N, k)].           (2)   for testing whether a pair of data items are similar or not.
+                       2N                                                    At a high level, for every unlabeled pair (x, y) in the
+                          k=1
+  However, directly applying contrastive learning algorithms              candidate set, Sudowoodo measures the confidence of whether
+as described above to the pairwise matching problem settings              x and y matches by the cosine similarity between their
+of DI&P discussed in this paper might result in sub-optimal               representations Memb (x) and Memb (y). We assign the pair the
+performance. The main reason is that after pre-training, the              positive label if the cosine similarity cos(Memb (x), Memb (y))
+model captures representations of single data items, while the            is above a positive threshold θ+ and the negative label if their
+                                                                                  TABLE I: DA operators in Sudowoodo for EM.
+similarity is below a negative threshold θ− . The choices for
+hyper-parameters θ+ and θ− are crucial as they determine the         Operators             Details
+quality and size of the pseudo labels. For example, a more           token del             Sample and delete a token
+relaxed combination of (θ+ , θ− ) can result in a training set of    token repl            Sample a token and replace it with a synonym
+larger size but more noise in the labels.                            token swap            Sample two tokens and swap them
+   Yet another important factor to consider is balancing the         token insert          Sample a token and insert to its right a synonym
+                                                                     span del              Sample and delete a span of tokens
+ratio between positive and negative labels. DI&P tasks such          span shuffle          Sample a span of tokens and shuffle their order
+as EM or data cleaning naturally have much more negative             col shuffle           Choose two attributes and swap their order
+labels (i.e., non-match pairs / clean cells) than positive ones.     col del               Choose an entity attribute and drop it entirely
+A training set with a high ratio of negative pairs can result
+in a matching model that is heavily biased towards predicting        75 97 88 16 65         75 97      0   16 65     75 97 88 16 65       75    0   0   16 65
+negative during fine-tuning.                                         39 92 78 75      8     39 92      0   75   8    0   0   0   0   0    39    0   0   75   8
+
+   In Sudowoodo, we take a semi-automatic approach to tune           82 82 58 25 80         82 82      0   25 80     82 82 58 25 80       82    0   0   25 80
+
+(θ+ , θ− ) as hyper-parameters. The user first needs to fix a        92 94   9    64 89     92 94      0   64 89     0   0   0   0   0    92    0   0   64 89
+                                                                      9   90 58   7   45     9    90   0   7    45   9   90 58   7   45   9     0   0   7    45
+positive ratio ρ from a small set {5%, 10%, . . . }. This ratio
+                                                                      Original token
+can also be estimated using a few uniformly sampled labels.          representations
+                                                                                                 Token cutoff        Feature cutoff            Span cutoff
+Let C be the candidate set and C + / C − be the subset of C
+                                                                    Fig. 5: Three cutoff DA operators. The cutoff operators modify
+above θ+ or below θ− respectively. By fixing ρ, we would            rows/columns of the input token embedding matrices directly.
+like to keep |C + |/(|C + | + |C − |) = ρ and only search for θ+
+(or θ− ). We then take a hill-climbing heuristics [34] to find a       Based on this intuition, we design the DA operators in
+locally optimal θ+ using a fixed number of fine-tuning trials.      Sudowoodo by combining a base set of task-specific operators
+                                                                    with additional perturbation using the cutoff operator [25].
+            IV. P RE - TRAINING OPTIMIZATIONS                       Following previous works [10], [36], we support the set
+   By the design of the contrastive learning framework, the         of DA transformation operators listed in Table I for EM.
+quality of the representations depends on the quality of (1)        The supported operators include token-based, span-based, and
+data augmentation (DA) operators for generating positive pairs      attribute-based transformations. In this work, we apply a single
+and (2) negative sampling for generating distinctive pairs. For     base DA operator at a time. We note that one might also apply
+(1), we propose a task-specific DA method with cutoff [25]          a learning-based DA such as Rotom [36] to automatically
+which perturbs the input token embeddings of the LM directly        select and combine multiple DA operators, which we leave
+to generate augmentations with more diversity. For (2), we          as future work.
+propose a clustering-based sampling technique that samples             Sudowoodo then combines the base transformations with a
+negative pairs from the same cluster. We expect the negative        cutoff operator. The cutoff operators directly modify the input
+samples to become “harder” to distinguish thus the represen-        token embeddings to the representation model. We consider 3
+tation model is forced to learn more meaningful features.           cutoff operators: token-cutoff, feature-cutoff, and span-cutoff.
+                                                                    As Figure 5 illustrates, given an input serialized data item,
+   In Sudowoodo, we also improve the pre-trained model by
+                                                                    after converted to a sequence of token embeddings (each
+combining contrastive learning with Barlow Twins [26], a
+                                                                    column is the embedding of an input token), these 3 operators
+recently proposed self-supervised learning technique based on
+                                                                    uniformly sample a token index, a set of feature indices, or a
+feature redundancy regularization. Without relying on nega-
+                                                                    span of token indices and set the corresponding dimensions in
+tive sampling, redundancy regularization enforces the learned
+                                                                    the embedding matrix to zeros.
+features in the representation space to be independent of each
+                                                                       Sudowoodo performs the cutoff operators batch-wise, i.e.,
+other so that it avoids having multiple features capturing the
+                                                                    the same token/feature/span-cutoff is applied to all data items
+same entity information.
+                                                                    in the same batch. This allows the cutoff to gain additional ef-
+A. Data augmentation (DA) with cutoff                               fects that at each training step, the Transformer-based encoder
+                                                                    uses only partial information to make the matching prediction.
+   The original goal of DA is to generate additional training       It prevents the encoder to “overfit” certain features or parts of
+examples from existing ones. DA operators are typically data        the input content. A similar design idea is used in the popular
+transformations that preserve the semantic meaning of an input      dropout mechanism [37] for training deep neural networks.
+data item. In computer vision, these transformations can be
+rotation, flipping, or cropping of an image. DA has also been       B. Clustering-based negative sampling
+applied to learning-based DI&P tasks (see [35] for a survey).          As mentioned in Section III, the default sampling method
+In contrastive learning, DA has a slightly different goal of        uses pairs of uniformly sampled data items as negative exam-
+generating pairs of data items that are similar to each other.      ples. This method can be insufficient because it can be quite
+It is, therefore, less of an issue of getting corrupted labels      easy to differentiate such pairs, e.g., by checking if the data
+(e.g., identical data items becoming distinct) as long as the       items contain overlapping tokens, without capturing the more
+transformation preserves a certain level of data similarity.        important feature such as product ID’s.
+ Algorithm 2: Clustering-based negative sampling                                           Encoder Projector
+                                                                                                                                Empirical                 Target
+                                                                                                                               cross-corr.              cross-corr.
+   Input: A dataset D of serialized data items                                      Xori    Memb        g         Zori
+                                                                                                                                     C                      𝘐
+   Variables : Number of clusters k; Batch size N
+   Output: A set of mini-batches {B1 , B2 , . . . Bd|D|/N e }                                                                                 LBT
+   /* Generate TF-IDF features                                */        X
+
+
+
+
+                                                                            Au
+ 1 F ← TF-IDF-Featurize(D);
+
+
+
+
+                                                                             gm
+                                                                                ent
+   /* Clustering and shuffling. Cache the
+       results for future epochs                              */                    Xaug    Memb        g         Zaug
+ 2 Clusters ← k-means(D, F, k);
+ 3 Clusters ← shuffle(Clusters);                                       Fig. 6: Redundancy regularization with Barlow Twins (BT). The
+ 4 Batches ← ∅;                                                        learning goal of BT is to learn orthogonal representation features
+ 5 for C ∈ Clusters do                                                 such that the cross-correlation matrix is close to an identity matrix.
+ 6     C ← shuffle(C);
+ 7     for x ∈ C do
+           /* Add to the last batch                           */       and Xaug of the same batch X of data items. BT applies the
+ 8         BLast ← BLast ∪ {x};                                        encoder Memb and projector g to obtain vector representations
+ 9         if |BLast | = N then                                        Zori and Zaug (i.e., Line 8 of Algorithm 1).
+10              Batches ← Batches ∪ {BLast };                             Next, the BT algorithm computes the cross-correlation
+11              BLast ← ∅;
+                                                                       matrix between Zori and Zaug . Intuitively, the cross-correlation
+12   return shuffle(Batches);
+                                                                       matrix captures the cosine similarity between all pairs of
+                                                                       features instead of data items as in SimCLR. Here, on a batch
+                                                                       of data representations of size N , a feature is represented by a
+   To address this challenge, Sudowoodo generates more effec-          N -dimensional vector consisting of the feature’s values within
+tive negative examples by sampling pairs of data items that are        the batch. Formally, for a d-dimensional representation space,
+lexically similar. By doing so, we can train the representation        the cross-correlation matrix is a d-by-d matrix where each
+model “harder” and force it to capture the semantic meaning            element is defined as        PN ori aug
+of data items beyond lexicons. We use the standard TF-IDF                                              b=1 zb,i zb,j
+                                                                                 Cij := r                2 rP               2      (4)
+(Term frequency - Inverse document frequency) method to                                     PN    
+                                                                                                     ori           N
+                                                                                                                      
+                                                                                                                         aug
+                                                                                              b=1 zb,i     ·       b=1 zb,j
+obtain a sparse vector representation for each data item. We
+then use the cosine similarity of the sparse vectors to measure        for dimension i and j in the representation space. Here an
+the lexical similarity between each pair.                                          ori     aug
+                                                                       element zb,i    or zb,i refers to the i-th dimension value of
+   The process for generating similar pairs needs to be efficient      the b-th row in the batch Zori and Zaug respectively. By
+since the input unlabeled corpus can be quite large and we             this definition, the element Cij captures the cosine similarity
+need to repeatedly sample training batches for every training          between feature i and j.
+epoch. To this end, we choose the k-means algorithm which                 In order for the representations to be effective, we would
+has running time linear to the dataset size |D| and the number         like the same feature to be strongly correlated to itself in the
+of clusters k. We add additional shuffling steps among and             two different views so the diagonal values Cii should be as
+within the clusters to generate batches with more diversity.           close to 1 as possible. On the other hand, different features
+The negative sampling procedure is outlined in Algorithm 2             should be orthogonal to each other thus the off-diagonal values
+(replacing Line 5 of Algorithm 1).                                     Cij for i 6= j should be close to 0. To sum up, to learn effective
+C. Redundancy regularization                                           representations, the cross-correlation matrix should be close to
+                                                                       the d-dimensional identity matrix I. The loss function of BT
+   Redundancy regularization is a recently proposed technique          is then defined as:
+for self-supervised representation learning. Unlike contrastive
+                                                                                            d                                        d X
+learning, redundancy regularization does not rely on negative                               X                     2
+                                                                                                                                     X
+                                                                                                                                                 2
+                                                                                 LBT :=            (1 − Cii )            +       λ              Cij              (5)
+sampling to avoid the potential issue of collapsing into a trivial
+                                                                                            i=1                                      i=1 j6=i
+solution. To achieve the same effect, it aims at learning data                              |         {z          }              |       {z         }
+                                                                                                invariance term
+representations where features are orthogonal to each other.                                                                 redundancy reduction term
+By doing so, the learned features can capture different aspects        where λ is a hyper-parameter balancing the weights of terms.
+of the data items to provide high-quality representations for             To integrate BT into the pre-training process, we can
+measuring similarity. Representations are also unlikely to             combine the contrastive loss (Equation 2) with LBT linearly.
+collapse into trivial solutions if they are different in any aspects   Formally, the combined loss function is
+captured by the orthogonal features.
+   Barlow Twins (BT) is the representative method that lever-                      LSudowoodo := (1 − α)LContrast + αLBT          (6)
+ages redundancy regularization. The pre-training algorithm of          where α is the hyper-parameter controlling the weights of two
+BT has an identical structure with the SimCLR algorithm as             loss functions. For the pre-training algorithm, we only need
+Figure 6 illustrates. Similar to SimCLR, the BT algorithm              to replace Line 9 of Algorithm 1 with Equation 6 to compute
+first applies DA operators to generate two different views Xori        the combined loss LSudowoodo .
+               V. E XTENSION TO M ORE TASKS                               from the set cand(ri ). The label is binary (1 or 0) indicating
+   We have introduced how to support different sub-tasks in               whether the correction is right or not. For data labeling, we
+Entity Matching with Sudowoodo in the previous sections. In               do not apply the pseudo labeling step since the task is not
+this section, we generalize Sudowoodo to more DI&P tasks,                 similarity-based. Sudowoodo then fine-tunes the embedding
+namely data cleaning and column type detection.                           model Memb into the pairwise matching model Mpm using
+                                                                          the same method introduced in Section III-B.
+A. Data cleaning                                                             To finalize the correction results, for each cell ri , we find
+    Data cleaning refers to the process of detecting and correct-         the correction ric that maximizes the 1-probability as the model
+ing corrupt, inconsistent, or missing data records from dirty             Mpm predicts, i.e., ri0 = arg maxric ∈cand(ri ) Mpm (ri , ric )1 . The
+data sources such as spreadsheets or relational tables. It is an          cell is considered clean if ri = ri0 or Mpm (ri , ri0 ) = 0.
+important data preparation task for improving data quality for            Otherwise, we output ri0 as the correction for ri .
+downstream applications [38], [39]. A data cleaning pipeline              B. Semantic type detection
+typically consists of two stages: error detection (ED) [11], [14]            Given a table with several columns, the semantic type detec-
+and error correction (EC) [13]. While many existing works                 tion task considers assigning semantic types, such as “city”,
+focus on optimizing only one stage at a time, Sudowoodo                   “age”, and “population”, to each column [40], [41], [24],
+provides a holistic solution for generating data corrections              [42]. Existing learning-based methods considers the multi-
+directly from the potentially contaminated data.                          class classification setting where the classifier assigns a single
+    We consider the following problem setting. Given an input             semantic type to each column [24], [15], and this formation is
+dirty relational table T of n rows with m attributes, for each            called as column type detection. It suffers from the challenge
+row r ∈ T and each cell value ri ∈ r, generate the correction             that domain experts need to conduct a challenging labeling
+ri0 for ri (if dirty) given (r, T ) as the context.                       task of choosing labels from a large candidate set. For exam-
+    As Section II mentions, to apply Sudowoodo to the data                ple, in a recent semantic type detection method Sato [15], there
+cleaning problem, we first need a module that generates                   are in total 78 possible types which can make the labeling task
+candidate corrections for each record. Sudowoodo follows                  quite difficult.
+the setting of Baran [13] which uses multiple external EC                    In Sudowoodo, we take a different approach in the form
+tools to generate the candidate corrections. These tools cover            of column matching to solve the semantic type detection task.
+a wide variety of error types including missing value, typo,              Sudowoodo finds pairs of columns that have the same semantic
+formatting issue, and violated attribute dependency (see Table            type from a large collection of tables (e.g., the WebTable
+III). Formally, for each cell value ri , the EC tools generate            corpora [40]). These identified pairs can form clusters of same-
+a candidate correction set cand(ri ). We note that Baran is               type columns for which domain experts can easily assign the
+a feature-based active learning method while Sudowoodo is                 type by inspecting a few elements. This problem definition
+a deep learning approach based on contrastive learning and                is closely related to the task of detecting pairs of related
+language models.                                                          table columns [41] and domain discovery of table values [43].
+    To apply Sudowoodo in the data cleaning tasks, we first               Unlike existing methods [42], [24], Sudowoodo performs
+pre-train a representation model Memb with all cells and their            column matching thus it does not depend on pre-defined
+candidate corrections as input. We consider two serialization             semantic types. Sudowoodo is also self-supervised requiring
+schemes: contextual and context-free as in [36]. The context-             significantly less labeling effort.
+free scheme serializes a cell ri as “[COL] attri [VAL] ri ”                  We can adapt Sudowoodo to this task as follows. Here,
+where attri is the name of the i-th attribute. The contextual             each data item corresponds to a table column which can be
+scheme serializes an entire row r into                                    serialized by concatenating the column values, for example:
+        [COL] attr1 [VAL] r1 . . . [COL] attrm [VAL] rm                            [VAL] New York [VAL] California [VAL] Florida
+and replaces ri with a corrected value in cand(ri ) when                  similarly to EM where “[VAL]” indicates the start of a new
+encoding a candidate correction. Similar to EM, all optimiza-             column value. Note that to illustrate the effectiveness of
+tions (data augmentation, negative sampling, and redundancy               Sudowoodo, we choose the bare-bone serialization method
+regularization) for pre-training introduced in Section IV can             that does not take meta-information such as column names,
+be applied to this step.                                                  adjacent columns, or table descriptions as input. The meta-
+   A “blocking” phase serves as an optional step for further              information can be integrated into this process by modifying
+refining the candidate sets. This is usually not needed if the            the serialization scheme, for example, by adding the column
+candidate sets are sufficiently small, but we note that there are         name to the left of the sequence.
+cases where the refinement step is necessary. For example, the               We also need to adjust the DA operators before applying the
+correction generator may choose to replace a misspelled token             pre-training algorithm of Sudowoodo here. The attribute-level
+with words from a large vocabulary or may fill a missing value            operators no longer apply. In addition to the remaining token
+using a large domain (e.g., all possible city names).                     and span-level operators, we introduce a cell-level operator
+   Next, the domain experts label a few pairs of cell values              that shuffles the order of the column values. We can apply the
+with candidate corrections, i.e., (ri , ric ) where ric is a correction   rest of components in Sudowoodo without modification.
+               TABLE II: Statistics of EM datasets.                  TABLE III: Statistics of data cleaning datasets. The error types are
+                                                                     missing value (MV), typo (T), formatting issue (FI), and violated
+        Datasets         TableA TableB Train+Valid Test     %pos     attribute dependency (VAD) [13]. *Note that the tax dataset is
+   Abt-Buy (AB)          1,081 1,092        7,659     1,916 10.7%    sampled from the original dataset of 200k rows.
+Amazon-Google (AG)       1,363 3,226        9,167     2,293 10.2%
+                                                                     Datasets     size     %error    Error Types    Coverage #candidates
+ DBLP-ACM (DA)           2,616 2,294        9,890     2,473 18.0%
+ DBLP-Scholar (DS)       2,616 64,263      22,965     5,742 18.6%     beers 2,410 × 11 16% MV, FI, VAD                94.9%        63.4
+Walmart-Amazon (WA)      2,554 22,074       8,193     2,049 9.4%     hospital 1,000 × 20 3%   T, VAD                  89.5%        68.3
+                                                                     rayyan 1,000 × 11 9% MV, T, FI, VAD              51.4%       215.6
+                                                                      tax* 5,000 × 15 4%    T, FI, VAD                92.7%      1,442.3
+   Finally, Sudowoodo outputs clusters of table columns
+that are inter-connected as the pairwise matching model
+Mpm predicts. By adjusting the column clustering algorithm,           1) Baseline methods: We compare Sudowoodo with SOTA
+Sudowoodo can generate clusters of different granularity levels      EM methods DeepMatcher and Ditto and also 3 specialized
+and identify semantic types that are not previously defined in       methods for semi-supervised or unsupervised EM:
+the multi-class classification setting.                              DeepMatcher [9] is a hybrid deep learning method based
+                                                                     on Recurrent Neural Network (RNN) and the attention mech-
+                      VI. E XPERIMENTS                               anism. We report the scores from the original paper.
+   We evaluate the performance of Sudowoodo on real-world            Ditto [10] is the SOTA matching solution based on pre-
+datasets of entity matching (EM) and data cleaning. Specif-          trained LMs. Ditto has a series of optimizations including data
+ically, for EM, we evaluate the performance of both the              augmentation (DA). We choose RoBERTa [45] as the base LM
+blocking and matching stages. For data cleaning, we combine          for Ditto which was shown to achieve the best performance.
+the error detection and correction stages and evaluate the
+                                                                     Rotom [36] is a semi-supervised approach that leverages
+quality of the final corrections. We also conduct a case study
+                                                                     meta-learning to combine augmentations from multiple DA
+of column semantic type discovery on the VizNet dataset. Due
+                                                                     operators. Rotom was shown to achieve the SOTA results on
+to space limitation, we provide more results on running time,
+                                                                     EM in the low-resourced setting.
+parameter sensitivity, data profiling, and error analysis in the
+appendix of the technical report [44].                               ZeroER [46] is an unsupervised EM solution based on
+                                                                     Gaussian Mixture Models (GMM) for learning match/unmatch
+A. Experiment settings                                               distributions.
+   For EM, we use 5 datasets provided by DeepMatcher [9]             Auto-FuzzyJoin [47] is an unsupervised approach that au-
+which are widely used in previous studies. These datasets are        tomatically builds fuzzy join programs. This method relies on
+for training and evaluating EM models for various domains            the assumption that either Table A or B is a reference table
+including products, publications, and businesses. Each dataset       with no or few duplicates.
+consists of two entity tables A and B to be matched. Blocking           For the blocking stage of EM, we compare Sudowoodo with
+methods take these 2 tables as input and generate candidates         DL-Block [22], a recently proposed deep learning framework
+of matched pairs. For matching, each dataset provides sets           achieving state-of-the-art (SOTA) results on blocking. DL-
+of labeled entity pairs where each pair has a binary label           Block follows DeepMatcher and leverages a variety of deep
+indicating whether it is a match / non-match. The goal is to         learning techniques including self-supervised learning.
+decide whether each pair represents the same real-world ob-             For data cleaning, we compare Sudowoodo with the EC
+ject, e.g. publication or product. The original datasets are split   method Baran [13]. Baran leverages active learning to learn
+into training, validation, and test sets at a 3:1:1 ratio. Since     an ensemble model of multiple external EC methods. The
+Sudowoodo targets application scenarios with insufficient label      original setting of Baran assumes a perfect ED output or uses
+examples, we consider the settings of semi-supervised and            Raha [11] as the separate ED stage.
+unsupervised EM where Sudowoodo only uses 500 or 0                       For column matching, we consider two SOTA baseline
+labels from the training and validation set. Table II shows the      methods Sherlock [24] and Sato [15]. Both methods use
+statistics of the datasets.                                          ML/DL such as word2vec and LDA to represent columns as
+   For data cleaning, we use 4 benchmark datasets provided           dense vectors.
+by previous studies [13], [11]. Each dataset consists of a dirty        For all the above baseline methods, we use the source code
+spreadsheet and the goal is to generate a correction for each        from the original code repositories to produce the results.
+erroneous cells (Error Correction, EC). A related task is to            2) Environment and hyper-parameters: We implemented
+identify cells that contain errors, called Error Detection (ED).     Sudowoodo using PyTorch [48] and Huggingface [49]. Unless
+Following the settings of Baran, Sudowoodo uses the same             otherwise specified, we use the RoBERTa-base model [45] as
+external EC modules for generating candidate corrections for         the pre-trained LM and AdamW as the optimizer for all the
+each clean/dirty cell. Sudowoodo then utilizes the methods           experiments. We fix the projector dimension to 768 and the
+introduced in Section V-A to obtain the pairwise model for           pre-training related hyper-parameters (λ, τ ) to (3.9e-3, 0.07).
+matching cells with their candidate corrections. The details of      We pre-trained each model using 3 epochs and fine-tuned it for
+datasets are shown in Table III.                                     50 epochs. We fix the size of the pre-training corpus to 10,000
+                                                                                        TABLE V: F1 scores for semi-supervised matching (EM).
+by up or down-sampling the set of all data items. We set the
+                                                                                        Sudowoodo uses 500 uniformly sampled pairs from train+valid.
+batch size to 64 and the learning rate to 5e-5. The matching
+                                                                                                                      AB        AG      DA       DS      WA      average
+and data cleaning tasks use the F1 score as the main evaluation
+metric. We list the hyper-parameters related to Sudowoodo’s                                 DeepMatcher (full)        62.8      69.3    98.4    94.7    67.6      78.6
+                                                                                                Ditto (500)           70.1      44.7    95.9    89.4    49.4      69.9
+optimizations in Table IV. For each run of the experiment,                                      Ditto (750)           79.4      56.3    96.3    90.4    65.7      77.6
+we select the epoch with the highest F1 on the validation set                                  Rotom (500)            69.7      54.0    95.9    91.9    50.1      72.3
+                                                                                               Rotom (750)            80.1      57.8    95.7    90.3    68.5      78.5
+and report results on the test set. All experiments are run on a                                 SimCLR               65.7      43.7    96.0    89.0    41.1      67.1
+server machine with a configuration similar to a p4d.24xlarge                            Sudowoodo (-cut,-RR,-cls)    75.8      56.8    95.0    90.6    65.6      76.7
+                                                                                          Sudowoodo (-cut,-RR)        81.0      58.6    95.1    91.1    62.8      77.7
+AWS EC2 machine with 8 A100 GPUs.                                                            Sudowoodo (-cut)         81.7      58.8    95.3    91.3    62.8      78.0
+                                                                                             Sudowoodo (-PL)          73.9      41.8    96.0    90.2    40.6      68.5
+TABLE IV: Hyper-parameters of Sudowoodo and their choices. We                               Sudowoodo (-RR)           79.6      59.1    95.3    91.1    64.3      77.9
+underlined the best combination found via grid search.                                       Sudowoodo (-cls)         74.8      55.0    95.0    90.6    65.5      76.2
+
+ Hyper-Parameter                   Meaning                            Range                   Sudowoodo                81.1      59.3   95.2     89.9    66.1      78.3
+                                                                                           ∆1 (vs. Rotom, 500)       (+11.4)    (+5.3) (-0.7)   (-2.0) (+16.0)    (+6.0)
+    cutoff ratio       %tokens to apply the cutoff DA        [0.01, 0.03, 0.05, 0.08]       ∆2 (vs. SimCLR)          (+15.4)   (+15.6) (-0.8)   (+0.9) (+25.0)   (+11.2)
+   num clusters     Number of clusters for neg. sampling        [30, 60, 90, 120]
+     alpha bt       Weight of the redundancy regularizer {0.1, 0.01, 1e-3, 1e-4}
+     multiplier    Size of the training set w. pseudo labels     [2, 4, 6, 8, 10]            TABLE VI: F1 scores for unsupervised matching (EM).
+                                                                                                                        AB       AG     DA       DS     WA       average
+B. Main results for Entity Matching                                                             ZeroER                  52.0    48.0    96.0    86.0    51.0      66.6
+   For semi-supervised learning, we set the label budget to 500                              Auto-FuzzyJoin             61.3    24.3    91.6    88.5    61.3      65.4
+for Sudowoodo. We use the same 500 labels for validation                                 Sudowoodo (-cut,-RR,-cls)      75.2    53.5    90.2    85.0    63.3      73.4
+for further label saving. For the baselines Ditto and Rotom,                                  Sudowoodo                 74.8    59.1    91.6    87.1    61.2      74.3
+we allow for 250 more training instances (in total 750) and
+compare the results with Sudowoodo with 500 labels to show                              knowledge of the positive label ratio which is available as
+the label efficiency of Sudowoodo. We fix the DA operator                               a dataset statistics. Sudowoodo requires no more supervision
+to be token del with span cutoff. For pseudo-labeling, we                               beyond it. The results for ZeroER and Auto-FuzzyJoin are
+tuned the positive/negative thresholds (θ+ , θ− ) and found that                        numbers either taken from the original papers or obtained by
+adding 7x extra labels (i.e., multiplier=8) works the best with                         running the open-sourced code, whichever is higher.
+the clustering optimization. We fix the number of fine-tuning                              Compared to the two SOTA methods, Sudowoodo outper-
+steps unchanged when adding the extra labels.                                           forms ZeroER by up to 22.8% (or 7.7% on average) and
+   We also conduct an ablation analysis to show the effective-                          Auto-FuzzyJoin by up to 34.8% (or 8.9% on average) F1
+ness of each optimization. We remove each of the following                              score respectively. The average performance of the unsu-
+optimizations at a time to test their overall effectiveness:                            pervised Sudowoodo is only 4% lower than that with 500
+• PL: the pseudo labeling technique (Section III-C);                                    labels. Sudowoodo’s optimizations are again beneficial as they
+• Cls: the clustering-based negative sampling (Section IV-B);                           improve the base performance by 0.9% on average. The main
+• Cut: the cutoff operator for DA (Section IV-A);                                       source of the performance gain is again from the high-quality
+• RR: the redundancy regularization technique (Section IV-C).                           pseudo labels which are only slightly worse (<6%) than the
+We denote each variant by “Sudowoodo (-X, -Y, . . . )” in-                              semi-supervised setting. These results further illustrate the
+dicating that optimizations X, Y, etc. are turned off. Note                             advantage of Sudowoodo in the low-resource scenarios.
+that SimCLR [23] is equivalent to Sudowoodo with all 4                                  EM Blocking. For blocking, Sudowoodo generates candi-
+optimizations turned off.                                                               date pairs by applying kNN search over the learned vector
+   Table V summarizes the results under the setting of semi-                            representations of the right entity table (Table B) for k = 1
+supervised learning. When using 500 labels only, Sudowoodo                              to 20. We find Sudowoodo achieves the best results using
+achieves the overall best results and has a performance gain                            the DistilBERT [50] LM and a projector size of 4,096. We
+over Rotom (500) by up to 16%. While Rotom is already                                   pre-train Sudowoodo for 5 epochs and use the last model
+a label-efficient solution, Sudowoodo can achieve comparable                            checkpoint to generate candidates for evaluation.
+F1 scores (78.3 vs. 78.5) by using 1/3 fewer labels (vs. Rotom                             We compare the quality of the candidate sets with the SOTA
+(750)). This F1 score is also close to DeepMatcher (full)                               learning-based blocking method DL-Block. Following [22],
+using 23x more labels.                                                                  we report the recall scores and the candidate set size ratio
+   Pseudo-labeling (PL) is the most effective optimization                              (CSSR) which equals the candidate set size divided by the
+among the 4 tested options as removing it causes near 10%                               total number of candidates (i.e., |TableA| × |TableB|). For
+performance degradation. The 3 other optimizations, Cls, Cut                            each dataset, we compute the recall score as the fraction of
+and, RR, are especially effective on the more challenging WA                            positive pairs from the training, validation, and test sets that
+dataset. All optimizations combined achieved up to 25% F1                               are retained by the candidate set.
+improvement on the WA dataset or 11.2% on average.                                         Figure 7 shows the Recall-CSSR curves and Table VII
+Unsupervised EM. Table VI shows results of unsupervised                                 shows the recalls and candidate set sizes of DL-Block and
+EM. Note that for pseudo labeling, Sudowoodo requires prior                             Sudowoodo. Here DL-Block’s numbers are taken from [22].
+                                Abt-Buy                      Amazon-Google                  DBLP-ACM                  DBLP-Scholar            Walmart-Amazon
+                   16                              10                             6                          6                         4
+                   12                               8
+        CSSR (%)
+                                                                                  4                          4                         3                             DL-Block
+                                                    6
+                    8                                                                                                                  2                             Sudowoodo
+                                                    4                             2                          2
+                    4                               2                                                                                  1
+                    0                               0                             0                          0                         0
+                        0.80 0.85 0.90 0.95             0.80 0.85 0.90 0.95           0.80 0.85 0.90 0.95        0.80 0.85 0.90 0.95       0.80 0.85 0.90 0.95
+                                                                                               Recall
+
+Fig. 7: Recall-CSSR (candidate set size ratio) curves of Sudowoodo vs. DL-Block. Compared to DL-Block, Sudowoodo produces candidates
+of better quality as it has both higher recall and lower CSSR (bottom right). The numbers for DL-Block are from Figure 6 of [22].
+
+
+In Table VII, we report Sudowoodo’s (recall, #cand) for the                                                We provide detailed ablation results of Sudowoodo on EC
+first k where Sudowoodo’s recall is higher than DL-Block.                                               in Appendix D of our technical report version[44].
+The results show that Sudowoodo can consistently achieve
+                                                                                                        TABLE VIII: Error correction (EC) F1 scores for data cleaning.
+the same recall level of DL-Block while having a significantly                                          Sudowoodo does not rely on a separate Error detection (ED) stage.
+smaller candidate set (up to 84.8% smaller, AB). By having
+a smaller candidate set, Sudowoodo reduces the difficulty                                                                              beers hospital rayyan        tax    average
+of the matching stage which can lead to further matching                                                       Raha + Baran    95.74             45.32     46.10   70.07   64.31
+performance improvement or saving of human efforts. These                                                   Perfect ED + Baran 90.43             90.48     63.51   80.73   81.29
+                                                                                                              RoBERTa-base     90.75             73.33     61.83   87.62   78.38
+results confirm Sudowoodo’s versatility in benefiting multiple
+                                                                                                                Sudowoodo      90.71             89.01     62.91   91.22   83.46
+sub-tasks of the EM application.
+   We provide ablation study, running time, data profiling and                                          D. Results for semantic type detection
+error analysis in Appedix A, B and E respectively in our                                                   We conduct a case study where Sudowoodo is applied to
+technical report version [44]                                                                           the column matching task on the VizNet dataset. Following the
+                                                                                                        setting in [15], we extracted more than 80k tables with 119k
+TABLE VII: Sudowoodo for blocking. We report the recall score (R)
+and the number of candidates pairs (#cand).                                                             columns from the dataset annotated with 78 semantic types.
+                                                                                                        We apply the column matching approach described in Section
+                             AB           AG                DA           DS                WA
+                         R    #cand   R    #cand        R    #cand   R    #cand        R    #cand       V-B. We use kNN blocking with k = 20 to extract pairs of
+  DL-Block 87.2 21,600 97.1 68,200 99.6 13,100 98.1 392,400 92.2 51,100                                 nearest columns as candidate matches. After blocking, we use
+ Sudowoodo 88.6 3,276 97.3 48,390 99.6 11,470 98.4 257,052 95.0 44,148                                  the ground truth labels from the original dataset to label 2k
+C. Results for data cleaning                                                                            uniformly sampled pairs for training where we labeled a pair to
+                                                                                                        be “match” if and only if they have the same original semantic
+   We evaluate Sudowoodo on data cleaning comparing it with
+                                                                                                        type. We split this dataset into the training/validation/test sets
+the SOTA EC solution Baran [13]. We run Sudowoodo with
+                                                                                                        according to the 2:1:1 ratio.
+all optimizations turned on except pseudo labeling. We use the
+                                                                                                            We compare the matching quality of Sudowoodo with those
+span shuffle DA operator with span cutoff for pre-training.
+                                                                                                        of the SOTA methods, Sherlock and Sato. Table X shows the
+We did not use blocking since the candidate correction sets
+                                                                                                        detailed results. Here, we use Sherlock and Sato to extract
+are small (see Table III). After pre-training, we fine-tuned the
+                                                                                                        features of the input pairs of columns for training pairwise
+representation model on 20 uniformly sampled rows (same
+                                                                                                        matching models of Logistic Regression (LR), SVM, Random
+amount of supervision for Baran using active learning). We
+                                                                                                        Forest (RF), and Gradient Boosting Tree (GBT). Among the 4
+evaluate the F1 score of Sudowoodo on the remaining rows
+                                                                                                        models, GBT achieves the best F1 on the validation set. The
+following the same setting of Baran.
+                                                                                                        results show that Sudowoodo outperforms both Sherlock and
+   Table VIII summarizes the results. Baran has two settings:
+                                                                                                        Sato with GBT classifiers by 4.5% and 3.7% respectively.
+Raha+Baran uses Raha [11] as the ED model run before
+                                                                                                            Using the learned column embedding and matching mod-
+Baran. The second setting (Perfect ED + Baran) assumes
+                                                                                                        els, Sudowoodo discovers over 5k column clusters (semantic
+an ED model that perfectly identifies all the dirty cells. We
+                                                                                                        types) from the table corpus. By inspecting the results, we
+also report a method RoBERTa-base which fine-tunes the LM
+                                                                                                        find that Sudowoodo can discover more fine-grained types that
+without Sudowoodo’s pre-training step.
+                                                                                                        are not present in the 78 ground truth types (Table IX). Note
+   Sudowoodo achieves the best overall results even out-                                                that Sudowoodo achieves this result by using only 1k column
+performing Baran with perfect ED by 2.1% on average.                                                    pair labels instead of more than 80k multi-class single-column
+Sudowoodo outperforms Raha+Baran by a large margin and                                                  labels required by Sato or Sherlock.
+in 3 out of 4 datasets by up to 44% F1 score (hospital). The re-                                           We provide more detailed experiments in the technical
+sults indicate that Sudowoodo’s strategy of formulating EC as                                           report version (see Appendix C) to compare different methods
+a matching problem is beneficial. The contrastive pre-training                                          in our technical report version[44].
+is also important because without this step, RoBERTa LM has
+a performance degradation of up to 15.6% (hospital) F1 score.                                                               VII. R ELATED W ORK
+These results show the potential of integrating Sudowoodo into                                          Data cleaning. Deep learning has recently achieved great
+a data cleaning pipeline in real-world scenarios.                                                       success in data cleaning and integration [51]. While traditional
+TABLE IX: Column clusters discovered by Sudowoodo. The shown values are the first elements of 5 randomly selected columns having the
+same type. The headers (name, club, . . . ) are the majority ground truth types from [24], [15]. Sudowoodo discovers fine-grained types (e.g.,
+central EU city) beyond the original set of 78 labels. We also provide our interpretations of such clusters/types (the term after the “→”).
+                                             state →        result →                 name →                                     city →               result →
+      name         club      language                                                                          weight
+                                             US State   ball game result           company name                             central EU city   baseball in-game event
+  Geerhart, Kyle   AMS    Afrikaans            TX            Win                Lone Pine Capital LLC      50 lbs or less      Marburg            single, left field
+  Hossfeld, Nick SDSM       Polski             NV          Win, 3-1         T. Rowe Price Associates, Inc.      38kg          Stollberg       pop fly out, center field
+   Dege, Henry GAKW        Spanish             LA           3-1 L              Trigran Investments, Inc.       40 lbs          Pratteln               strikeout
+ Carlisle, Brenden WSM English (built-in)      AZ           W 9-0               Icahn Associates Corp.      up to 25 lbs        Berlin          pitcher to first base
+ Tatlow, Jedidiah DCM      Turkish             NJ            Win                      Apple Inc.                5 lbs         Osnabruck                 walk
+
+              TABLE X: Results for column matching.
+                                                                                     Semantic type detection. Semantic type detection refers to
+                         Valid                           Test                        the task of assigning semantics-rich types to table columns
+                Precision Recall        F1     Precision Recall            F1        to enhance functionalities of data exploration systems such
+  Sherlock        81.49     82.23 81.86          85.50       82.34 83.89             as Microsoft Power BI [68] and Google Data Studio [69].
+    Sato          83.69     83.43 83.56          84.57       84.33 84.45             Previous methods include both ontology-based [40], [70], [71]
+ Sudowoodo        83.62     89.16 86.30          85.37       91.45 88.31             and learning-based methods [41], [72], [24], [15]. In particular,
+                                                                                     Sato [15] formulates semantic type detection as a multi-class
+approaches for data cleaning employ rule-based [52], [53],                           classification problem with 78 pre-defined types and achieves
+[54] or statistical [55] methods, machine learning is now                            the SOTA performance by leveraging conditional random field
+playing an increasingly more important role. ActiveClean [56]                        (CRF) and deep learning. Unlike Sato, Sudowoodo formulates
+employs active learning techniques for data cleaning. For                            the task as column matching and can detect fine-grained
+error detection, HoloDetect [55], [14] enriches the training                         semantic types beyond the pre-defined set of classes.
+data with task-specific data augmentation techniques under the                       Contrastive learning. Contrastive learning has been a popular
+setting of few-shot learning. Raha [11] improves the training                        and effective technique in self-supervised representation learn-
+process by leveraging advanced selection techniques for repre-                       ing for many applications. It is first applied in computer vision
+sentative values. HoloClean [55] is a qualitative approach that                      related tasks [73], [74], [75], [23], [26] based on the intuition
+generates probabilistic correction programs. Baran [13] solves                       that good representations should be invariant under different
+error correction by utilizing the ensemble learning method to                        distortions. Contrastive learning has also been recently applied
+combine multiple error correction modules. See [57] for a                            to NLP tasks by introducing a series of NLP-specific data
+detailed survey that summarizes future directions for adopting                       augmentation operations. CERT [76] extends the idea of
+ML for data cleaning.                                                                MoCo [73] to utilize back-translation for data augmentation.
+                                                                                     CLUTR [77] borrows the idea from SimCLR [23] to jointly
+Entity Matching. Entity Matching (EM) is an important
+                                                                                     train representations using a contrastive objective and masked
+data integration task that has been extensively studied over
+                                                                                     language modeling. ConSERT [78] adopts contrastive learn-
+the past decades [58], [59]. There are two main steps in an
+                                                                                     ing to fine-tune BERT model in an unsupervised way for
+EM pipeline: blocking and matching. The blocking step aims
+                                                                                     multiple downstream tasks. To the best of our knowledge, our
+at reducing the number of potential comparisons from the
+                                                                                     work is the first one to employ contrastive learning in data
+quadratic-size all possible pairs. The goal is to generate a small
+                                                                                     integration and preparation applications.
+candidate set while retaining as many real matches as possible.
+Example techniques include rule-based blocking [60], [61],                                                      VIII. C ONCLUSION
+schema-agnostic blocking [62], meta-blocking [63] and deep
+learning approaches [42], [22]. The matching step performs                              We propose Sudowoodo, a multi-purpose data integration
+the pairwise comparisons to identify matched entity entries,                         and preparation (DI&P) framework based on contrastive learn-
+where deep learning-based techniques are currently achiev-                           ing. It pre-trains high-quality representation models that can be
+ing promising results. DeepER [21] and DeepMatcher [9]                               fine-tuned to downstream DI&P tasks using few or even no
+employ the Recurrent Neural Network (RNN) models to                                  labels. Unlike previous studies that optimize a single DI&P
+perform entity matching. Kasai et al. [64] develops the active                       task at a time, we show that Sudowoodo’s representation
+learning method for EM with insufficient labeled examples.                           models are applicable to a range of DI&P tasks including
+Seq2SeqMatcher [65] and HierMatcher [66] improve the                                 Entity Matching (EM), data cleaning, and data discovery. Our
+performance of matching between heterogeneous data sources                           experiment results show that Sudowoodo achieves multiple
+by applying additional alignment layers. Rotom [36] utilizes                         SOTA results under different supervision levels for both the
+meta-learning and data augmentation techniques to support                            blocking and matching step for EM. The promising results also
+data integration tasks including EM. Some recent studies [19],                       extend to the applications of data cleaning and column match-
+[67], [10] apply pre-trained language models such as BERT for                        ing, which shows Sudowoodo’s versatility. For future work, we
+EM. Unlike these recent methods that optimize one component                          plan to study the integration of Sudowoodo with other closely
+at a time, Sudowoodo provides a solution achieving promising                         related learning paradigms such as distant supervision, active
+results in both blocking and matching.                                               learning, and domain adaptation.
+                              R EFERENCES                                         [25] D. Shen, M. Zheng, Y. Shen, Y. Qu, and W. Chen, “A simple but tough-
+                                                                                       to-beat data augmentation approach for natural language understanding
+                                                                                       and generation,” arXiv preprint arXiv:2009.13818, 2020.
+ [1] R. Socher and C. D. Manning, “Deep learning for NLP (without magic),”
+                                                                                  [26] J. Zbontar, L. Jing, I. Misra, Y. LeCun, and S. Deny, “Barlow twins:
+     in HLT-NAACL. The Association for Computational Linguistics, 2013,
+                                                                                       Self-supervised learning via redundancy reduction,” in ICML, vol. 139,
+     pp. 1–3.
+                                                                                       2021, pp. 12 310–12 320.
+ [2] W. Wang, M. Zhang, G. Chen, H. V. Jagadish, B. C. Ooi, and K. Tan,           [27] K. Echihabi, “High-dimensional vector similarity search: From time
+     “Database meets deep learning: Challenges and opportunities,” SIGMOD              series to deep network embeddings,” in SIGMOD, 2020, pp. 2829–2832.
+     Record, vol. 45, no. 2, pp. 17–22, 2016.
+                                                                                  [28] A. Saeedi, E. Peukert, and E. Rahm, “Using link features for entity
+ [3] H. A. Pierson and M. S. Gashler, “Deep learning in robotics: a review             clustering in knowledge graphs,” in ESWC, ser. Lecture Notes in
+     of recent research,” Adv. Robotics, vol. 31, no. 16, pp. 821–835, 2017.           Computer Science, vol. 10843. Springer, 2018, pp. 576–592.
+ [4] D. Berrar and W. Dubitzky, “Deep learning in bioinformatics and              [29] R. Peeters and C. Bizer, “Dual-objective fine-tuning of BERT for entity
+     biomedicine,” Briefings Bioinform., vol. 22, no. 2, pp. 1513–1514, 2021.          matching,” VLDB, vol. 14, no. 10, pp. 1913–1921, 2021.
+ [5] A. Doan, A. Y. Halevy, and Z. G. Ives, Principles of Data Integration.       [30] Y. Li, J. Li, Y. Suhara, J. Wang, W. Hirota, and W.-C. Tan, “Deep
+     Morgan Kaufmann, 2012.                                                            entity matching: Challenges and opportunities,” Journal of Data and
+ [6] C. Chen, B. Golshan, A. Y. Halevy, W. Tan, and A. Doan, “Biggorilla:              Information Quality (JDIQ), vol. 13, no. 1, pp. 1–17, 2021.
+     An open-source ecosystem for data preparation and integration,” IEEE         [31] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez,
+     Data Eng. Bull., vol. 41, no. 2, pp. 10–22, 2018.                                 L. Kaiser, and I. Polosukhin, “Attention is all you need,” in NeurIPS,
+ [7] M. Hameed and F. Naumann, “Data preparation: A survey of commercial               2017, pp. 5998–6008.
+     tools,” SIGMOD Rec., vol. 49, no. 3, pp. 18–29, 2020.                        [32] N. Reimers and I. Gurevych, “Sentence-bert: Sentence embeddings using
+ [8] N. Tang, J. Fan, F. Li, J. Tu, X. Du, G. Li, S. Madden, and M. Ouzzani,           siamese bert-networks,” in EMNLP-IJCNLP, 2019, pp. 3980–3990.
+     “RPT: relational pre-trained transformer is almost all you need towards      [33] T. Gao, X. Yao, and D. Chen, “Simcse: Simple contrastive learning of
+     democratizing data preparation,” PVLDB, vol. 14, no. 8, pp. 1254–1261,            sentence embeddings,” in EMNLP, 2021, pp. 6894–6910.
+     2021.                                                                        [34] T. Akiba, S. Sano, T. Yanase, T. Ohta, and M. Koyama, “Optuna: A next-
+ [9] S. Mudgal, H. Li, T. Rekatsinas, A. Doan, Y. Park, G. Krishnan, R. Deep,          generation hyperparameter optimization framework,” in KDD. ACM,
+     E. Arcaute, and V. Raghavendra, “Deep learning for entity matching: A             2019, pp. 2623–2631.
+     design space exploration,” in SIGMOD, 2018, pp. 19–34.                       [35] Y. Li, X. Wang, Z. Miao, and W. Tan, “Data augmentation for ml-driven
+[10] Y. Li, J. Li, Y. Suhara, A. Doan, and W. Tan, “Deep entity matching               data preparation and integration,” PVLDB, vol. 14, no. 12, pp. 3182–
+     with pre-trained language models,” PVLDB, vol. 14, no. 1, pp. 50–60,              3185, 2021.
+     2021.                                                                        [36] Z. Miao, Y. Li, and X. Wang, “Rotom: A meta-learned data augmentation
+[11] M. Mahdavi, Z. Abedjan, R. C. Fernandez, S. Madden, M. Ouzzani,                   framework for entity matching, data cleaning, text classification, and
+     M. Stonebraker, and N. Tang, “Raha: A configuration-free error detec-             beyond,” in SIGMOD, 2021, pp. 1303–1316.
+     tion system,” in SIGMOD, 2019, pp. 865–882.                                  [37] N. Srivastava, G. E. Hinton, A. Krizhevsky, I. Sutskever, and
+[12] M. Mahdavi and Z. Abedjan, “Semi-supervised data cleaning with raha               R. Salakhutdinov, “Dropout: a simple way to prevent neural networks
+     and baran,” in CIDR, 2021.                                                        from overfitting,” JMLR, vol. 15, no. 1, pp. 1929–1958, 2014.
+[13] ——, “Baran: Effective error correction via a unified context represen-       [38] X. Chu, I. F. Ilyas, S. Krishnan, and J. Wang, “Data cleaning: Overview
+     tation and transfer learning,” PVLDB, vol. 13, no. 11, pp. 1948–1961,             and emerging challenges,” in SIGMOD. ACM, 2016, pp. 2201–2206.
+     2020.                                                                        [39] P. Li, X. Rao, J. Blase, Y. Zhang, X. Chu, and C. Zhang, “Cleanml: A
+[14] A. Heidari, J. McGrath, I. F. Ilyas, and T. Rekatsinas, “Holodetect: Few-         study for evaluating the impact of data cleaning on ML classification
+     shot learning for error detection,” in SIGMOD. ACM, 2019, pp. 829–                tasks,” in ICDE. IEEE, 2021, pp. 13–24.
+     846.                                                                         [40] M. J. Cafarella, A. Y. Halevy, D. Z. Wang, E. Wu, and Y. Zhang,
+[15] D. Zhang, Y. Suhara, J. Li, M. Hulsebos, Ç. Demiralp, and W. Tan,                “Webtables: exploring the power of tables on the web,” PVLDB, vol. 1,
+     “Sato: Contextual semantic type detection in tables,” PVLDB, vol. 13,             no. 1, pp. 538–549, 2008.
+     no. 11, pp. 1835–1848, 2020.                                                 [41] G. Limaye, S. Sarawagi, and S. Chakrabarti, “Annotating and searching
+                                                                                       web tables using entities, types and relationships,” PVLDB, vol. 3, no. 1,
+[16] X. Deng, H. Sun, A. Lees, Y. Wu, and C. Yu, “TURL: table under-
+                                                                                       pp. 1338–1347, 2010.
+     standing through representation learning,” PVLDB, vol. 14, no. 3, pp.
+                                                                                  [42] W. Zhang, H. Wei, B. Sisman, X. L. Dong, C. Faloutsos, and D. Page,
+     307–319, 2020.
+                                                                                       “Autoblock: A hands-off blocking framework for entity matching,” in
+[17] D. Wang, P. Shiralkar, C. Lockard, B. Huang, X. L. Dong, and M. Jiang,
+                                                                                       WSDM, 2020, pp. 744–752.
+     “TCN: table convolutional network for web table interpretation,” in
+                                                                                  [43] M. Ota, H. Mueller, J. Freire, and D. Srivastava, “Data-driven domain
+     theWebConf, 2021, pp. 4020–4032.
+                                                                                       discovery for structured datasets,” PVLDB, vol. 13, no. 7, pp. 953–965,
+[18] J. Devlin, M. Chang, K. Lee, and K. Toutanova, “BERT: pre-training of             2020.
+     deep bidirectional transformers for language understanding,” in NAACL-       [44] R. Wang, Y. Li, and J. Wang, “Sudowoodo: Contrastive self-supervised
+     HLT, 2019, pp. 4171–4186.                                                         learning for multi-purpose data integration and preparation,” CoRR, vol.
+[19] U. Brunner and K. Stockinger, “Entity matching with transformer                   abs/2207.04122, 2022.
+     architectures - A step forward in data integration,” in EDBT, A. Bonifati,   [45] Y. Liu, M. Ott, N. Goyal, J. Du, M. Joshi, D. Chen, O. Levy, M. Lewis,
+     Y. Zhou, M. A. V. Salles, A. Böhm, D. Olteanu, G. H. L. Fletcher,                L. Zettlemoyer, and V. Stoyanov, “Roberta: A robustly optimized BERT
+     A. Khan, and B. Yang, Eds., 2020, pp. 463–473.                                    pretraining approach,” CoRR, vol. abs/1907.11692, 2019.
+[20] G. Papadakis, D. Skoutas, E. Thanos, and T. Palpanas, “Blocking and          [46] R. Wu, S. Chaba, S. Sawlani, X. Chu, and S. Thirumuruganathan,
+     filtering techniques for entity resolution: A survey,” ACM Comput. Surv.,         “Zeroer: Entity resolution using zero labeled examples,” in SIGMOD,
+     vol. 53, no. 2, pp. 31:1–31:42, 2020.                                             2020, pp. 1149–1164.
+[21] M. Ebraheem, S. Thirumuruganathan, S. R. Joty, M. Ouzzani, and               [47] P. Li, X. Cheng, X. Chu, Y. He, and S. Chaudhuri, “Auto-fuzzyjoin:
+     N. Tang, “Distributed representations of tuples for entity resolution,”           Auto-program fuzzy similarity joins without labeled examples,” in
+     PVLDB, vol. 11, no. 11, pp. 1454–1467, 2018.                                      SIGMOD, 2021, pp. 1064–1076.
+[22] S. Thirumuruganathan, H. Li, N. Tang, M. Ouzzani, Y. Govind, D. P. G.        [48] A. Paszke, S. Gross, F. Massa, A. Lerer, J. Bradbury, G. Chanan,
+     Fung, and A. Doan, “Blocking in entity matching: A design space                   T. Killeen, Z. Lin, N. Gimelshein, L. Antiga, A. Desmaison, A. Köpf,
+     exploration,” PVLDB, vol. 14, no. 11, pp. 2459–2472, 2021.                        E. Yang, Z. DeVito, M. Raison, A. Tejani, S. Chilamkurthy, B. Steiner,
+[23] T. Chen, S. Kornblith, M. Norouzi, and G. E. Hinton, “A simple                    L. Fang, J. Bai, and S. Chintala, “Pytorch: An imperative style, high-
+     framework for contrastive learning of visual representations,” in ICML,           performance deep learning library,” in NeurIPS, 2019, pp. 8024–8035.
+     vol. 119, 2020, pp. 1597–1607.                                               [49] T. Wolf, L. Debut, V. Sanh, and et al., “Transformers: State-of-the-art
+[24] M. Hulsebos, K. Z. Hu, M. A. Bakker, E. Zgraggen, A. Satyanarayan,                natural language processing,” in EMNLP, 2020, pp. 38–45.
+     T. Kraska, Ç. Demiralp, and C. A. Hidalgo, “Sherlock: A deep learning       [50] V. Sanh, L. Debut, J. Chaumond, and T. Wolf, “Distilbert, a distilled
+     approach to semantic data type detection,” in KDD. ACM, 2019, pp.                 version of BERT: smaller, faster, cheaper and lighter,” CoRR, vol.
+     1500–1508.                                                                        abs/1910.01108, 2019.
+[51] L. Dong and T. Rekatsinas, “Data integration and machine learning: A        [77] J. M. Giorgi, O. Nitski, B. Wang, and G. D. Bader, “Declutr:
+     natural synergy,” PVLDB, vol. 11, no. 12, pp. 2094–2097, 2018.                   Deep contrastive learning for unsupervised textual representations,” in
+[52] P. Bohannon, M. Flaster, W. Fan, and R. Rastogi, “A cost-based model             ACL/IJCNLP, 2021, pp. 879–895.
+     and effective heuristic for repairing constraints by value modification,”   [78] Y. Yan, R. Li, S. Wang, F. Zhang, W. Wu, and W. Xu, “Consert:
+     in SIGMOD. ACM, 2005, pp. 143–154.                                               A contrastive framework for self-supervised sentence representation
+[53] S. Kolahi and L. V. S. Lakshmanan, “On approximating optimum repairs             transfer,” in ACL/IJCNLP, 2021, pp. 5065–5075.
+     for functional dependency violations,” in ICDT, vol. 361. ACM, 2009,
+     pp. 53–62.
+[54] Z. Abedjan, C. G. Akcora, M. Ouzzani, P. Papotti, and M. Stonebraker,
+     “Temporal rules discovery for web data cleaning,” PVLDB, vol. 9, no. 4,
+     pp. 336–347, 2015.
+[55] T. Rekatsinas, X. Chu, I. F. Ilyas, and C. Ré, “Holoclean: Holistic data
+     repairs with probabilistic inference,” PVLDB, vol. 10, no. 11, pp. 1190–
+     1201, 2017.
+[56] S. Krishnan, J. Wang, E. Wu, M. J. Franklin, and K. Goldberg,
+     “Activeclean: Interactive data cleaning for statistical modeling,” Proc.
+     VLDB Endow., vol. 9, no. 12, pp. 948–959, 2016.
+[57] S. Thirumuruganathan, N. Tang, M. Ouzzani, and A. Doan, “Data
+     curation with deep learning,” in EDBT, 2020, pp. 277–286.
+[58] L. Getoor and A. Machanavajjhala, “Entity resolution: Theory, practice
+     & open challenges,” PVLDB, vol. 5, no. 12, pp. 2018–2019, 2012.
+[59] P. Konda, S. Das, P. S. G. C., A. Doan, and et al., “Magellan: Toward
+     building entity matching management systems,” PVLDB, vol. 9, no. 12,
+     pp. 1197–1208, 2016.
+[60] C. Gokhale, S. Das, A. Doan, J. F. Naughton, N. Rampalli, J. W. Shavlik,
+     and X. Zhu, “Corleone: hands-off crowdsourcing for entity matching,”
+     in SIGMOD, 2014, pp. 601–612.
+[61] S. Das, P. S. G. C., A. Doan, J. F. Naughton, G. Krishnan, R. Deep,
+     E. Arcaute, V. Raghavendra, and Y. Park, “Falcon: Scaling up hands-
+     off crowdsourced entity matching to build cloud services,” in SIGMOD,
+     2017, pp. 1431–1446.
+[62] G. Simonini, G. Papadakis, T. Palpanas, and S. Bergamaschi, “Schema-
+     agnostic progressive entity resolution,” IEEE Trans. Knowl. Data Eng.,
+     vol. 31, no. 6, pp. 1208–1221, 2019.
+[63] G. Simonini, S. Bergamaschi, and H. V. Jagadish, “BLAST: a loosely
+     schema-aware meta-blocking approach for entity resolution,” PVLDB,
+     vol. 9, no. 12, pp. 1173–1184, 2016.
+[64] J. Kasai, K. Qian, S. Gurajada, Y. Li, and L. Popa, “Low-resource deep
+     entity resolution with transfer and active learning,” in ACL, 2019, pp.
+     5851–5861.
+[65] H. Nie, X. Han, B. He, L. Sun, B. Chen, W. Zhang, S. Wu, and H. Kong,
+     “Deep sequence-to-sequence entity matching for heterogeneous entity
+     resolution,” in CIKM, 2019, pp. 629–638.
+[66] C. Fu, X. Han, J. He, and L. Sun, “Hierarchical matching network for
+     heterogeneous entity resolution,” in IJCAI, C. Bessiere, Ed., 2020, pp.
+     3665–3671.
+[67] R. Peeters, C. Bizer, and G. Glavas, “Intermediate training of BERT for
+     product matching,” in DI2KG@VLDB, F. Piai, D. Firmani, V. Crescenzi,
+     A. D. Angelis, X. L. Dong, M. Mazzei, P. Merialdo, and D. Srivastava,
+     Eds., 2020.
+[68] A. Ferrari and M. Russo, Introducing Microsoft Power BI. Microsoft
+     Press, 2016.
+[69] G. Snipes, “Google data studio,” Journal of Librarianship and Scholarly
+     Communication, vol. 6, no. 1, 2018.
+[70] O. Lehmberg, D. Ritze, R. Meusel, and C. Bizer, “A large public
+     corpus of web tables containing time and context metadata,” in WWW
+     (Companion Volume). ACM, 2016, pp. 75–76.
+[71] D. Ritze and C. Bizer, “Matching web tables to dbpedia - A feature
+     utility study,” in EDBT. OpenProceedings.org, 2017, pp. 210–221.
+[72] K. Takeoka, M. Oyamada, S. Nakadai, and T. Okadome, “Meimei: An
+     efficient probabilistic approach for semantically annotating tables,” in
+     AAAI. AAAI Press, 2019, pp. 281–288.
+[73] K. He, H. Fan, Y. Wu, S. Xie, and R. B. Girshick, “Momentum contrast
+     for unsupervised visual representation learning,” in CVPR, 2020, pp.
+     9726–9735.
+[74] X. Chen, H. Fan, R. B. Girshick, and K. He, “Improved baselines with
+     momentum contrastive learning,” CoRR, vol. abs/2003.04297, 2020.
+[75] T. Chen, S. Kornblith, K. Swersky, M. Norouzi, and G. E. Hinton, “Big
+     self-supervised models are strong semi-supervised learners,” in NeurIPS,
+     2020.
+[76] H. Fang and P. Xie, “CERT: contrastive self-supervised learning for
+     language understanding,” CoRR, vol. abs/2005.12766, 2020.
+                          A PPENDIX                                 pattern of results w.r.t. ratio of pseudo labels is relatively
+A. Full ablation and parameter sensitivity analysis                 complex. The users may need to select a proper value by grid
+                                                                    search.
+   1) Detailed ablation analysis: According to Table V,
+among the 4 optimizations, (1) Pseudo-Labeling (PL), (2)            B. Full results of running time
+clustering-based negative sampling (Cls), (3) Cutoff data aug-         We report the running time of Sudowoodo on 3 applications:
+mentation (Cut) and (4) Redundancy Regularization (RR), PL          semi-supervised EM, blocking in EM, and data cleaning.
+is the most effective as removing it causes close to 10% of         Figure 9 shows the results of semi-supervised EM. We can
+performance degradation on average. We further verify the           see that although Sudowoodo involves extra steps of pseudo
+effectiveness of pseudo labeling by checking the label quality.     labeling, the performance is still comparable with the other
+Table XI shows that after adding the pseudo labels, the training    pre-trained LM-based method Ditto. Compared with Rotom,
+set still has a high accuracy from 71% to 99% for positive          Sudowoodo is faster on 3 out of 5 datasets and the results are
+labels and 96% to 99% for negative labels. The Cls and RR           close on the remaining two datasets. All methods are signif-
+are effective among the rest techniques as they both achieved       icantly faster than DeepMatcher training on the full datasets.
+>2% improvement on top of PL.                                       Figure 10 shows the results of blocking in EM. Sudowoodo
+TABLE XI: True Positive Rate (TPR) and True Negative Rate (TNR)     performs rather well in the blocking step: it takes less than
+of the training set after adding pseudo labels.                     50 seconds on the AB dataset. Even on the largest dataset
+           SimCLR       Sudowoodo     Sudowoodo (no label)          DS, it only takes 305 seconds to finish. Figure 11 illustrates
+          TPR TNR       TPR TNR       TPR      TNR                  the results of data cleaning. We compare Sudowoodo with the
+                                                                    original RoBERTa language model. It shows that the extra self-
+    AB    78.6   97.0   96.4   99.6    95.4        99.4
+    AG    76.3   96.3   81.8   96.6    79.3        96.2             supervised learning steps only add a small margin to the fine-
+    DA    99.8   98.6   99.8   98.9    99.6        98.8             tuning process. This means that we can obtain a significantly
+    DS    99.2   99.5   92.3   98.0    99.1        99.3             better pre-trained model at a relatively low cost.
+    WA    69.4   97.0   71.7   97.0    66.0        96.5
+                                                                    C. Full results of column type detection
+   The clustering-based negative sampling (cls) is also essen-         Table XII shows the performance of Sudowoodo versus
+tial as it achieves up to 6.3% gain of F1 score (AB). The           Sherlock and Sato classifiers for the column pair matching
+cutoff DA operator (cut) and redundancy regularization (RR)         task. Both Sherlock and Sato were originally designed to
+are especially useful in the WA dataset achieving a 3.3%            perform single-column classification. To apply them on the
+and 1.74% F1 improvement respectively. All optimizations            pairwise column matching task, we use Sherlock and Sato
+combined result in an F1 improvement of up to 25% (WA)              as feature extractors to represent each input column as a
+or 11.2% on average compared to the base SimCLR self-               dense vector. For a pair of columns (c, c0 ) with representations
+supervised learning approach. This significant gap shows the        (vec(c), vec(c0 )), we train pairwise classifiers M using
+necessity of the proposed optimizations techniques.
+   We note that Sudowoodo does not consistently outperform                    concat (vec(c), vec(c0 ), |vec(c) − vec(c0 )|)
+the orthogonal meta-learning DA method Rotom. It is an              as input. Each input vector is of dimension 3,561 and 4,761
+interesting future work to explore how to integrate relevant        for Sherlock and Sato respectively.
+fine-tuning methods like Rotom with SSL methods such as                We consider 5 widely used classification models: Logis-
+Sudowoodo.                                                          tic Regression (LR), Support Vector Machine (SVM), Gra-
+   2) Hyper-parameter sensitivity: The detailed results of pa-      dient Boosting Tree (GBT), Random Forest (RF), and an
+rameter sensitivity analysis are shown in Figure 8. Recall          additional baseline SIM that only uses the cosine similarity
+that we performed a grid search over 4 hyper-parameters             cos(vec(c), vec(c0 )) as input. By pairing Sherlock/Sato with
+listed in Table IV: cutoff ratio, num clusters, alpha bt, and       the 5 classification models, we obtain 2×5=10 baseline vari-
+multiplier (see Table IV for their definitions). We have the fol-   ants. Among all the variants, the GBT classifiers achieve the
+lowing observations: Firstly, the performance of Sudowoodo          best F1 scores on the validation set. As we mentioned in
+stays stable under most settings. When varying the 4 hyper-         Section VI, Sudowoodo outperforms all variants of Sherlock
+parameters in the whole range the average changes in the F1         and Sato. The performance gain is mainly due to the higher-
+score are 0.41%, 0.41%, 0.57%, and 0.52%, respectively (rows        quality column representations obtained via Sudowoodo’s pre-
+1, 2, 4, and 5 of Figure 8). Secondly, we find that when            training steps.
+we increase the number of clusters for negative sampling,              We further show the breakdown of Sato-GBT, Sherlock-
+the false-negative ratio will increase linearly w.r.t the number    GBT, and Sudowoodo on different ground truth types in
+of clusters, as expected (3rd row of Figure 8). Nevertheless,       Figure 12. Sudowoodo outperforms Sherlock and Sato on
+the absolute number of false-negative tuples is within an           popular types such as “location”, “type”, and “description”.
+acceptable rate of <2% when the number of clusters is within        Sudowoodo also performs well on less popular types such as
+90. So one can avoid a high rate of false-negatives during          “area”, “address”, “plays”, and “currency” for which Sherlock
+Sudowoodo’s pre-training by selecting a cluster size of about       and Sato fail to predict correctly.
+1/100 of the number of unlabeled pairs. Thirdly, the varying
+                          0.82         AB           0.62           AG               0.960                      DA           0.92        DS                                   WA            0.79   Avg
+        (cutoff_ratio)                                                                                                                                                0.66
+          F1 score        0.81                      0.60                                                                    0.91                                      0.64                 0.78
+                          0.80                                                      0.955
+                          0.79                      0.58                                                                    0.90                                      0.62                 0.77
+                          0.78                      0.56                  0.950                                             0.89                                      0.60                 0.76
+                               .01 .03 .05 .08         .01 .03 .05 .08          .01 .03 .05 .08          .01 .03 .05 .08            .01 .03 .05 .08          .01 .03 .05 .08
+                          0.82        AB          0.62        AG          0.960        DA           0.92        DS                         WA           0.79        Avg
+                                                                                                                               0.66
+        (num_clusters)
+
+
+
+
+                          0.81                    0.60                                              0.91                       0.64                     0.78
+           F1 score
+
+
+
+
+                          0.80                                            0.955
+                          0.79                    0.58                                              0.90                       0.62                     0.77
+                          0.78                    0.56                    0.950                     0.89                       0.60                     0.76
+                                30 60 90 120            30 60 90 120             30 60 90 120             30 60 90 120               30 60 90 120             30 60 90 120
+                                      AB                      AG                       DA                       DS                         WA                       Avg
+                          0.02                                                                     0.010
+        (num_clusters)
+
+
+
+
+                                                  0.02                     0.03                                             0.0015                     0.015
+            FNR
+
+
+
+
+                                                                           0.02                    0.005                    0.0010                     0.010
+                          0.01                    0.01
+                                                                           0.01                                             0.0005                     0.005
+                                30 60 90 120            30 60 90 120             30 60 90 120             30 60 90 120               30 60 90 120             30 60 90 120
+                          0.82        AB                      AG          0.960        DA           0.92        DS                         WA           0.79        Avg
+                                                  0.62                                                                         0.66
+                          0.81
+        (alpha_bt)
+
+
+
+
+                                                  0.60                                              0.91                                                0.78
+         F1 score
+
+
+
+
+                                                                                                                               0.64
+                          0.80                    0.58                    0.955
+                          0.79                                                                      0.90                       0.62                     0.77
+                                                  0.56
+                          0.78                                            0.950                     0.89                       0.60                     0.76
+                              1e-4 1e-3 1e-2 1e-1     1e-4 1e-3 1e-2 1e-1      1e-4 1e-3 1e-2 1e-1      1e-4 1e-3 1e-2 1e-1        1e-4 1e-3 1e-2 1e-1      1e-4 1e-3 1e-2 1e-1
+                          0.82        AB          0.62        AG                       DA           0.92        DS                         WA           0.79        Avg
+                                                                          0.960                                                0.66
+                          0.81
+        (multiplier)
+
+
+
+
+                                                  0.60                                              0.91                                                0.78
+         F1 score
+
+
+
+
+                          0.80                                            0.955                                                0.64
+                                                  0.58                                              0.90                       0.62                     0.77
+                          0.79
+                          0.78                    0.56                    0.950                     0.89                       0.60                     0.76
+                                 2 4 6 8 10              2 4 6 8 10               2 4 6 8 10               2 4 6 8 10                 2 4 6 8 10               2 4 6 8 10
+   Fig. 8: Parameter sensitivity analysis. The F1 scores of Sudowoodo is more stable when varying cutoff ratio and num clusters (1st and 2nd
+   row). Sudowoodo is more sensitive to the alpha bt and multiplier hyper-parameters (3rd and 4th row).
+
+
+                                                                   SimCLR                               300
+                   1500
+                                                                                    Blocking Time (s)
+
+
+
+
+                                                                                                                                             Running Time (s)
+Running Time (s)
+
+
+
+
+                                                                   Ditto                                                                                        600                               RoBERTa
+                                                                   Rotom                                200                                                                                       Sudowoodo
+                   1000                                            Sudowoodo                                                                                    400
+                                                                   DM (full)                            100
+                   500                                                                                                                                          200
+                     0 AB         AG    DA      DS WA                                                    0 AB                                                    0 beers hospital rayyan
+                                                                                                                      AG   DA      DS   WA                                                 tax
+                            Fig. 9: Running time for EM.                                           Fig. 10: Blocking time for EM.                                Fig. 11: Running time for Data Cleaning.
+
+   TABLE XIII: Dataset and model statistics for column type detection.
+                                                                                                                              Table XIII shows statistics of the blocking and matching
+            Dataset           Blocking                                          Matching                                   steps on the VizNet column type detection dataset. Using
+           #columns #candidates %pos                         Time       |Train| Time #clusters                             the learned embedding and matching models, Sudowoodo dis-
+               119,360           1,526,555      67.95% 12m58s 1,000 39m9s                                     5,868        covers over 5k column clusters (semantic types) by applying
+                                                                                                                           a connected component algorithm to the pairwise matching
+   TABLE XII: Full results of column type detection. Each baseline
+                                                                                                                           results. The column clusters are high-quality as they achieve an
+   classifier (LR, SVM, GBT, RF, and SIM) uses Sato/Sherlock column                                                        average purity of 89.9%. By inspecting the results, we find that
+   vectors as input features.                                                                                              Sudowoodo can discover more fine-grained types compared to
+                                                   valid                                   test
+                                                                                                                           the 78 ground truth types. We show 9 discovered types in Table
+                                       Precision    Recall    F1        Precision           Recall             F1          IX. Sudowoodo discovers not only coarse-grained types such
+                       Sato-LR          84.19       73.80    78.65       86.85                80.91           83.78        as “year”, “gender”, or “state”, but also non-trivial types such
+                      Sato-SVM          82.19       72.29    76.92       87.09                82.62           84.80        as baseball in-game events and central European cities (last
+                      Sato-GBT          83.69       83.43    83.56       84.57                84.33           84.45
+                       Sato-RF          84.47       78.61    81.44       81.47                78.92           80.17        two types). It is quite hard to obtain these fine-grained types in
+                      Sato-SIM          72.10       69.28    70.66       77.85                72.08           74.85        the multi-class classification setting. Sudowoodo makes them
+                     Sherlock-LR        82.51       75.30    78.74       83.68                80.34           81.98        accessible by nearest neighbor queries (e.g., find all relevant
+                    Sherlock-SVM        81.58       74.70    77.99       83.33                76.92           80.00
+                    Sherlock-GBT        81.49       82.23    81.86       85.50                82.34           83.89        columns to a given column) which are useful in data discovery
+                     Sherlock-RF        82.03       75.60    78.68       84.71                82.05           83.36
+                    Sherlock-SIM        70.96       71.39    71.17       74.13                72.65           73.38
+                     Sudowoodo          83.62       89.16    86.30       85.37                91.45           88.31
+     TABLE XV: Ablation analysis on data cleaning datasets.
+                                                                                   EM. Table XV summarizes the results. The performance of
+                                 beers hospital rayyan              tax    AVG     Sudowoodo is less sensitive when optimizations are removed
+       Baran + perfect ED        90.43     90.48      63.51 80.73 81.29            in data cleaning tasks compared to EM datasets. Sudowoodo
+      Sudowoodo (-cutoff)        90.47     88.89      63.53    90.95       83.46   without the redundancy regularization (RR) achieves the best
+       Sudowoodo (-RR)           91.48     89.20      63.75    91.06       83.87   overall results. The other 2 optimizations, cutoff data augmen-
+       Sudowoodo (-cls)          91.44     88.04      62.72    90.40       83.15   tation (cutoff) and clustering-based negative sampling (cls), are
+    Sudowoodo (-cls, -cutoff)    91.60     88.26      62.29    90.93       83.27
+    Sudowoodo (-cutoff, -RR)     91.16     88.86      62.68    90.97       83.42   most effective on the beers and hospital datasets, respectively.
+       Sudowoodo (full)          90.71     89.01      62.91    91.22       83.46
+                                                                                   E. Data profiling and error analysis
+                                                                                      1) Data profiling on Entity Matching: We conduct a data
+applications. Sudowoodo achieves this result by using only 1k                      profiling analysis on the 5 datasets used for the evaluation of
+column pair labels instead of more than 80k multi-class single-                    semi-supervised EM. The goal of the analysis is to understand
+column labels required by previous column type detection                           in what EM data Sudowoodo has performance advantages over
+solutions [24], [15].                                                              previous methods. We conduct the analysis by splitting each
+D. More details about the data cleaning Experiment                                 test set into 5 “difficulty” levels. We measure the difficulty of
+                                                                                   a subset by the average Jaccard similarity of the positive and
+TABLE XIV: Statistics of correction candidates of Baran vs.                        negative classes. Formally, given a pair of entities (e, e0 ) in
+Sudowoodo. “FT” and “no FT” indicate whether the candidates are                    the test set, the Jaccard similarity is computed as
+fine-tuned on the labeled tuples or not. Sudowoodo uses candidates
+of slightly lower coverage and larger sizes.                                            |tokens(e) ∩ tokens(e0 )| / |tokens(e) ∪ tokens(e0 )|
+                                beers hospital rayyan         tax         AVG
+                                                                                   where tokens(e) is the set of tokens appear in entity e.
+     %coverage (Baran, no FT) 87.30      98.82     10.97   71.10          67.05       Jaccard similarity is widely used in rule-based methods for
+      %coverage (Baran, FT)   99.59      99.02     51.69   94.21          86.13
+         %coverage (us)       94.87      89.49     51.41   92.66          82.11    measuring textual or syntactic similarity between two text
+       #cand (Baran, no FT)     49.00    46.23   222.60 1,297.25 403.77            sequences. Two entity records are likely to match if they
+        #cand (Baran, FT)       49.63    46.63   239.80 1,302.26 409.58            have high Jaccard similarity. Intuitively, a given EM dataset
+            #cand (us)          63.40    68.34   215.57 1,442.27 447.40
+                                                                                   D is “easy” if the positive class of D has high average
+                                                                                   Jaccard similarity and the negative class has low average
+   As mentioned in Section VI, we follow the settings of
+                                                                                   Jaccard similarity because a classifier based on textual or
+Baran [13] for generating candidate corrections. Some exam-
+                                                                                   syntactic similarity can likely separate the two classes. On
+ple candidates can be found in Figure 14 for the 4 datasets.
+                                                                                   the other hand, a dataset is “hard” if the positive/negative
+The candidate generation process of Baran consists of a
+                                                                                   class has low/high Jaccard similarity making them harder to
+pre-training phase and a fine-tuning phase. The pre-training
+                                                                                   be separated.
+phase generates candidates based on the dirty table and global
+                                                                                      Following the above idea, we create the 5 difficulty levels
+knowledge such as Wikipedia revision history. The fine-tuning
+                                                                                   of each dataset by splitting them into 5 subsets of equal
+phase further updates the pre-trained candidates by adding
+                                                                                   sizes and equal positive ratios. We sort the entity pairs by
+new candidates found on the 20 labeled tuples. Since Baran
+                                                                                   their Jaccard similarity such that level 5 (the hardest) has
+and Sudowoodo use different sampling methods to collect the
+                                                                                   the lowest similarity among the positive class and the highest
+labeled tuples (active vs. uniform sampling), their correction
+                                                                                   similarity among the negative class. Level 1 (the easiest) is the
+candidates are slightly different. We ensure that Sudowoodo
+                                                                                   exact opposite. The bottom of Table XVI shows the ranges of
+does not receive extra labeled signals from the candidate sets
+                                                                                   Jaccard similarity of each split of each dataset. For example,
+by using only the 20 labeled tuples to fine-tune the pre-trained
+                                                                                   DA is the easiest dataset since the hardest level still has
+candidates.
+                                                                                   high/low Jaccard similarity in the positive/negative class.
+   We summarize the difference in Table XIV. We measure
+                                                                                      The top of Table XVI shows the performance gain of
+the quality of the candidates by their coverage (the fraction of
+                                                                                   Sudowoodo over Ditto, the SOTA DL-based entity match-
+error cells have their ground truth correction in the candidates)
+                                                                                   ing method, under different difficulty levels. We notice that
+and the candidate set size (#cand). We notice that without fine-
+                                                                                   Sudowoodo outperforms Ditto across different difficulty lev-
+tuning (FT), the quality of the candidates is quite low. For
+                                                                                   els. Sudowoodo also performs relatively well and more con-
+example, they cover 10.97% of errors in the rayyan dataset.
+                                                                                   sistently when we increase the difficulty levels. For example,
+After fine-tuning, the candidates have much better quality in
+                                                                                   Sudowoodo significantly outperforms Ditto at the hardest level
+terms of coverage, but the candidate set size can still be
+                                                                                   of the Abt-Buy dataset (1.24x), the Amazon-Google dataset
+quite large, e.g., >1000 candidates for the tax dataset. We
+                                                                                   (1.52x), and the DBLP-Scholar dataset (1.17x). The Walmart-
+note that candidates for Sudowoodo are worse than those
+                                                                                   Amazon dataset is an exception where the Ditto model fails
+for Baran (lower coverage and larger #cand), but Sudowoodo
+                                                                                   to obtain a sufficient F1 score in all cases. The results indicate
+still achieves a better overall correction F1 score compared to
+                                                                                   the necessity of high-quality representations to achieve high
+Baran (Table VIII).
+                                                                                   F1 scores for harder EM tasks.
+Ablation analysis on data cleaning. We also conduct an
+ablation analysis on the data cleaning datasets similar to
+  1.00
+                                                                                                                                                                                  sudowoodo
+  0.75                                                                                                                                                                            sato
+  0.50                                                                                                                                                                            sherlock
+  0.25
+  0.00
+                     team
+                       tion
+
+
+
+
+                        try
+                      type
+
+                   jockon
+                         ey
+                          e
+                      year
+
+                 coun t
+                     code
+                     state
+                       age
+                      club
+                      gory
+                       city
+                       tion
+           man ight
+              langcturer
+                   albu e
+                         m
+                           s
+                      rank
+
+              com ty
+                     pany
+                      area
+
+                addr s
+                     plays
+                           s
+                         er
+                          e
+                       sex
+
+                  gendcy
+                         er
+                     artis
+
+
+
+
+                    statu
+
+
+
+
+                     clas
+                        es
+                    nam
+
+
+
+
+                     uag
+
+
+
+
+                    genr
+                  coun
+
+
+
+
+                   own
+
+
+                      en
+                  ripti
+                loca
+
+
+
+
+                posi
+                  we
+               cate
+
+
+
+
+               curr
+              ufa
+            desc
+
+
+                                      Fig. 12: Column type detection results breakdown on fine-grained columns types.
+
+TABLE XVI: Performance gain of Sudowoodo over Ditto under different difficulty levels (top half). We split the test sets into 5 subsets
+(1-5) of the same size (also same positive ratio). We use the Jaccard similarity of positive/negative pairs to measure the difficulty of each
+split. Each split contains positive/negative pairs with Jaccard within a certain range (bottom half). A split is harder if it contains positive
+pairs of lower Jaccard similarity and negative pairs of higher Jaccard similarity, meaning that a method relying on textual syntactic similarity
+(superficial representations) is less likely to achieve high F1. Sudowoodo outperforms Ditto across different difficulty levels especially on
+level 1 and 5.
+                                Abt-Buy                  Amazon-Google                        DBLP-ACM                      DBLP-Scholar                  Walmart-Amazon
+         Difficult      Ditto       Sudowoodo          Ditto         Sudowoodo         Ditto         Sudowoodo          Ditto        Sudowoodo          Ditto           Sudowoodo
+            5           65.88       81.82 (×1.24)      13.04        19.78 (×1.52)     73.08          82.29 (×1.13)      54.05        63.22 (×1.17)      20.83        35.40 (×1.7)
+            4           66.67       70.21 (×1.05)      45.07        56.57 (×1.26)     98.27          99.43 (×1.01)      88.14        95.75 (×1.09)      22.22       53.16 (×2.39)
+            3           74.47        81.72 (×1.1)      57.97         80.90 (×1.4)     100.00          100.00 (×1)       93.57        97.90 (×1.05)      33.96       72.94 (×2.15)
+            2           71.60       86.75 (×1.21)      64.79        91.67 (×1.41)     99.43         100.00 (×1.01)      95.30       100.00 (×1.05)      25.53       84.62 (×3.31)
+            1           68.35       91.76 (×1.34)      75.68        97.78 (×1.29)     98.85          99.43 (×1.01)      99.77         99.53 (×1)        22.22       76.92 (×3.46)
+         Difficult       pos              neg           pos              neg            pos              neg             pos             neg             pos                neg
+            5        [0.11, 0.23]   [0.29, 0.56]    [0.31, 0.52]     [0.54, 0.86]   [0.21, 0.71]     [0.34, 0.94]    [0.24, 0.53]    [0.41, 0.85]    [0.26, 0.49]       [0.55, 0.74]
+            4        [0.23, 0.26]   [0.24, 0.29]    [0.52, 0.59]     [0.48, 0.54]   [0.71, 0.78]     [0.29, 0.34]    [0.53, 0.61]    [0.35, 0.41]    [0.50, 0.55]       [0.50, 0.55]
+            3        [0.27, 0.32]   [0.21, 0.24]    [0.59, 0.67]     [0.44, 0.48]   [0.78, 0.81]     [0.26, 0.29]    [0.61, 0.68]    [0.32, 0.35]    [0.56, 0.62]       [0.47, 0.50]
+            2        [0.32, 0.37]   [0.18, 0.21]    [0.67, 0.73]     [0.39, 0.44]   [0.82, 0.86]     [0.23, 0.26]    [0.68, 0.79]    [0.29, 0.32]    [0.62, 0.68]       [0.44, 0.47]
+            1        [0.37, 0.54]   [0.10, 0.18]    [0.74, 0.91]     [0.27, 0.39]   [0.86, 0.97]     [0.14, 0.23]    [0.79, 0.95]    [0.17, 0.29]    [0.68, 0.87]       [0.33, 0.44]
+
+
+
+                                                                   Entity records (serialized)                                                           us     Ditto      Gold     Jaccard
+
+             COL name VAL canon cyan ink tank cyan cli8c COL description VAL canon cyan ink tank cli8c compatible with the
+                        pixma ip4200 , ip5200 , ip5200r , ip6600d , mp500 , mp800 printers COL price VAL 16.0
+   AB                                                                                                                                                     1         0        1         0.32
+                      COL name VAL canon cli-8c ink cartridge 0621b002 COL description VAL cyan COL price VAL 13.99
+
+                       COL title VAL post mortem COL manufacturer VAL dreamcatcher interactive COL price VAL 29.99
+   AG                                                                                                                                                     0         1        0         0.67
+                                      COL title VAL post mortem COL manufacturer VAL COL price VAL 7.49
+
+             COL title VAL ontologies : a silver bullet for knowledge management and electronic commerce - book review COL
+                                             authors VAL COL venue VAL COL year VAL 2002,
+   DS                                                                                                                                                     0         1        0         0.46
+            COL title VAL ontologies for electronic commerce COL authors VAL dl mcguinness COL venue VAL COL year VAL
+
+           COL title VAL swann alpha d5 - aio 19 h. 264 4 channel security camera dvr COL category VAL computers COL brand
+                                   VAL swann COL modelno VAL swa49-d5 COL price VAL 749.54
+   WA                                                                                                                                                     1         0        1         0.53
+          COL title VAL swann alpha d05 swa49-d5 19-inch lcd all-in-one 4 channel h. 264 dvr security system COL category VAL
+                     surveillance cameras COL brand VAL swann COL modelno VAL swa49-d5 COL price VAL 479.0
+
+                                Fig. 13: Example pairs in test sets where Sudowoodo predicts correctly but Ditto does not.
+
+
+  We further verify the result on example pairs where                                              dataset. Each table contains the original row (Original), the top
+Sudowoodo predicts correctly but Ditto does not (Figure                                            candidate corrections proposed by Baran’s candidate generator
+13). For the example pair from the AB dataset, the Jaccard                                         (Candidate), the ground truth correction (Ground Truth) if the
+similarity is relatively low as Ditto predicts it as a non-match,                                  cell is erroneous, and Sudowoodo’s predictions of whether the
+but Sudowoodo correctly predicts it as a match likely by                                           candidate should be taken or not.
+capturing the matching product ID “cli8c” which appears in                                            Notice that the correction candidates can be quite confusing,
+both entries. For the AG dataset example of high Jaccard                                           e.g., replacing language “English” with “eng”, repairing US
+similarity, Sudowoodo correctly predicts it as non-match likely                                    state “al” with “ak”, or “heart failure” with “heart attack”.
+by capturing the price difference.                                                                 All these candidates seem to be valid but the original cell
+  2) Data Cleaning error analysis: In Figure 14, we conduct
+an error analysis on 4 rows sampled from each data cleaning
+  beers:
+                                                   beer_name                style         ounces          abv          ibu         brewery_id           brewery_name
+                       Original            Black Raspberry Nectar           Mead         16.0 ounce     0.08%          N/A              421            Redstone Meadery
+                     Candidate                    Troll Destroyer           Cider            16          0.085       <empty>            426       Pete's Brewing Company
+                    Ground Truth                                                             16          0.08        <empty>
+                     Sudowoodo                           ✗                   ✗               ✓             ✓           ✓                ✗                        ✗
+
+  hospital:
+                                                                                                                                                                                measure_
+                                name               address_1        city     state         zip        county           phone                   owner            condition
+                                                                                                                                                                                  code
+                        mizell memorial                                                                                                voluntary non-profit       heart
+      Original                                   702 n main st      opp        al         36467      covington       3344x33541                                                    hfx1
+                           hospital                                                                                                         - private            failure
+                         eliza coffee    209 north main                                                                                voluntary non-profit      heart
+     Candidate                                                      boaz       ak         36360       chilton        3344933541                                                    hf-1
+                       memorial hospital     street                                                                                          - other             attack
+    Ground Truth                                                                                                     3344933541                                                    hf-1
+    Sudowoodo                     ✗                     ✗               ✗      ✗            ✗            ✗               ✗                      ✗                    ✗                ✓
+
+  rayyan:
+
+                                           article_title                    article_language        journal_title article_jcreated_at article_pagination                      author_list
+
+                         A systematic review and meta-analysis of                                   Indian Journal                                                       {"S. Sarkar", S.
+         Original                                                                 English                                    1/1/14                    29-38
+                        trials of treatment of depression from India                                 of Psychiatry                                                           Grover}
+                                                                                                      European
+                            Fetal lung volume measurements:
+                                                                                                     Journal Of
+      Candidate          determination with MR imaging--effect of                   eng                                      1/14/01                187-93                 {"M. Sinaki"}
+                                                                                                    Anaesthesiolo
+                                      various factors.
+                                                                                                         gy
+    Ground Truth                                                                                                             1/14/01
+     Sudowoodo                                    ✗                                  ✗                   ✗                     ✓                        ✗                         ✗
+  tax:
+                                       f_name         l_name     gender area_code           phone            city          state         zip           salary            rate
+                     Original         Syunichiro      Uckan         M        860          206-8121       MADISON             CT         06443          5000              3.0
+                    Candidate           Shibin        Mossack       F        907          106-8681     ADAMS RUN             NC         6443           10000              3
+               Ground Truth                                                                                                             6443                              3
+                 Sudowoodo               ✗              ✗           ✗         ✗              ✗                 ✗             ✗            ✓             ✗                ✓
+
+Fig. 14: Example repairs of Sudowoodo. The 1st row of each table contains a row sampled from the original {beers, hospital, rayyan, tax}
+table. The 2nd row contains the top correction candidate proposed for each cell. The 3rd row contains the ground truth corrections if the cell
+is the original erroneous otherwise empty. The last row contains the binary predictions from Sudowoodo of whether the candidate correction
+should be taken or not.
+
+                    TABLE XVII: Statistics of EM datasets.
+                                                                is clean so repairs are not necessary. Sudowoodo predicts all
+          Datasets                                              these cases correctly.
+                                    TableA TableB Train+Valid Test                   %pos
+    Abt-Buy (AB)       1,081 1,092        7,659    1,916 10.74%    Among the cells where corrections are needed, Sudowoodo
+Amazon-Google (AG) 1,363 3,226            9,167    2,293 10.18% predicts most cases correctly (5/7). The first mistake of cor-
+        Beer           4,345 3,000         359       91 15.11% recting an abv “0.08%” into “0.085” is due to the ground
+ DBLP-ACM (DA)         2,616 2,294        9,890    2,473 17.96% truth correction not present in the candidate set. The second
+ DBLP-Scholar (DS)     2,616 64,263      22,965    5,742 18.63%
+    Fodors-Zagats       533     331        757      189 11.63%
+                                                                mistake of not correcting “3344x33541” into “3344933541”
+   iTunes-Amazon       6,906 55,923        430      109 24.49% (replacing “x” with “9”) is due to multiple valid replacements
+Walmart-Amazon (WA) 2,554 22,074          8,193    2,049 9.39% exist (any digits from 0 to 9). While candidate generation is
+                                                                currently not in the Sudowoodo pipeline, a promising future
+       TABLE XVIII: F1 scores for fully-supervised EM.          work can be to couple Sudowoodo with a pre-trained sequence
+              DeepMatcher Ditto Sudowoodo (w/o RR) Sudowoodo    generation model such as GPT-2 to generate and select high-
+   Abt-Buy        62.8     89.8     98.3 (+8.5)     98.3 (+8.5) quality corrections in an end-to-end manner.
+ Amazon-Google              70.7           75.6         92.9 (+17.3)        94.5 (+18.9)
+      Beer                  78.8           94.4         100.0 (+5.6)        96.6 (+2.2)
+   DBLP-ACM                 98.5           99.0         100.0 (+1.0)        100.0 (+1.0)
+  DBLP-Scholar              94.7           95.6          98.9 (+3.3)        98.9 (+3.3)
+  Fodors-Zagats             100.0         100.0         100.0 (+0.0)        100.0 (+0.0)
+ iTunes-Amazon              91.2           97.1          98.2 (+1.1)        98.1 (+1.0)
+ Walmart-Amazon             73.6           86.8          95.7 (+8.9)        93.3 (+6.5)
+F. Fully-supervised entity matching                               potential optimization for Sudowoodo is to apply its blocking
+   Besides the semi-supervised setting, Sudowoodo also per-       stage to further reduce the size of the train/test sets which will
+forms well on the fully-supervised setting for the EM task.       naturally increase the F1 score. We exclude this optimization
+For this experiment, we include three additional datasets Beer,   to make the comparison more fair (same in semi-supervised
+Fodors-Zagats, and iTunes-Amazon, where the number of             and unsupervised training).
+labeled data is much less than the datasets used in the semi-        We summarize the results in Table XVIII. Sudowoodo
+supervised learning. The statistics of the datasets are shown     outperforms the previous SOTA matching solution Ditto by
+in table XVII.                                                    up to 18.9% F1 score and 5.2% on average. In 3 out of the
+   We set the learning rate of Sudowoodo to 3e-5 and the          8 tasks, Sudowoodo (w/o RR) achieves the perfect 100% F1
+number of fine-tuning epochs to 40. Since all training exam-      score. The performance gain of Sudowoodo is mainly due to
+ples are used, there is no need to apply the pseudo-labeling      its capability of learning high-quality entity representations
+step. We apply each DA operator listed in Table I to find         and the similarity-aware fine-tuning steps. We also find that the
+the optimal choice for each dataset. In addition to the full-     Redundancy Regularization optimization is useful in situations
+fledged Sudowoodo, we also report the results of Sudowoodo        where the task is relatively more difficult, such as on the
+(w/o RR) which removes the Redundancy Regularization              Amazon-Google dataset.
+optimization in Section IV-C from Sudowoodo. Note that one
+

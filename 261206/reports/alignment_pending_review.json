@@ -1,0 +1,4636 @@
+[
+  {
+    "model": "distilbert",
+    "left_id": "item_00002",
+    "right_id": "item_00010",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "J4"
+    ],
+    "score": 0.6129959225654602,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00001",
+    "right_id": "item_00010",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "J4"
+    ],
+    "score": 0.6159352660179138,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00007",
+    "right_id": "item_00010",
+    "left": {
+      "item_name": "건축물 되메우기및다짐",
+      "specification": "래머 80KG",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기"
+    },
+    "left_cells": [
+      "D32"
+    ],
+    "right_cells": [
+      "J4"
+    ],
+    "score": 0.8951328992843628,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00008",
+    "right_id": "item_00010",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "J4"
+    ],
+    "score": 0.8244396448135376,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00009",
+    "right_id": "item_00010",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "J4"
+    ],
+    "score": 0.8239063024520874,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00006",
+    "right_id": "item_00010",
+    "left": {
+      "item_name": "구조물 되메우기및다짐",
+      "specification": "기계90%,인력10%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기"
+    },
+    "left_cells": [
+      "D31"
+    ],
+    "right_cells": [
+      "J4"
+    ],
+    "score": 0.8170956969261169,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00005",
+    "right_id": "item_00010",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "J4"
+    ],
+    "score": 0.8982266783714294,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00003",
+    "right_id": "item_00010",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "J4"
+    ],
+    "score": 0.8918360471725464,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00004",
+    "right_id": "item_00010",
+    "left": {
+      "item_name": "구조물터파기(토사)",
+      "specification": "기계90%, 인력10%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기"
+    },
+    "left_cells": [
+      "D28"
+    ],
+    "right_cells": [
+      "J4"
+    ],
+    "score": 0.6916133165359497,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00007",
+    "right_id": "item_00011",
+    "left": {
+      "item_name": "건축물 되메우기및다짐",
+      "specification": "래머 80KG",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "터파기"
+    },
+    "left_cells": [
+      "D32"
+    ],
+    "right_cells": [
+      "G4"
+    ],
+    "score": 0.8778929114341736,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00002",
+    "right_id": "item_00011",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "터파기"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "G4"
+    ],
+    "score": 0.3371252715587616,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00001",
+    "right_id": "item_00011",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "터파기"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "G4"
+    ],
+    "score": 0.33772069215774536,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00006",
+    "right_id": "item_00011",
+    "left": {
+      "item_name": "구조물 되메우기및다짐",
+      "specification": "기계90%,인력10%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "터파기"
+    },
+    "left_cells": [
+      "D31"
+    ],
+    "right_cells": [
+      "G4"
+    ],
+    "score": 0.8723894953727722,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00005",
+    "right_id": "item_00011",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "터파기"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "G4"
+    ],
+    "score": 0.8509145975112915,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00008",
+    "right_id": "item_00011",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "터파기"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "G4"
+    ],
+    "score": 0.5258004665374756,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00009",
+    "right_id": "item_00011",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "터파기"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "G4"
+    ],
+    "score": 0.6716045141220093,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00003",
+    "right_id": "item_00011",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "터파기"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "G4"
+    ],
+    "score": 0.8444377779960632,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00004",
+    "right_id": "item_00011",
+    "left": {
+      "item_name": "구조물터파기(토사)",
+      "specification": "기계90%, 인력10%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "터파기"
+    },
+    "left_cells": [
+      "D28"
+    ],
+    "right_cells": [
+      "G4"
+    ],
+    "score": 0.8876622915267944,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00002",
+    "right_id": "item_00012",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 노상",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "C4"
+    ],
+    "score": 0.38377922773361206,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00008",
+    "right_id": "item_00012",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 노상",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "C4"
+    ],
+    "score": 0.37657347321510315,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00009",
+    "right_id": "item_00012",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 노상",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "C4"
+    ],
+    "score": 0.3284320831298828,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00005",
+    "right_id": "item_00012",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 노상",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "C4"
+    ],
+    "score": 0.28538328409194946,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00003",
+    "right_id": "item_00012",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 노상",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "C4"
+    ],
+    "score": 0.38225314021110535,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00001",
+    "right_id": "item_00013",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 노체",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "D4"
+    ],
+    "score": 0.36366045475006104,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00008",
+    "right_id": "item_00013",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 노체",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "D4"
+    ],
+    "score": 0.3719462454319,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00009",
+    "right_id": "item_00013",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 노체",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "D4"
+    ],
+    "score": 0.3362489938735962,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00005",
+    "right_id": "item_00013",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 노체",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "D4"
+    ],
+    "score": 0.2876758575439453,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00003",
+    "right_id": "item_00013",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 노체",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "D4"
+    ],
+    "score": 0.37889862060546875,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00002",
+    "right_id": "item_00014",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 비다짐",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "B4"
+    ],
+    "score": 0.4133806824684143,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00001",
+    "right_id": "item_00014",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 비다짐",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "B4"
+    ],
+    "score": 0.414333701133728,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00007",
+    "right_id": "item_00014",
+    "left": {
+      "item_name": "건축물 되메우기및다짐",
+      "specification": "래머 80KG",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 비다짐",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D32"
+    ],
+    "right_cells": [
+      "B4"
+    ],
+    "score": 0.6666580438613892,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00008",
+    "right_id": "item_00014",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 비다짐",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "B4"
+    ],
+    "score": 0.504874050617218,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00009",
+    "right_id": "item_00014",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 비다짐",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "B4"
+    ],
+    "score": 0.41404885053634644,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00006",
+    "right_id": "item_00014",
+    "left": {
+      "item_name": "구조물 되메우기및다짐",
+      "specification": "기계90%,인력10%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 비다짐",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D31"
+    ],
+    "right_cells": [
+      "B4"
+    ],
+    "score": 0.4385857582092285,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00005",
+    "right_id": "item_00014",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 비다짐",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "B4"
+    ],
+    "score": 0.3729898929595947,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00003",
+    "right_id": "item_00014",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 비다짐",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "B4"
+    ],
+    "score": 0.3818083703517914,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00002",
+    "right_id": "item_00015",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 토사",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "E4"
+    ],
+    "score": 0.41786131262779236,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00001",
+    "right_id": "item_00015",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 토사",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "E4"
+    ],
+    "score": 0.451720654964447,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00008",
+    "right_id": "item_00015",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 토사",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "E4"
+    ],
+    "score": 0.7422037720680237,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00009",
+    "right_id": "item_00015",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 토사",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "E4"
+    ],
+    "score": 0.684360146522522,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00005",
+    "right_id": "item_00015",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 토사",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "E4"
+    ],
+    "score": 0.6421793103218079,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00004",
+    "right_id": "item_00015",
+    "left": {
+      "item_name": "구조물터파기(토사)",
+      "specification": "기계90%, 인력10%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 토사",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D28"
+    ],
+    "right_cells": [
+      "E4"
+    ],
+    "score": 0.29997649788856506,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00002",
+    "right_id": "item_00016",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 풍화암",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "F4"
+    ],
+    "score": 0.4080650806427002,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00001",
+    "right_id": "item_00016",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 풍화암",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "F4"
+    ],
+    "score": 0.4461166560649872,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00007",
+    "right_id": "item_00016",
+    "left": {
+      "item_name": "건축물 되메우기및다짐",
+      "specification": "래머 80KG",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 풍화암",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D32"
+    ],
+    "right_cells": [
+      "F4"
+    ],
+    "score": 0.3380261957645416,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00008",
+    "right_id": "item_00016",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 풍화암",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "F4"
+    ],
+    "score": 0.49942201375961304,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00009",
+    "right_id": "item_00016",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 풍화암",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "F4"
+    ],
+    "score": 0.4015709161758423,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00005",
+    "right_id": "item_00016",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 풍화암",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "F4"
+    ],
+    "score": 0.37491288781166077,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00003",
+    "right_id": "item_00016",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 풍화암",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "F4"
+    ],
+    "score": 0.4044501781463623,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00002",
+    "right_id": "item_00017",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "우수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "G5",
+      "I5"
+    ],
+    "score": 0.37028631567955017,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00001",
+    "right_id": "item_00017",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "우수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "G5",
+      "I5"
+    ],
+    "score": 0.37054532766342163,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00007",
+    "right_id": "item_00017",
+    "left": {
+      "item_name": "건축물 되메우기및다짐",
+      "specification": "래머 80KG",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "우수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D32"
+    ],
+    "right_cells": [
+      "G5",
+      "I5"
+    ],
+    "score": 0.819343626499176,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00008",
+    "right_id": "item_00017",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "우수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "G5",
+      "I5"
+    ],
+    "score": 0.6164259314537048,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00009",
+    "right_id": "item_00017",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "우수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "G5",
+      "I5"
+    ],
+    "score": 0.6510438919067383,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00005",
+    "right_id": "item_00017",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "우수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "G5",
+      "I5"
+    ],
+    "score": 0.8383285403251648,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00003",
+    "right_id": "item_00017",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "우수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "G5",
+      "I5"
+    ],
+    "score": 0.7418007254600525,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00002",
+    "right_id": "item_00018",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "오수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "G6",
+      "I6"
+    ],
+    "score": 0.34590932726860046,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00001",
+    "right_id": "item_00018",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "오수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "G6",
+      "I6"
+    ],
+    "score": 0.3460889756679535,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00007",
+    "right_id": "item_00018",
+    "left": {
+      "item_name": "건축물 되메우기및다짐",
+      "specification": "래머 80KG",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "오수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D32"
+    ],
+    "right_cells": [
+      "G6",
+      "I6"
+    ],
+    "score": 0.8170045614242554,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00008",
+    "right_id": "item_00018",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "오수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "G6",
+      "I6"
+    ],
+    "score": 0.515885055065155,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00009",
+    "right_id": "item_00018",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "오수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "G6",
+      "I6"
+    ],
+    "score": 0.6251906752586365,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00005",
+    "right_id": "item_00018",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "오수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "G6",
+      "I6"
+    ],
+    "score": 0.8380604982376099,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00003",
+    "right_id": "item_00018",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "오수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "G6",
+      "I6"
+    ],
+    "score": 0.7482188940048218,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00002",
+    "right_id": "item_00019",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "상수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "G7",
+      "I7"
+    ],
+    "score": 0.3669809401035309,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00001",
+    "right_id": "item_00019",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "상수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "G7",
+      "I7"
+    ],
+    "score": 0.36946916580200195,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00007",
+    "right_id": "item_00019",
+    "left": {
+      "item_name": "건축물 되메우기및다짐",
+      "specification": "래머 80KG",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "상수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D32"
+    ],
+    "right_cells": [
+      "G7",
+      "I7"
+    ],
+    "score": 0.8182973265647888,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00008",
+    "right_id": "item_00019",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "상수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "G7",
+      "I7"
+    ],
+    "score": 0.5438764095306396,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00009",
+    "right_id": "item_00019",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "상수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "G7",
+      "I7"
+    ],
+    "score": 0.6505477428436279,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00005",
+    "right_id": "item_00019",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "상수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "G7",
+      "I7"
+    ],
+    "score": 0.8381044864654541,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00003",
+    "right_id": "item_00019",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "상수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "G7",
+      "I7"
+    ],
+    "score": 0.7404253482818604,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00002",
+    "right_id": "item_00020",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부대공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "G8",
+      "I8"
+    ],
+    "score": 0.3974807560443878,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00001",
+    "right_id": "item_00020",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부대공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "G8",
+      "I8"
+    ],
+    "score": 0.3940940499305725,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00007",
+    "right_id": "item_00020",
+    "left": {
+      "item_name": "건축물 되메우기및다짐",
+      "specification": "래머 80KG",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부대공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D32"
+    ],
+    "right_cells": [
+      "G8",
+      "I8"
+    ],
+    "score": 0.8134487271308899,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00008",
+    "right_id": "item_00020",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부대공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "G8",
+      "I8"
+    ],
+    "score": 0.5708029866218567,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00009",
+    "right_id": "item_00020",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부대공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "G8",
+      "I8"
+    ],
+    "score": 0.7051432728767395,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00005",
+    "right_id": "item_00020",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부대공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "G8",
+      "I8"
+    ],
+    "score": 0.7638465166091919,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00003",
+    "right_id": "item_00020",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부대공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "G8",
+      "I8"
+    ],
+    "score": 0.7110658884048462,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00002",
+    "right_id": "item_00021",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "구조물공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "G9",
+      "I9"
+    ],
+    "score": 0.3039686381816864,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00007",
+    "right_id": "item_00021",
+    "left": {
+      "item_name": "건축물 되메우기및다짐",
+      "specification": "래머 80KG",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "구조물공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D32"
+    ],
+    "right_cells": [
+      "G9",
+      "I9"
+    ],
+    "score": 0.7623158097267151,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00001",
+    "right_id": "item_00021",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "구조물공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "G9",
+      "I9"
+    ],
+    "score": 0.3039686381816864,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00008",
+    "right_id": "item_00021",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "구조물공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "G9",
+      "I9"
+    ],
+    "score": 0.35959333181381226,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00009",
+    "right_id": "item_00021",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "구조물공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "G9",
+      "I9"
+    ],
+    "score": 0.5927664637565613,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00005",
+    "right_id": "item_00021",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "구조물공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "G9",
+      "I9"
+    ],
+    "score": 0.6214148998260498,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00003",
+    "right_id": "item_00021",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "구조물공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "G9",
+      "I9"
+    ],
+    "score": 0.6618235111236572,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00002",
+    "right_id": "item_00022",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "건축터파기 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "H10",
+      "J10"
+    ],
+    "score": 0.32849687337875366,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00001",
+    "right_id": "item_00022",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "건축터파기 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "H10",
+      "J10"
+    ],
+    "score": 0.32849687337875366,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00008",
+    "right_id": "item_00022",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "건축터파기 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "H10",
+      "J10"
+    ],
+    "score": 0.527480959892273,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00009",
+    "right_id": "item_00022",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "건축터파기 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "H10",
+      "J10"
+    ],
+    "score": 0.6735137104988098,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00006",
+    "right_id": "item_00022",
+    "left": {
+      "item_name": "구조물 되메우기및다짐",
+      "specification": "기계90%,인력10%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "건축터파기 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D31"
+    ],
+    "right_cells": [
+      "H10",
+      "J10"
+    ],
+    "score": 0.9077517986297607,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00003",
+    "right_id": "item_00022",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "건축터파기 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "H10",
+      "J10"
+    ],
+    "score": 0.8615677356719971,
+    "review_label": null
+  },
+  {
+    "model": "distilbert",
+    "left_id": "item_00004",
+    "right_id": "item_00022",
+    "left": {
+      "item_name": "구조물터파기(토사)",
+      "specification": "기계90%, 인력10%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "건축터파기 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D28"
+    ],
+    "right_cells": [
+      "H10",
+      "J10"
+    ],
+    "score": 0.9864572286605835,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00007",
+    "right_id": "item_00010",
+    "left": {
+      "item_name": "건축물 되메우기및다짐",
+      "specification": "래머 80KG",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기"
+    },
+    "left_cells": [
+      "D32"
+    ],
+    "right_cells": [
+      "J4"
+    ],
+    "score": 0.8951328992843628,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00006",
+    "right_id": "item_00010",
+    "left": {
+      "item_name": "구조물 되메우기및다짐",
+      "specification": "기계90%,인력10%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기"
+    },
+    "left_cells": [
+      "D31"
+    ],
+    "right_cells": [
+      "J4"
+    ],
+    "score": 0.8170956969261169,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00005",
+    "right_id": "item_00010",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "J4"
+    ],
+    "score": 0.8982266783714294,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00004",
+    "right_id": "item_00010",
+    "left": {
+      "item_name": "구조물터파기(토사)",
+      "specification": "기계90%, 인력10%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기"
+    },
+    "left_cells": [
+      "D28"
+    ],
+    "right_cells": [
+      "J4"
+    ],
+    "score": 0.6916133165359497,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00001",
+    "right_id": "item_00010",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "J4"
+    ],
+    "score": 0.6159352660179138,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00002",
+    "right_id": "item_00010",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "J4"
+    ],
+    "score": 0.6129959225654602,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00008",
+    "right_id": "item_00010",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "J4"
+    ],
+    "score": 0.8244396448135376,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00009",
+    "right_id": "item_00010",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "J4"
+    ],
+    "score": 0.8239063024520874,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00003",
+    "right_id": "item_00010",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "J4"
+    ],
+    "score": 0.8918360471725464,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00005",
+    "right_id": "item_00011",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "터파기"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "G4"
+    ],
+    "score": 0.8509145975112915,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00006",
+    "right_id": "item_00011",
+    "left": {
+      "item_name": "구조물 되메우기및다짐",
+      "specification": "기계90%,인력10%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "터파기"
+    },
+    "left_cells": [
+      "D31"
+    ],
+    "right_cells": [
+      "G4"
+    ],
+    "score": 0.8723894953727722,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00007",
+    "right_id": "item_00011",
+    "left": {
+      "item_name": "건축물 되메우기및다짐",
+      "specification": "래머 80KG",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "터파기"
+    },
+    "left_cells": [
+      "D32"
+    ],
+    "right_cells": [
+      "G4"
+    ],
+    "score": 0.8778929114341736,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00004",
+    "right_id": "item_00011",
+    "left": {
+      "item_name": "구조물터파기(토사)",
+      "specification": "기계90%, 인력10%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "터파기"
+    },
+    "left_cells": [
+      "D28"
+    ],
+    "right_cells": [
+      "G4"
+    ],
+    "score": 0.8876622915267944,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00008",
+    "right_id": "item_00011",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "터파기"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "G4"
+    ],
+    "score": 0.5258004665374756,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00001",
+    "right_id": "item_00011",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "터파기"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "G4"
+    ],
+    "score": 0.33772069215774536,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00003",
+    "right_id": "item_00011",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "터파기"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "G4"
+    ],
+    "score": 0.8444377779960632,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00009",
+    "right_id": "item_00011",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "터파기"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "G4"
+    ],
+    "score": 0.6716045141220093,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00002",
+    "right_id": "item_00011",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "터파기"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "G4"
+    ],
+    "score": 0.3371252715587616,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00005",
+    "right_id": "item_00012",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 노상",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "C4"
+    ],
+    "score": 0.28538328409194946,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00008",
+    "right_id": "item_00012",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 노상",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "C4"
+    ],
+    "score": 0.37657347321510315,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00009",
+    "right_id": "item_00012",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 노상",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "C4"
+    ],
+    "score": 0.3284320831298828,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00002",
+    "right_id": "item_00012",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 노상",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "C4"
+    ],
+    "score": 0.38377922773361206,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00003",
+    "right_id": "item_00012",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 노상",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "C4"
+    ],
+    "score": 0.38225314021110535,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00001",
+    "right_id": "item_00013",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 노체",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "D4"
+    ],
+    "score": 0.36366045475006104,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00005",
+    "right_id": "item_00013",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 노체",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "D4"
+    ],
+    "score": 0.2876758575439453,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00008",
+    "right_id": "item_00013",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 노체",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "D4"
+    ],
+    "score": 0.3719462454319,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00009",
+    "right_id": "item_00013",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 노체",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "D4"
+    ],
+    "score": 0.3362489938735962,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00003",
+    "right_id": "item_00013",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 노체",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "D4"
+    ],
+    "score": 0.37889862060546875,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00007",
+    "right_id": "item_00014",
+    "left": {
+      "item_name": "건축물 되메우기및다짐",
+      "specification": "래머 80KG",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 비다짐",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D32"
+    ],
+    "right_cells": [
+      "B4"
+    ],
+    "score": 0.6666580438613892,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00006",
+    "right_id": "item_00014",
+    "left": {
+      "item_name": "구조물 되메우기및다짐",
+      "specification": "기계90%,인력10%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 비다짐",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D31"
+    ],
+    "right_cells": [
+      "B4"
+    ],
+    "score": 0.4385857582092285,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00001",
+    "right_id": "item_00014",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 비다짐",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "B4"
+    ],
+    "score": 0.414333701133728,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00008",
+    "right_id": "item_00014",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 비다짐",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "B4"
+    ],
+    "score": 0.504874050617218,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00002",
+    "right_id": "item_00014",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 비다짐",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "B4"
+    ],
+    "score": 0.4133806824684143,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00005",
+    "right_id": "item_00014",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 비다짐",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "B4"
+    ],
+    "score": 0.3729898929595947,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00009",
+    "right_id": "item_00014",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 비다짐",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "B4"
+    ],
+    "score": 0.41404885053634644,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00003",
+    "right_id": "item_00014",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 비다짐",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "성토"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "B4"
+    ],
+    "score": 0.3818083703517914,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00005",
+    "right_id": "item_00015",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 토사",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "E4"
+    ],
+    "score": 0.6421793103218079,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00008",
+    "right_id": "item_00015",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 토사",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "E4"
+    ],
+    "score": 0.7422037720680237,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00009",
+    "right_id": "item_00015",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 토사",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "E4"
+    ],
+    "score": 0.684360146522522,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00004",
+    "right_id": "item_00015",
+    "left": {
+      "item_name": "구조물터파기(토사)",
+      "specification": "기계90%, 인력10%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 토사",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D28"
+    ],
+    "right_cells": [
+      "E4"
+    ],
+    "score": 0.29997649788856506,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00001",
+    "right_id": "item_00015",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 토사",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "E4"
+    ],
+    "score": 0.451720654964447,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00002",
+    "right_id": "item_00015",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 토사",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "E4"
+    ],
+    "score": 0.41786131262779236,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00007",
+    "right_id": "item_00016",
+    "left": {
+      "item_name": "건축물 되메우기및다짐",
+      "specification": "래머 80KG",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 풍화암",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D32"
+    ],
+    "right_cells": [
+      "F4"
+    ],
+    "score": 0.3380261957645416,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00005",
+    "right_id": "item_00016",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 풍화암",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "F4"
+    ],
+    "score": 0.37491288781166077,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00009",
+    "right_id": "item_00016",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 풍화암",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "F4"
+    ],
+    "score": 0.4015709161758423,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00008",
+    "right_id": "item_00016",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 풍화암",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "F4"
+    ],
+    "score": 0.49942201375961304,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00001",
+    "right_id": "item_00016",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 풍화암",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "F4"
+    ],
+    "score": 0.4461166560649872,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00002",
+    "right_id": "item_00016",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 풍화암",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "F4"
+    ],
+    "score": 0.4080650806427002,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00003",
+    "right_id": "item_00016",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부지정지토공 풍화암",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "절토"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "F4"
+    ],
+    "score": 0.4044501781463623,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00007",
+    "right_id": "item_00017",
+    "left": {
+      "item_name": "건축물 되메우기및다짐",
+      "specification": "래머 80KG",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "우수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D32"
+    ],
+    "right_cells": [
+      "G5",
+      "I5"
+    ],
+    "score": 0.819343626499176,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00005",
+    "right_id": "item_00017",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "우수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "G5",
+      "I5"
+    ],
+    "score": 0.8383285403251648,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00008",
+    "right_id": "item_00017",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "우수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "G5",
+      "I5"
+    ],
+    "score": 0.6164259314537048,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00001",
+    "right_id": "item_00017",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "우수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "G5",
+      "I5"
+    ],
+    "score": 0.37054532766342163,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00002",
+    "right_id": "item_00017",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "우수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "G5",
+      "I5"
+    ],
+    "score": 0.37028631567955017,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00009",
+    "right_id": "item_00017",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "우수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "G5",
+      "I5"
+    ],
+    "score": 0.6510438919067383,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00003",
+    "right_id": "item_00017",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "우수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "G5",
+      "I5"
+    ],
+    "score": 0.7418007254600525,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00007",
+    "right_id": "item_00018",
+    "left": {
+      "item_name": "건축물 되메우기및다짐",
+      "specification": "래머 80KG",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "오수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D32"
+    ],
+    "right_cells": [
+      "G6",
+      "I6"
+    ],
+    "score": 0.8170045614242554,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00005",
+    "right_id": "item_00018",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "오수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "G6",
+      "I6"
+    ],
+    "score": 0.8380604982376099,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00001",
+    "right_id": "item_00018",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "오수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "G6",
+      "I6"
+    ],
+    "score": 0.3460889756679535,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00002",
+    "right_id": "item_00018",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "오수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "G6",
+      "I6"
+    ],
+    "score": 0.34590932726860046,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00008",
+    "right_id": "item_00018",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "오수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "G6",
+      "I6"
+    ],
+    "score": 0.515885055065155,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00009",
+    "right_id": "item_00018",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "오수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "G6",
+      "I6"
+    ],
+    "score": 0.6251906752586365,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00003",
+    "right_id": "item_00018",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "오수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "G6",
+      "I6"
+    ],
+    "score": 0.7482188940048218,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00005",
+    "right_id": "item_00019",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "상수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "G7",
+      "I7"
+    ],
+    "score": 0.8381044864654541,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00007",
+    "right_id": "item_00019",
+    "left": {
+      "item_name": "건축물 되메우기및다짐",
+      "specification": "래머 80KG",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "상수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D32"
+    ],
+    "right_cells": [
+      "G7",
+      "I7"
+    ],
+    "score": 0.8182973265647888,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00001",
+    "right_id": "item_00019",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "상수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "G7",
+      "I7"
+    ],
+    "score": 0.36946916580200195,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00002",
+    "right_id": "item_00019",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "상수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "G7",
+      "I7"
+    ],
+    "score": 0.3669809401035309,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00008",
+    "right_id": "item_00019",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "상수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "G7",
+      "I7"
+    ],
+    "score": 0.5438764095306396,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00003",
+    "right_id": "item_00019",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "상수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "G7",
+      "I7"
+    ],
+    "score": 0.7404253482818604,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00009",
+    "right_id": "item_00019",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "상수공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "G7",
+      "I7"
+    ],
+    "score": 0.6505477428436279,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00005",
+    "right_id": "item_00020",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부대공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "G8",
+      "I8"
+    ],
+    "score": 0.7638465166091919,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00007",
+    "right_id": "item_00020",
+    "left": {
+      "item_name": "건축물 되메우기및다짐",
+      "specification": "래머 80KG",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부대공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D32"
+    ],
+    "right_cells": [
+      "G8",
+      "I8"
+    ],
+    "score": 0.8134487271308899,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00001",
+    "right_id": "item_00020",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부대공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "G8",
+      "I8"
+    ],
+    "score": 0.3940940499305725,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00002",
+    "right_id": "item_00020",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부대공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "G8",
+      "I8"
+    ],
+    "score": 0.3974807560443878,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00008",
+    "right_id": "item_00020",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부대공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "G8",
+      "I8"
+    ],
+    "score": 0.5708029866218567,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00009",
+    "right_id": "item_00020",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부대공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "G8",
+      "I8"
+    ],
+    "score": 0.7051432728767395,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00003",
+    "right_id": "item_00020",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "부대공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "G8",
+      "I8"
+    ],
+    "score": 0.7110658884048462,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00005",
+    "right_id": "item_00021",
+    "left": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "구조물공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D29"
+    ],
+    "right_cells": [
+      "G9",
+      "I9"
+    ],
+    "score": 0.6214148998260498,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00007",
+    "right_id": "item_00021",
+    "left": {
+      "item_name": "건축물 되메우기및다짐",
+      "specification": "래머 80KG",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "구조물공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D32"
+    ],
+    "right_cells": [
+      "G9",
+      "I9"
+    ],
+    "score": 0.7623158097267151,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00008",
+    "right_id": "item_00021",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "구조물공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "G9",
+      "I9"
+    ],
+    "score": 0.35959333181381226,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00002",
+    "right_id": "item_00021",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "구조물공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "G9",
+      "I9"
+    ],
+    "score": 0.3039686381816864,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00001",
+    "right_id": "item_00021",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "구조물공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "G9",
+      "I9"
+    ],
+    "score": 0.3039686381816864,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00003",
+    "right_id": "item_00021",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "구조물공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "G9",
+      "I9"
+    ],
+    "score": 0.6618235111236572,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00009",
+    "right_id": "item_00021",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "구조물공 기계90%+인력10%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "G9",
+      "I9"
+    ],
+    "score": 0.5927664637565613,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00006",
+    "right_id": "item_00022",
+    "left": {
+      "item_name": "구조물 되메우기및다짐",
+      "specification": "기계90%,인력10%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "건축터파기 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D31"
+    ],
+    "right_cells": [
+      "H10",
+      "J10"
+    ],
+    "score": 0.9077517986297607,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00004",
+    "right_id": "item_00022",
+    "left": {
+      "item_name": "구조물터파기(토사)",
+      "specification": "기계90%, 인력10%",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "건축터파기 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D28"
+    ],
+    "right_cells": [
+      "H10",
+      "J10"
+    ],
+    "score": 0.9864572286605835,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00008",
+    "right_id": "item_00022",
+    "left": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "건축터파기 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D34"
+    ],
+    "right_cells": [
+      "H10",
+      "J10"
+    ],
+    "score": 0.527480959892273,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00002",
+    "right_id": "item_00022",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "건축터파기 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D24"
+    ],
+    "right_cells": [
+      "H10",
+      "J10"
+    ],
+    "score": 0.32849687337875366,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00001",
+    "right_id": "item_00022",
+    "left": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "건축터파기 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D23"
+    ],
+    "right_cells": [
+      "H10",
+      "J10"
+    ],
+    "score": 0.32849687337875366,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00003",
+    "right_id": "item_00022",
+    "left": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "건축터파기 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D26"
+    ],
+    "right_cells": [
+      "H10",
+      "J10"
+    ],
+    "score": 0.8615677356719971,
+    "review_label": null
+  },
+  {
+    "model": "distilbert_multilingual",
+    "left_id": "item_00009",
+    "right_id": "item_00022",
+    "left": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "quantity_unit": "㎥",
+      "work_category": "1-1. 토공사"
+    },
+    "right": {
+      "item_name": "건축터파기 기계100%",
+      "specification": "xx",
+      "quantity_unit": "㎥",
+      "work_category": "되메우기 / 터파기"
+    },
+    "left_cells": [
+      "D35"
+    ],
+    "right_cells": [
+      "H10",
+      "J10"
+    ],
+    "score": 0.6735137104988098,
+    "review_label": null
+  }
+]

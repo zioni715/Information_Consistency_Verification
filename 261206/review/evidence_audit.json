@@ -1,0 +1,746 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "reference_count",
+      "actual": 9,
+      "expected": 9,
+      "passed": true
+    },
+    {
+      "name": "original_hash_d01",
+      "actual": "f0611c43f47370618b89dd6797cab216792b065b98d6605e4f66ad22bae8a2f9",
+      "expected": "f0611c43f47370618b89dd6797cab216792b065b98d6605e4f66ad22bae8a2f9",
+      "passed": true
+    },
+    {
+      "name": "original_hash_d02",
+      "actual": "6a49bd9aea8b4859f27c5758aa44839a1661794896edf572f416f6c18f08cbaf",
+      "expected": "6a49bd9aea8b4859f27c5758aa44839a1661794896edf572f416f6c18f08cbaf",
+      "passed": true
+    },
+    {
+      "name": "bill_earthwork_r023_rounding",
+      "actual": "4041",
+      "expected": "4041.0",
+      "passed": true
+    },
+    {
+      "name": "bill_earthwork_r024_rounding",
+      "actual": "33560",
+      "expected": "33560.0",
+      "passed": true
+    },
+    {
+      "name": "bill_earthwork_r026_rounding",
+      "actual": "182",
+      "expected": "182.0",
+      "passed": true
+    },
+    {
+      "name": "bill_earthwork_r028_rounding",
+      "actual": "16210",
+      "expected": "16210",
+      "passed": true
+    },
+    {
+      "name": "bill_earthwork_r029_rounding",
+      "actual": "83714",
+      "expected": "83714.0",
+      "passed": true
+    },
+    {
+      "name": "bill_earthwork_r031_rounding",
+      "actual": "13106",
+      "expected": "13106",
+      "passed": true
+    },
+    {
+      "name": "bill_earthwork_r032_rounding",
+      "actual": "11604",
+      "expected": "11604.0",
+      "passed": true
+    },
+    {
+      "name": "bill_earthwork_r034_rounding",
+      "actual": "86819",
+      "expected": "86819",
+      "passed": true
+    },
+    {
+      "name": "bill_earthwork_r035_rounding",
+      "actual": "56234",
+      "expected": "56234.0",
+      "passed": true
+    },
+    {
+      "name": "extracted_cells",
+      "actual": 207,
+      "expected": 207,
+      "passed": true
+    },
+    {
+      "name": "distinct_extracted_cells",
+      "actual": 207,
+      "expected": 207,
+      "passed": true
+    },
+    {
+      "name": "run_records_d01_s002",
+      "actual": 9,
+      "expected": 9,
+      "passed": true
+    },
+    {
+      "name": "run_records_d02_s001",
+      "actual": 37,
+      "expected": 37,
+      "passed": true
+    },
+    {
+      "name": "run_records_d02_s002",
+      "actual": 161,
+      "expected": 161,
+      "passed": true
+    },
+    {
+      "name": "surviving_relations",
+      "actual": 7,
+      "expected": 7,
+      "passed": true
+    },
+    {
+      "name": "component_edges",
+      "actual": 17,
+      "expected": 17,
+      "passed": true
+    },
+    {
+      "name": "available_component_edges",
+      "actual": 15,
+      "expected": 15,
+      "passed": true
+    },
+    {
+      "name": "distilbert_pretrained_1_relations",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "distilbert_pretrained_1_edges",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "distilbert_pretrained_5_relations",
+      "actual": 4,
+      "expected": 4,
+      "passed": true
+    },
+    {
+      "name": "distilbert_pretrained_5_edges",
+      "actual": 8,
+      "expected": 8,
+      "passed": true
+    },
+    {
+      "name": "distilbert_pretrained_10_relations",
+      "actual": 7,
+      "expected": 7,
+      "passed": true
+    },
+    {
+      "name": "distilbert_pretrained_10_edges",
+      "actual": 15,
+      "expected": 15,
+      "passed": true
+    },
+    {
+      "name": "distilbert_pretrained_20_relations",
+      "actual": 7,
+      "expected": 7,
+      "passed": true
+    },
+    {
+      "name": "distilbert_pretrained_20_edges",
+      "actual": 15,
+      "expected": 15,
+      "passed": true
+    },
+    {
+      "name": "distilbert_ssl_1_relations",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "distilbert_ssl_1_edges",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "distilbert_ssl_5_relations",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "distilbert_ssl_5_edges",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "distilbert_ssl_10_relations",
+      "actual": 7,
+      "expected": 7,
+      "passed": true
+    },
+    {
+      "name": "distilbert_ssl_10_edges",
+      "actual": 15,
+      "expected": 15,
+      "passed": true
+    },
+    {
+      "name": "distilbert_ssl_20_relations",
+      "actual": 7,
+      "expected": 7,
+      "passed": true
+    },
+    {
+      "name": "distilbert_ssl_20_edges",
+      "actual": 15,
+      "expected": 15,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_pretrained_1_relations",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_pretrained_1_edges",
+      "actual": 7,
+      "expected": 7,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_pretrained_5_relations",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_pretrained_5_edges",
+      "actual": 14,
+      "expected": 14,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_pretrained_10_relations",
+      "actual": 7,
+      "expected": 7,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_pretrained_10_edges",
+      "actual": 15,
+      "expected": 15,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_pretrained_20_relations",
+      "actual": 7,
+      "expected": 7,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_pretrained_20_edges",
+      "actual": 15,
+      "expected": 15,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_ssl_1_relations",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_ssl_1_edges",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_ssl_5_relations",
+      "actual": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_ssl_5_edges",
+      "actual": 14,
+      "expected": 14,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_ssl_10_relations",
+      "actual": 7,
+      "expected": 7,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_ssl_10_edges",
+      "actual": 15,
+      "expected": 15,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_ssl_20_relations",
+      "actual": 7,
+      "expected": 7,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_ssl_20_edges",
+      "actual": 15,
+      "expected": 15,
+      "passed": true
+    },
+    {
+      "name": "distilbert_smutf_base_match_accepted",
+      "actual": 115,
+      "expected": 115,
+      "passed": true
+    },
+    {
+      "name": "distilbert_smutf_base_match_known",
+      "actual": 15,
+      "expected": 15,
+      "passed": true
+    },
+    {
+      "name": "distilbert_smutf_base_match_relations",
+      "actual": 7,
+      "expected": 7,
+      "passed": true
+    },
+    {
+      "name": "distilbert_smutf_provisional_match_accepted",
+      "actual": 106,
+      "expected": 106,
+      "passed": true
+    },
+    {
+      "name": "distilbert_smutf_provisional_match_known",
+      "actual": 15,
+      "expected": 15,
+      "passed": true
+    },
+    {
+      "name": "distilbert_smutf_provisional_match_relations",
+      "actual": 7,
+      "expected": 7,
+      "passed": true
+    },
+    {
+      "name": "distilbert_smutf_tag_zeroed_match_accepted",
+      "actual": 115,
+      "expected": 115,
+      "passed": true
+    },
+    {
+      "name": "distilbert_smutf_tag_zeroed_match_known",
+      "actual": 15,
+      "expected": 15,
+      "passed": true
+    },
+    {
+      "name": "distilbert_smutf_tag_zeroed_match_relations",
+      "actual": 7,
+      "expected": 7,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_smutf_base_match_accepted",
+      "actual": 115,
+      "expected": 115,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_smutf_base_match_known",
+      "actual": 15,
+      "expected": 15,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_smutf_base_match_relations",
+      "actual": 7,
+      "expected": 7,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_smutf_provisional_match_accepted",
+      "actual": 106,
+      "expected": 106,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_smutf_provisional_match_known",
+      "actual": 15,
+      "expected": 15,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_smutf_provisional_match_relations",
+      "actual": 7,
+      "expected": 7,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_smutf_tag_zeroed_match_accepted",
+      "actual": 115,
+      "expected": 115,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_smutf_tag_zeroed_match_known",
+      "actual": 15,
+      "expected": 15,
+      "passed": true
+    },
+    {
+      "name": "distilbert_multilingual_smutf_tag_zeroed_match_relations",
+      "actual": 7,
+      "expected": 7,
+      "passed": true
+    },
+    {
+      "name": "verification_pair_terminals",
+      "actual": {
+        "held_different_earthwork_operation": 104,
+        "held_numeric_role_unit_or_multiplicity": 2
+      },
+      "expected": {
+        "held_different_earthwork_operation": 104,
+        "held_numeric_role_unit_or_multiplicity": 2
+      },
+      "passed": true
+    },
+    {
+      "name": "verification_pair_count",
+      "actual": 106,
+      "expected": 106,
+      "passed": true
+    },
+    {
+      "name": "all_raw_verification_pairs_held",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "trace_count",
+      "actual": 9,
+      "expected": 9,
+      "passed": true
+    },
+    {
+      "name": "trace_outcomes",
+      "actual": {
+        "deferred_before_numerical_decision": 7,
+        "not_reached_upstream": 2
+      },
+      "expected": {
+        "deferred_before_numerical_decision": 7,
+        "not_reached_upstream": 2
+      },
+      "passed": true
+    },
+    {
+      "name": "condition_same_project",
+      "actual": 106,
+      "expected": 106,
+      "passed": true
+    },
+    {
+      "name": "condition_operation_overlap",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "condition_has_comparison",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "condition_metadata_compatible",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "condition_period_known",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    }
+  ],
+  "retrieval_conditional_metrics": [
+    {
+      "model": "distilbert",
+      "stage": "pretrained",
+      "k": 1,
+      "relation_hits": 1,
+      "full_denominator": 9,
+      "conditional_denominator": 7,
+      "full_rate": 0.1111111111111111,
+      "conditional_rate": 0.14285714285714285,
+      "edge_hits": 1,
+      "full_edge_denominator": 17,
+      "conditional_edge_denominator": 15,
+      "candidate_pairs": 13,
+      "candidate_pair_reduction": 0.8888888888888888
+    },
+    {
+      "model": "distilbert",
+      "stage": "pretrained",
+      "k": 5,
+      "relation_hits": 4,
+      "full_denominator": 9,
+      "conditional_denominator": 7,
+      "full_rate": 0.4444444444444444,
+      "conditional_rate": 0.5714285714285714,
+      "edge_hits": 8,
+      "full_edge_denominator": 17,
+      "conditional_edge_denominator": 15,
+      "candidate_pairs": 65,
+      "candidate_pair_reduction": 0.4444444444444444
+    },
+    {
+      "model": "distilbert",
+      "stage": "pretrained",
+      "k": 10,
+      "relation_hits": 7,
+      "full_denominator": 9,
+      "conditional_denominator": 7,
+      "full_rate": 0.7777777777777778,
+      "conditional_rate": 1.0,
+      "edge_hits": 15,
+      "full_edge_denominator": 17,
+      "conditional_edge_denominator": 15,
+      "candidate_pairs": 117,
+      "candidate_pair_reduction": 0.0
+    },
+    {
+      "model": "distilbert",
+      "stage": "pretrained",
+      "k": 20,
+      "relation_hits": 7,
+      "full_denominator": 9,
+      "conditional_denominator": 7,
+      "full_rate": 0.7777777777777778,
+      "conditional_rate": 1.0,
+      "edge_hits": 15,
+      "full_edge_denominator": 17,
+      "conditional_edge_denominator": 15,
+      "candidate_pairs": 117,
+      "candidate_pair_reduction": 0.0
+    },
+    {
+      "model": "distilbert",
+      "stage": "ssl",
+      "k": 1,
+      "relation_hits": 1,
+      "full_denominator": 9,
+      "conditional_denominator": 7,
+      "full_rate": 0.1111111111111111,
+      "conditional_rate": 0.14285714285714285,
+      "edge_hits": 1,
+      "full_edge_denominator": 17,
+      "conditional_edge_denominator": 15,
+      "candidate_pairs": 13,
+      "candidate_pair_reduction": 0.8888888888888888
+    },
+    {
+      "model": "distilbert",
+      "stage": "ssl",
+      "k": 5,
+      "relation_hits": 3,
+      "full_denominator": 9,
+      "conditional_denominator": 7,
+      "full_rate": 0.3333333333333333,
+      "conditional_rate": 0.42857142857142855,
+      "edge_hits": 3,
+      "full_edge_denominator": 17,
+      "conditional_edge_denominator": 15,
+      "candidate_pairs": 65,
+      "candidate_pair_reduction": 0.4444444444444444
+    },
+    {
+      "model": "distilbert",
+      "stage": "ssl",
+      "k": 10,
+      "relation_hits": 7,
+      "full_denominator": 9,
+      "conditional_denominator": 7,
+      "full_rate": 0.7777777777777778,
+      "conditional_rate": 1.0,
+      "edge_hits": 15,
+      "full_edge_denominator": 17,
+      "conditional_edge_denominator": 15,
+      "candidate_pairs": 117,
+      "candidate_pair_reduction": 0.0
+    },
+    {
+      "model": "distilbert",
+      "stage": "ssl",
+      "k": 20,
+      "relation_hits": 7,
+      "full_denominator": 9,
+      "conditional_denominator": 7,
+      "full_rate": 0.7777777777777778,
+      "conditional_rate": 1.0,
+      "edge_hits": 15,
+      "full_edge_denominator": 17,
+      "conditional_edge_denominator": 15,
+      "candidate_pairs": 117,
+      "candidate_pair_reduction": 0.0
+    },
+    {
+      "model": "distilbert_multilingual",
+      "stage": "pretrained",
+      "k": 1,
+      "relation_hits": 2,
+      "full_denominator": 9,
+      "conditional_denominator": 7,
+      "full_rate": 0.2222222222222222,
+      "conditional_rate": 0.2857142857142857,
+      "edge_hits": 7,
+      "full_edge_denominator": 17,
+      "conditional_edge_denominator": 15,
+      "candidate_pairs": 13,
+      "candidate_pair_reduction": 0.8888888888888888
+    },
+    {
+      "model": "distilbert_multilingual",
+      "stage": "pretrained",
+      "k": 5,
+      "relation_hits": 6,
+      "full_denominator": 9,
+      "conditional_denominator": 7,
+      "full_rate": 0.6666666666666666,
+      "conditional_rate": 0.8571428571428571,
+      "edge_hits": 14,
+      "full_edge_denominator": 17,
+      "conditional_edge_denominator": 15,
+      "candidate_pairs": 65,
+      "candidate_pair_reduction": 0.4444444444444444
+    },
+    {
+      "model": "distilbert_multilingual",
+      "stage": "pretrained",
+      "k": 10,
+      "relation_hits": 7,
+      "full_denominator": 9,
+      "conditional_denominator": 7,
+      "full_rate": 0.7777777777777778,
+      "conditional_rate": 1.0,
+      "edge_hits": 15,
+      "full_edge_denominator": 17,
+      "conditional_edge_denominator": 15,
+      "candidate_pairs": 117,
+      "candidate_pair_reduction": 0.0
+    },
+    {
+      "model": "distilbert_multilingual",
+      "stage": "pretrained",
+      "k": 20,
+      "relation_hits": 7,
+      "full_denominator": 9,
+      "conditional_denominator": 7,
+      "full_rate": 0.7777777777777778,
+      "conditional_rate": 1.0,
+      "edge_hits": 15,
+      "full_edge_denominator": 17,
+      "conditional_edge_denominator": 15,
+      "candidate_pairs": 117,
+      "candidate_pair_reduction": 0.0
+    },
+    {
+      "model": "distilbert_multilingual",
+      "stage": "ssl",
+      "k": 1,
+      "relation_hits": 1,
+      "full_denominator": 9,
+      "conditional_denominator": 7,
+      "full_rate": 0.1111111111111111,
+      "conditional_rate": 0.14285714285714285,
+      "edge_hits": 2,
+      "full_edge_denominator": 17,
+      "conditional_edge_denominator": 15,
+      "candidate_pairs": 13,
+      "candidate_pair_reduction": 0.8888888888888888
+    },
+    {
+      "model": "distilbert_multilingual",
+      "stage": "ssl",
+      "k": 5,
+      "relation_hits": 6,
+      "full_denominator": 9,
+      "conditional_denominator": 7,
+      "full_rate": 0.6666666666666666,
+      "conditional_rate": 0.8571428571428571,
+      "edge_hits": 14,
+      "full_edge_denominator": 17,
+      "conditional_edge_denominator": 15,
+      "candidate_pairs": 65,
+      "candidate_pair_reduction": 0.4444444444444444
+    },
+    {
+      "model": "distilbert_multilingual",
+      "stage": "ssl",
+      "k": 10,
+      "relation_hits": 7,
+      "full_denominator": 9,
+      "conditional_denominator": 7,
+      "full_rate": 0.7777777777777778,
+      "conditional_rate": 1.0,
+      "edge_hits": 15,
+      "full_edge_denominator": 17,
+      "conditional_edge_denominator": 15,
+      "candidate_pairs": 117,
+      "candidate_pair_reduction": 0.0
+    },
+    {
+      "model": "distilbert_multilingual",
+      "stage": "ssl",
+      "k": 20,
+      "relation_hits": 7,
+      "full_denominator": 9,
+      "conditional_denominator": 7,
+      "full_rate": 0.7777777777777778,
+      "conditional_rate": 1.0,
+      "edge_hits": 15,
+      "full_edge_denominator": 17,
+      "conditional_edge_denominator": 15,
+      "candidate_pairs": 117,
+      "candidate_pair_reduction": 0.0
+    }
+  ],
+  "independence": "separate recalculation code by same agent; NOT independent human audit",
+  "limits": [
+    "Stored extraction records checked; semantic field accuracy not established.",
+    "No fresh source workbook formula reading.",
+    "Shared frozen gold and artifacts; no independent relabeling.",
+    "All final predictions unavailable; numeric accuracy N/A."
+  ]
+}

@@ -1,0 +1,2089 @@
+{
+  "id": "d02_s002",
+  "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+  "sheet": "부지정지(횡단)",
+  "available_numeric_cells": 161,
+  "context_rows": [
+    {
+      "row": 1,
+      "cells": [
+        {
+          "cell": "A1",
+          "value": "부   지   횡   단   토   공   집   계   표 ",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "row": 2,
+      "cells": [
+        {
+          "cell": "A2",
+          "value": "측 점",
+          "kind": "text"
+        },
+        {
+          "cell": "B2",
+          "value": "거 리",
+          "kind": "text"
+        },
+        {
+          "cell": "C2",
+          "value": "성     토",
+          "kind": "text"
+        },
+        {
+          "cell": "I2",
+          "value": "절    토",
+          "kind": "text"
+        },
+        {
+          "cell": "M2",
+          "value": "되 메 우 기",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "row": 3,
+      "cells": [
+        {
+          "cell": "C3",
+          "value": "비 다 짐",
+          "kind": "text"
+        },
+        {
+          "cell": "E3",
+          "value": "노상",
+          "kind": "text"
+        },
+        {
+          "cell": "G3",
+          "value": "노체",
+          "kind": "text"
+        },
+        {
+          "cell": "I3",
+          "value": "토       사",
+          "kind": "text"
+        },
+        {
+          "cell": "K3",
+          "value": "풍   화   암",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "row": 4,
+      "cells": [
+        {
+          "cell": "C4",
+          "value": "단  면",
+          "kind": "text"
+        },
+        {
+          "cell": "D4",
+          "value": "체  적",
+          "kind": "text"
+        },
+        {
+          "cell": "E4",
+          "value": "단  면",
+          "kind": "text"
+        },
+        {
+          "cell": "F4",
+          "value": "체  적",
+          "kind": "text"
+        },
+        {
+          "cell": "G4",
+          "value": "단  면",
+          "kind": "text"
+        },
+        {
+          "cell": "H4",
+          "value": "체  적",
+          "kind": "text"
+        },
+        {
+          "cell": "I4",
+          "value": "단  면",
+          "kind": "text"
+        },
+        {
+          "cell": "J4",
+          "value": "체  적(㎥)",
+          "kind": "text"
+        },
+        {
+          "cell": "K4",
+          "value": "단  면",
+          "kind": "text"
+        },
+        {
+          "cell": "L4",
+          "value": "체  적(㎥)",
+          "kind": "text"
+        },
+        {
+          "cell": "M4",
+          "value": "단  면",
+          "kind": "text"
+        },
+        {
+          "cell": "N4",
+          "value": "체  적",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "row": 6,
+      "cells": [
+        {
+          "cell": "A6",
+          "value": "-5.20",
+          "kind": "text"
+        },
+        {
+          "cell": "B6",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D6",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "F6",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "H6",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "J6",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L6",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N6",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 7,
+      "cells": [
+        {
+          "cell": "A7",
+          "value": "NO.0",
+          "kind": "text"
+        },
+        {
+          "cell": "B7",
+          "value": 5.2,
+          "kind": "number"
+        },
+        {
+          "cell": "D7",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E7",
+          "value": 6.0,
+          "kind": "number"
+        },
+        {
+          "cell": "F7",
+          "value": 15.600000000000001,
+          "kind": "number"
+        },
+        {
+          "cell": "G7",
+          "value": 347.32,
+          "kind": "number"
+        },
+        {
+          "cell": "H7",
+          "value": 903.032,
+          "kind": "number"
+        },
+        {
+          "cell": "J7",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L7",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N7",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 8,
+      "cells": [
+        {
+          "cell": "A8",
+          "value": "NO.1",
+          "kind": "text"
+        },
+        {
+          "cell": "B8",
+          "value": 20.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D8",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E8",
+          "value": 6.96,
+          "kind": "number"
+        },
+        {
+          "cell": "F8",
+          "value": 129.60000000000002,
+          "kind": "number"
+        },
+        {
+          "cell": "G8",
+          "value": 138.41,
+          "kind": "number"
+        },
+        {
+          "cell": "H8",
+          "value": 4857.3,
+          "kind": "number"
+        },
+        {
+          "cell": "J8",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L8",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N8",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 9,
+      "cells": [
+        {
+          "cell": "A9",
+          "value": "NO.2",
+          "kind": "text"
+        },
+        {
+          "cell": "B9",
+          "value": 20.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D9",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E9",
+          "value": 60.83,
+          "kind": "number"
+        },
+        {
+          "cell": "F9",
+          "value": 677.8999999999999,
+          "kind": "number"
+        },
+        {
+          "cell": "G9",
+          "value": 98.05,
+          "kind": "number"
+        },
+        {
+          "cell": "H9",
+          "value": 2364.6,
+          "kind": "number"
+        },
+        {
+          "cell": "J9",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L9",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N9",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 10,
+      "cells": [
+        {
+          "cell": "A10",
+          "value": "NO.3",
+          "kind": "text"
+        },
+        {
+          "cell": "B10",
+          "value": 20.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D10",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E10",
+          "value": 11.18,
+          "kind": "number"
+        },
+        {
+          "cell": "F10",
+          "value": 720.0999999999999,
+          "kind": "number"
+        },
+        {
+          "cell": "G10",
+          "value": 165.64,
+          "kind": "number"
+        },
+        {
+          "cell": "H10",
+          "value": 2636.9,
+          "kind": "number"
+        },
+        {
+          "cell": "J10",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L10",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N10",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 11,
+      "cells": [
+        {
+          "cell": "A11",
+          "value": "NO.4",
+          "kind": "text"
+        },
+        {
+          "cell": "B11",
+          "value": 20.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D11",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E11",
+          "value": 2.94,
+          "kind": "number"
+        },
+        {
+          "cell": "F11",
+          "value": 141.2,
+          "kind": "number"
+        },
+        {
+          "cell": "G11",
+          "value": 192.13,
+          "kind": "number"
+        },
+        {
+          "cell": "H11",
+          "value": 3577.7,
+          "kind": "number"
+        },
+        {
+          "cell": "J11",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L11",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N11",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 12,
+      "cells": [
+        {
+          "cell": "A12",
+          "value": "NO.5",
+          "kind": "text"
+        },
+        {
+          "cell": "B12",
+          "value": 20.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D12",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E12",
+          "value": 8.79,
+          "kind": "number"
+        },
+        {
+          "cell": "F12",
+          "value": 117.29999999999998,
+          "kind": "number"
+        },
+        {
+          "cell": "G12",
+          "value": 117.43,
+          "kind": "number"
+        },
+        {
+          "cell": "H12",
+          "value": 3095.6,
+          "kind": "number"
+        },
+        {
+          "cell": "J12",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L12",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N12",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 13,
+      "cells": [
+        {
+          "cell": "A13",
+          "value": "NO.6",
+          "kind": "text"
+        },
+        {
+          "cell": "B13",
+          "value": 20.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D13",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E13",
+          "value": 22.49,
+          "kind": "number"
+        },
+        {
+          "cell": "F13",
+          "value": 312.79999999999995,
+          "kind": "number"
+        },
+        {
+          "cell": "G13",
+          "value": 95.43,
+          "kind": "number"
+        },
+        {
+          "cell": "H13",
+          "value": 2128.6000000000004,
+          "kind": "number"
+        },
+        {
+          "cell": "I13",
+          "value": 9.11,
+          "kind": "number"
+        },
+        {
+          "cell": "J13",
+          "value": 91.1,
+          "kind": "number"
+        },
+        {
+          "cell": "L13",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N13",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 14,
+      "cells": [
+        {
+          "cell": "A14",
+          "value": "NO.7",
+          "kind": "text"
+        },
+        {
+          "cell": "B14",
+          "value": 20.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D14",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E14",
+          "value": 26.76,
+          "kind": "number"
+        },
+        {
+          "cell": "F14",
+          "value": 492.5,
+          "kind": "number"
+        },
+        {
+          "cell": "G14",
+          "value": 111.81,
+          "kind": "number"
+        },
+        {
+          "cell": "H14",
+          "value": 2072.4,
+          "kind": "number"
+        },
+        {
+          "cell": "J14",
+          "value": 91.1,
+          "kind": "number"
+        },
+        {
+          "cell": "L14",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N14",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 15,
+      "cells": [
+        {
+          "cell": "A15",
+          "value": "NO.8",
+          "kind": "text"
+        },
+        {
+          "cell": "B15",
+          "value": 20.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D15",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E15",
+          "value": 5.57,
+          "kind": "number"
+        },
+        {
+          "cell": "F15",
+          "value": 323.29999999999995,
+          "kind": "number"
+        },
+        {
+          "cell": "G15",
+          "value": 115.07,
+          "kind": "number"
+        },
+        {
+          "cell": "H15",
+          "value": 2268.8,
+          "kind": "number"
+        },
+        {
+          "cell": "J15",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L15",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N15",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 16,
+      "cells": [
+        {
+          "cell": "A16",
+          "value": "NO.9",
+          "kind": "text"
+        },
+        {
+          "cell": "B16",
+          "value": 20.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D16",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E16",
+          "value": 18.38,
+          "kind": "number"
+        },
+        {
+          "cell": "F16",
+          "value": 239.5,
+          "kind": "number"
+        },
+        {
+          "cell": "G16",
+          "value": 157.2,
+          "kind": "number"
+        },
+        {
+          "cell": "H16",
+          "value": 2722.7,
+          "kind": "number"
+        },
+        {
+          "cell": "J16",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L16",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N16",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 17,
+      "cells": [
+        {
+          "cell": "A17",
+          "value": "NO.10",
+          "kind": "text"
+        },
+        {
+          "cell": "B17",
+          "value": 20.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D17",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E17",
+          "value": 34.36,
+          "kind": "number"
+        },
+        {
+          "cell": "F17",
+          "value": 527.4,
+          "kind": "number"
+        },
+        {
+          "cell": "G17",
+          "value": 126.6,
+          "kind": "number"
+        },
+        {
+          "cell": "H17",
+          "value": 2837.9999999999995,
+          "kind": "number"
+        },
+        {
+          "cell": "J17",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L17",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N17",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 18,
+      "cells": [
+        {
+          "cell": "A18",
+          "value": "NO.11",
+          "kind": "text"
+        },
+        {
+          "cell": "B18",
+          "value": 20.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D18",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "F18",
+          "value": 343.6,
+          "kind": "number"
+        },
+        {
+          "cell": "G18",
+          "value": 254.84,
+          "kind": "number"
+        },
+        {
+          "cell": "H18",
+          "value": 3814.4,
+          "kind": "number"
+        },
+        {
+          "cell": "J18",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L18",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N18",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 19,
+      "cells": [
+        {
+          "cell": "A19",
+          "value": "+2.20",
+          "kind": "text"
+        },
+        {
+          "cell": "B19",
+          "value": 2.2,
+          "kind": "number"
+        },
+        {
+          "cell": "D19",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "F19",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "H19",
+          "value": 280.324,
+          "kind": "number"
+        },
+        {
+          "cell": "J19",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L19",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N19",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 20,
+      "cells": [
+        {
+          "cell": "F20",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "H20",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "J20",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L20",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N20",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 21,
+      "cells": [
+        {
+          "cell": "F21",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "H21",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "J21",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L21",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N21",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 22,
+      "cells": [
+        {
+          "cell": "F22",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "H22",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "J22",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L22",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N22",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 23,
+      "cells": [
+        {
+          "cell": "D23",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "F23",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "H23",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "J23",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L23",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N23",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 24,
+      "cells": [
+        {
+          "cell": "F24",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "H24",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "J24",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L24",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N24",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 25,
+      "cells": [
+        {
+          "cell": "F25",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "H25",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "J25",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L25",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N25",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 26,
+      "cells": [
+        {
+          "cell": "A26",
+          "value": "합         계",
+          "kind": "text"
+        },
+        {
+          "cell": "C26",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E26",
+          "value": 4040.8,
+          "kind": "number"
+        },
+        {
+          "cell": "G26",
+          "value": 33560.356,
+          "kind": "number"
+        },
+        {
+          "cell": "I26",
+          "value": 182.2,
+          "kind": "number"
+        },
+        {
+          "cell": "K26",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "M26",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    }
+  ],
+  "table_processed": "SOURCE: Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls\nSHEET: 부지정지(횡단)\n원본 좌표를 유지하며 생략된 행을 인접 행으로 간주하지 않는다.\n값은 원본 XLS의 저장값이다. 확인된 표시형식은 td의 number-format 속성에 기록한다.\nMERGES: A1:N1, A2:A4, B2:B4, C2:H2, C3:D3, E3:F3, G3:H3, I3:J3, M2:N3, M26:N26, K3:L3, K26:L26, I2:L2, C26:D26, E26:F26, G26:H26, I26:J26\n<table>\n<tr row=\"1\"><td cell=\"A1\" number-format=\"unrecorded\">부   지   횡   단   토   공   집   계   표</td></tr>\n<tr row=\"2\"><td cell=\"A2\" number-format=\"unrecorded\">측 점</td><td cell=\"B2\" number-format=\"unrecorded\">거 리</td><td cell=\"C2\" number-format=\"unrecorded\">성     토</td><td cell=\"I2\" number-format=\"unrecorded\">절    토</td><td cell=\"M2\" number-format=\"unrecorded\">되 메 우 기</td></tr>\n<tr row=\"3\"><td cell=\"C3\" number-format=\"unrecorded\">비 다 짐</td><td cell=\"E3\" number-format=\"unrecorded\">노상</td><td cell=\"G3\" number-format=\"unrecorded\">노체</td><td cell=\"I3\" number-format=\"unrecorded\">토       사</td><td cell=\"K3\" number-format=\"unrecorded\">풍   화   암</td></tr>\n<tr row=\"4\"><td cell=\"C4\" number-format=\"unrecorded\">단  면</td><td cell=\"D4\" number-format=\"unrecorded\">체  적</td><td cell=\"E4\" number-format=\"unrecorded\">단  면</td><td cell=\"F4\" number-format=\"unrecorded\">체  적</td><td cell=\"G4\" number-format=\"unrecorded\">단  면</td><td cell=\"H4\" number-format=\"unrecorded\">체  적</td><td cell=\"I4\" number-format=\"unrecorded\">단  면</td><td cell=\"J4\" number-format=\"unrecorded\">체  적(㎥)</td><td cell=\"K4\" number-format=\"unrecorded\">단  면</td><td cell=\"L4\" number-format=\"unrecorded\">체  적(㎥)</td><td cell=\"M4\" number-format=\"unrecorded\">단  면</td><td cell=\"N4\" number-format=\"unrecorded\">체  적</td></tr>\n<tr row=\"6\"><td cell=\"A6\" number-format=\"unrecorded\">-5.20</td><td cell=\"B6\" number-format=\"unrecorded\">0</td><td cell=\"D6\" number-format=\"unrecorded\">0</td><td cell=\"F6\" number-format=\"unrecorded\">0</td><td cell=\"H6\" number-format=\"unrecorded\">0</td><td cell=\"J6\" number-format=\"unrecorded\">0</td><td cell=\"L6\" number-format=\"unrecorded\">0</td><td cell=\"N6\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"7\"><td cell=\"A7\" number-format=\"unrecorded\">NO.0</td><td cell=\"B7\" number-format=\"unrecorded\">5.2</td><td cell=\"D7\" number-format=\"unrecorded\">0</td><td cell=\"E7\" number-format=\"unrecorded\">6</td><td cell=\"F7\" number-format=\"unrecorded\">15.600000000000001</td><td cell=\"G7\" number-format=\"unrecorded\">347.32</td><td cell=\"H7\" number-format=\"unrecorded\">903.032</td><td cell=\"J7\" number-format=\"unrecorded\">0</td><td cell=\"L7\" number-format=\"unrecorded\">0</td><td cell=\"N7\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"8\"><td cell=\"A8\" number-format=\"unrecorded\">NO.1</td><td cell=\"B8\" number-format=\"unrecorded\">20</td><td cell=\"D8\" number-format=\"unrecorded\">0</td><td cell=\"E8\" number-format=\"unrecorded\">6.96</td><td cell=\"F8\" number-format=\"unrecorded\">129.60000000000002</td><td cell=\"G8\" number-format=\"unrecorded\">138.41</td><td cell=\"H8\" number-format=\"unrecorded\">4857.3</td><td cell=\"J8\" number-format=\"unrecorded\">0</td><td cell=\"L8\" number-format=\"unrecorded\">0</td><td cell=\"N8\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"9\"><td cell=\"A9\" number-format=\"unrecorded\">NO.2</td><td cell=\"B9\" number-format=\"unrecorded\">20</td><td cell=\"D9\" number-format=\"unrecorded\">0</td><td cell=\"E9\" number-format=\"unrecorded\">60.83</td><td cell=\"F9\" number-format=\"unrecorded\">677.8999999999999</td><td cell=\"G9\" number-format=\"unrecorded\">98.05</td><td cell=\"H9\" number-format=\"unrecorded\">2364.6</td><td cell=\"J9\" number-format=\"unrecorded\">0</td><td cell=\"L9\" number-format=\"unrecorded\">0</td><td cell=\"N9\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"10\"><td cell=\"A10\" number-format=\"unrecorded\">NO.3</td><td cell=\"B10\" number-format=\"unrecorded\">20</td><td cell=\"D10\" number-format=\"unrecorded\">0</td><td cell=\"E10\" number-format=\"unrecorded\">11.18</td><td cell=\"F10\" number-format=\"unrecorded\">720.0999999999999</td><td cell=\"G10\" number-format=\"unrecorded\">165.64</td><td cell=\"H10\" number-format=\"unrecorded\">2636.9</td><td cell=\"J10\" number-format=\"unrecorded\">0</td><td cell=\"L10\" number-format=\"unrecorded\">0</td><td cell=\"N10\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"11\"><td cell=\"A11\" number-format=\"unrecorded\">NO.4</td><td cell=\"B11\" number-format=\"unrecorded\">20</td><td cell=\"D11\" number-format=\"unrecorded\">0</td><td cell=\"E11\" number-format=\"unrecorded\">2.94</td><td cell=\"F11\" number-format=\"unrecorded\">141.2</td><td cell=\"G11\" number-format=\"unrecorded\">192.13</td><td cell=\"H11\" number-format=\"unrecorded\">3577.7</td><td cell=\"J11\" number-format=\"unrecorded\">0</td><td cell=\"L11\" number-format=\"unrecorded\">0</td><td cell=\"N11\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"12\"><td cell=\"A12\" number-format=\"unrecorded\">NO.5</td><td cell=\"B12\" number-format=\"unrecorded\">20</td><td cell=\"D12\" number-format=\"unrecorded\">0</td><td cell=\"E12\" number-format=\"unrecorded\">8.79</td><td cell=\"F12\" number-format=\"unrecorded\">117.29999999999998</td><td cell=\"G12\" number-format=\"unrecorded\">117.43</td><td cell=\"H12\" number-format=\"unrecorded\">3095.6</td><td cell=\"J12\" number-format=\"unrecorded\">0</td><td cell=\"L12\" number-format=\"unrecorded\">0</td><td cell=\"N12\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"13\"><td cell=\"A13\" number-format=\"unrecorded\">NO.6</td><td cell=\"B13\" number-format=\"unrecorded\">20</td><td cell=\"D13\" number-format=\"unrecorded\">0</td><td cell=\"E13\" number-format=\"unrecorded\">22.49</td><td cell=\"F13\" number-format=\"unrecorded\">312.79999999999995</td><td cell=\"G13\" number-format=\"unrecorded\">95.43</td><td cell=\"H13\" number-format=\"unrecorded\">2128.6000000000004</td><td cell=\"I13\" number-format=\"unrecorded\">9.11</td><td cell=\"J13\" number-format=\"unrecorded\">91.1</td><td cell=\"L13\" number-format=\"unrecorded\">0</td><td cell=\"N13\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"14\"><td cell=\"A14\" number-format=\"unrecorded\">NO.7</td><td cell=\"B14\" number-format=\"unrecorded\">20</td><td cell=\"D14\" number-format=\"unrecorded\">0</td><td cell=\"E14\" number-format=\"unrecorded\">26.76</td><td cell=\"F14\" number-format=\"unrecorded\">492.5</td><td cell=\"G14\" number-format=\"unrecorded\">111.81</td><td cell=\"H14\" number-format=\"unrecorded\">2072.4</td><td cell=\"J14\" number-format=\"unrecorded\">91.1</td><td cell=\"L14\" number-format=\"unrecorded\">0</td><td cell=\"N14\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"15\"><td cell=\"A15\" number-format=\"unrecorded\">NO.8</td><td cell=\"B15\" number-format=\"unrecorded\">20</td><td cell=\"D15\" number-format=\"unrecorded\">0</td><td cell=\"E15\" number-format=\"unrecorded\">5.57</td><td cell=\"F15\" number-format=\"unrecorded\">323.29999999999995</td><td cell=\"G15\" number-format=\"unrecorded\">115.07</td><td cell=\"H15\" number-format=\"unrecorded\">2268.8</td><td cell=\"J15\" number-format=\"unrecorded\">0</td><td cell=\"L15\" number-format=\"unrecorded\">0</td><td cell=\"N15\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"16\"><td cell=\"A16\" number-format=\"unrecorded\">NO.9</td><td cell=\"B16\" number-format=\"unrecorded\">20</td><td cell=\"D16\" number-format=\"unrecorded\">0</td><td cell=\"E16\" number-format=\"unrecorded\">18.38</td><td cell=\"F16\" number-format=\"unrecorded\">239.5</td><td cell=\"G16\" number-format=\"unrecorded\">157.2</td><td cell=\"H16\" number-format=\"unrecorded\">2722.7</td><td cell=\"J16\" number-format=\"unrecorded\">0</td><td cell=\"L16\" number-format=\"unrecorded\">0</td><td cell=\"N16\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"17\"><td cell=\"A17\" number-format=\"unrecorded\">NO.10</td><td cell=\"B17\" number-format=\"unrecorded\">20</td><td cell=\"D17\" number-format=\"unrecorded\">0</td><td cell=\"E17\" number-format=\"unrecorded\">34.36</td><td cell=\"F17\" number-format=\"unrecorded\">527.4</td><td cell=\"G17\" number-format=\"unrecorded\">126.6</td><td cell=\"H17\" number-format=\"unrecorded\">2837.9999999999995</td><td cell=\"J17\" number-format=\"unrecorded\">0</td><td cell=\"L17\" number-format=\"unrecorded\">0</td><td cell=\"N17\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"18\"><td cell=\"A18\" number-format=\"unrecorded\">NO.11</td><td cell=\"B18\" number-format=\"unrecorded\">20</td><td cell=\"D18\" number-format=\"unrecorded\">0</td><td cell=\"F18\" number-format=\"unrecorded\">343.6</td><td cell=\"G18\" number-format=\"unrecorded\">254.84</td><td cell=\"H18\" number-format=\"unrecorded\">3814.4</td><td cell=\"J18\" number-format=\"unrecorded\">0</td><td cell=\"L18\" number-format=\"unrecorded\">0</td><td cell=\"N18\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"19\"><td cell=\"A19\" number-format=\"unrecorded\">+2.20</td><td cell=\"B19\" number-format=\"unrecorded\">2.2</td><td cell=\"D19\" number-format=\"unrecorded\">0</td><td cell=\"F19\" number-format=\"unrecorded\">0</td><td cell=\"H19\" number-format=\"unrecorded\">280.324</td><td cell=\"J19\" number-format=\"unrecorded\">0</td><td cell=\"L19\" number-format=\"unrecorded\">0</td><td cell=\"N19\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"20\"><td cell=\"F20\" number-format=\"unrecorded\">0</td><td cell=\"H20\" number-format=\"unrecorded\">0</td><td cell=\"J20\" number-format=\"unrecorded\">0</td><td cell=\"L20\" number-format=\"unrecorded\">0</td><td cell=\"N20\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"21\"><td cell=\"F21\" number-format=\"unrecorded\">0</td><td cell=\"H21\" number-format=\"unrecorded\">0</td><td cell=\"J21\" number-format=\"unrecorded\">0</td><td cell=\"L21\" number-format=\"unrecorded\">0</td><td cell=\"N21\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"22\"><td cell=\"F22\" number-format=\"unrecorded\">0</td><td cell=\"H22\" number-format=\"unrecorded\">0</td><td cell=\"J22\" number-format=\"unrecorded\">0</td><td cell=\"L22\" number-format=\"unrecorded\">0</td><td cell=\"N22\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"23\"><td cell=\"D23\" number-format=\"unrecorded\">0</td><td cell=\"F23\" number-format=\"unrecorded\">0</td><td cell=\"H23\" number-format=\"unrecorded\">0</td><td cell=\"J23\" number-format=\"unrecorded\">0</td><td cell=\"L23\" number-format=\"unrecorded\">0</td><td cell=\"N23\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"24\"><td cell=\"F24\" number-format=\"unrecorded\">0</td><td cell=\"H24\" number-format=\"unrecorded\">0</td><td cell=\"J24\" number-format=\"unrecorded\">0</td><td cell=\"L24\" number-format=\"unrecorded\">0</td><td cell=\"N24\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"25\"><td cell=\"F25\" number-format=\"unrecorded\">0</td><td cell=\"H25\" number-format=\"unrecorded\">0</td><td cell=\"J25\" number-format=\"unrecorded\">0</td><td cell=\"L25\" number-format=\"unrecorded\">0</td><td cell=\"N25\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"26\"><td cell=\"A26\" number-format=\"unrecorded\">합         계</td><td cell=\"C26\" number-format=\"unrecorded\">0</td><td cell=\"E26\" number-format=\"unrecorded\">4040.8</td><td cell=\"G26\" number-format=\"unrecorded\">33560.356</td><td cell=\"I26\" number-format=\"unrecorded\">182.2</td><td cell=\"K26\" number-format=\"unrecorded\">0</td><td cell=\"M26\" number-format=\"unrecorded\">0</td></tr>\n</table>\nTARGETS: [{\"cell\": \"A6\", \"value\": \"-5.20\"}, {\"cell\": \"B6\", \"value\": \"0\"}, {\"cell\": \"D6\", \"value\": \"0\"}, {\"cell\": \"F6\", \"value\": \"0\"}, {\"cell\": \"H6\", \"value\": \"0\"}, {\"cell\": \"J6\", \"value\": \"0\"}, {\"cell\": \"L6\", \"value\": \"0\"}, {\"cell\": \"N6\", \"value\": \"0\"}, {\"cell\": \"B7\", \"value\": \"5.2\"}, {\"cell\": \"D7\", \"value\": \"0\"}, {\"cell\": \"E7\", \"value\": \"6\"}, {\"cell\": \"F7\", \"value\": \"15.600000000000001\"}, {\"cell\": \"G7\", \"value\": \"347.32\"}, {\"cell\": \"H7\", \"value\": \"903.032\"}, {\"cell\": \"J7\", \"value\": \"0\"}, {\"cell\": \"L7\", \"value\": \"0\"}, {\"cell\": \"N7\", \"value\": \"0\"}, {\"cell\": \"B8\", \"value\": \"20\"}, {\"cell\": \"D8\", \"value\": \"0\"}, {\"cell\": \"E8\", \"value\": \"6.96\"}, {\"cell\": \"F8\", \"value\": \"129.60000000000002\"}, {\"cell\": \"G8\", \"value\": \"138.41\"}, {\"cell\": \"H8\", \"value\": \"4857.3\"}, {\"cell\": \"J8\", \"value\": \"0\"}, {\"cell\": \"L8\", \"value\": \"0\"}, {\"cell\": \"N8\", \"value\": \"0\"}, {\"cell\": \"B9\", \"value\": \"20\"}, {\"cell\": \"D9\", \"value\": \"0\"}, {\"cell\": \"E9\", \"value\": \"60.83\"}, {\"cell\": \"F9\", \"value\": \"677.8999999999999\"}, {\"cell\": \"G9\", \"value\": \"98.05\"}, {\"cell\": \"H9\", \"value\": \"2364.6\"}, {\"cell\": \"J9\", \"value\": \"0\"}, {\"cell\": \"L9\", \"value\": \"0\"}, {\"cell\": \"N9\", \"value\": \"0\"}, {\"cell\": \"B10\", \"value\": \"20\"}, {\"cell\": \"D10\", \"value\": \"0\"}, {\"cell\": \"E10\", \"value\": \"11.18\"}, {\"cell\": \"F10\", \"value\": \"720.0999999999999\"}, {\"cell\": \"G10\", \"value\": \"165.64\"}, {\"cell\": \"H10\", \"value\": \"2636.9\"}, {\"cell\": \"J10\", \"value\": \"0\"}, {\"cell\": \"L10\", \"value\": \"0\"}, {\"cell\": \"N10\", \"value\": \"0\"}, {\"cell\": \"B11\", \"value\": \"20\"}, {\"cell\": \"D11\", \"value\": \"0\"}, {\"cell\": \"E11\", \"value\": \"2.94\"}, {\"cell\": \"F11\", \"value\": \"141.2\"}, {\"cell\": \"G11\", \"value\": \"192.13\"}, {\"cell\": \"H11\", \"value\": \"3577.7\"}, {\"cell\": \"J11\", \"value\": \"0\"}, {\"cell\": \"L11\", \"value\": \"0\"}, {\"cell\": \"N11\", \"value\": \"0\"}, {\"cell\": \"B12\", \"value\": \"20\"}, {\"cell\": \"D12\", \"value\": \"0\"}, {\"cell\": \"E12\", \"value\": \"8.79\"}, {\"cell\": \"F12\", \"value\": \"117.29999999999998\"}, {\"cell\": \"G12\", \"value\": \"117.43\"}, {\"cell\": \"H12\", \"value\": \"3095.6\"}, {\"cell\": \"J12\", \"value\": \"0\"}, {\"cell\": \"L12\", \"value\": \"0\"}, {\"cell\": \"N12\", \"value\": \"0\"}, {\"cell\": \"B13\", \"value\": \"20\"}, {\"cell\": \"D13\", \"value\": \"0\"}, {\"cell\": \"E13\", \"value\": \"22.49\"}, {\"cell\": \"F13\", \"value\": \"312.79999999999995\"}, {\"cell\": \"G13\", \"value\": \"95.43\"}, {\"cell\": \"H13\", \"value\": \"2128.6000000000004\"}, {\"cell\": \"I13\", \"value\": \"9.11\"}, {\"cell\": \"J13\", \"value\": \"91.1\"}, {\"cell\": \"L13\", \"value\": \"0\"}, {\"cell\": \"N13\", \"value\": \"0\"}, {\"cell\": \"B14\", \"value\": \"20\"}, {\"cell\": \"D14\", \"value\": \"0\"}, {\"cell\": \"E14\", \"value\": \"26.76\"}, {\"cell\": \"F14\", \"value\": \"492.5\"}, {\"cell\": \"G14\", \"value\": \"111.81\"}, {\"cell\": \"H14\", \"value\": \"2072.4\"}, {\"cell\": \"J14\", \"value\": \"91.1\"}, {\"cell\": \"L14\", \"value\": \"0\"}, {\"cell\": \"N14\", \"value\": \"0\"}, {\"cell\": \"B15\", \"value\": \"20\"}, {\"cell\": \"D15\", \"value\": \"0\"}, {\"cell\": \"E15\", \"value\": \"5.57\"}, {\"cell\": \"F15\", \"value\": \"323.29999999999995\"}, {\"cell\": \"G15\", \"value\": \"115.07\"}, {\"cell\": \"H15\", \"value\": \"2268.8\"}, {\"cell\": \"J15\", \"value\": \"0\"}, {\"cell\": \"L15\", \"value\": \"0\"}, {\"cell\": \"N15\", \"value\": \"0\"}, {\"cell\": \"B16\", \"value\": \"20\"}, {\"cell\": \"D16\", \"value\": \"0\"}, {\"cell\": \"E16\", \"value\": \"18.38\"}, {\"cell\": \"F16\", \"value\": \"239.5\"}, {\"cell\": \"G16\", \"value\": \"157.2\"}, {\"cell\": \"H16\", \"value\": \"2722.7\"}, {\"cell\": \"J16\", \"value\": \"0\"}, {\"cell\": \"L16\", \"value\": \"0\"}, {\"cell\": \"N16\", \"value\": \"0\"}, {\"cell\": \"B17\", \"value\": \"20\"}, {\"cell\": \"D17\", \"value\": \"0\"}, {\"cell\": \"E17\", \"value\": \"34.36\"}, {\"cell\": \"F17\", \"value\": \"527.4\"}, {\"cell\": \"G17\", \"value\": \"126.6\"}, {\"cell\": \"H17\", \"value\": \"2837.9999999999995\"}, {\"cell\": \"J17\", \"value\": \"0\"}, {\"cell\": \"L17\", \"value\": \"0\"}, {\"cell\": \"N17\", \"value\": \"0\"}, {\"cell\": \"B18\", \"value\": \"20\"}, {\"cell\": \"D18\", \"value\": \"0\"}, {\"cell\": \"F18\", \"value\": \"343.6\"}, {\"cell\": \"G18\", \"value\": \"254.84\"}, {\"cell\": \"H18\", \"value\": \"3814.4\"}, {\"cell\": \"J18\", \"value\": \"0\"}, {\"cell\": \"L18\", \"value\": \"0\"}, {\"cell\": \"N18\", \"value\": \"0\"}, {\"cell\": \"A19\", \"value\": \"+2.20\"}, {\"cell\": \"B19\", \"value\": \"2.2\"}, {\"cell\": \"D19\", \"value\": \"0\"}, {\"cell\": \"F19\", \"value\": \"0\"}, {\"cell\": \"H19\", \"value\": \"280.324\"}, {\"cell\": \"J19\", \"value\": \"0\"}, {\"cell\": \"L19\", \"value\": \"0\"}, {\"cell\": \"N19\", \"value\": \"0\"}, {\"cell\": \"F20\", \"value\": \"0\"}, {\"cell\": \"H20\", \"value\": \"0\"}, {\"cell\": \"J20\", \"value\": \"0\"}, {\"cell\": \"L20\", \"value\": \"0\"}, {\"cell\": \"N20\", \"value\": \"0\"}, {\"cell\": \"F21\", \"value\": \"0\"}, {\"cell\": \"H21\", \"value\": \"0\"}, {\"cell\": \"J21\", \"value\": \"0\"}, {\"cell\": \"L21\", \"value\": \"0\"}, {\"cell\": \"N21\", \"value\": \"0\"}, {\"cell\": \"F22\", \"value\": \"0\"}, {\"cell\": \"H22\", \"value\": \"0\"}, {\"cell\": \"J22\", \"value\": \"0\"}, {\"cell\": \"L22\", \"value\": \"0\"}, {\"cell\": \"N22\", \"value\": \"0\"}, {\"cell\": \"D23\", \"value\": \"0\"}, {\"cell\": \"F23\", \"value\": \"0\"}, {\"cell\": \"H23\", \"value\": \"0\"}, {\"cell\": \"J23\", \"value\": \"0\"}, {\"cell\": \"L23\", \"value\": \"0\"}, {\"cell\": \"N23\", \"value\": \"0\"}, {\"cell\": \"F24\", \"value\": \"0\"}, {\"cell\": \"H24\", \"value\": \"0\"}, {\"cell\": \"J24\", \"value\": \"0\"}, {\"cell\": \"L24\", \"value\": \"0\"}, {\"cell\": \"N24\", \"value\": \"0\"}, {\"cell\": \"F25\", \"value\": \"0\"}, {\"cell\": \"H25\", \"value\": \"0\"}, {\"cell\": \"J25\", \"value\": \"0\"}, {\"cell\": \"L25\", \"value\": \"0\"}, {\"cell\": \"N25\", \"value\": \"0\"}, {\"cell\": \"C26\", \"value\": \"0\"}, {\"cell\": \"E26\", \"value\": \"4040.8\"}, {\"cell\": \"G26\", \"value\": \"33560.356\"}, {\"cell\": \"I26\", \"value\": \"182.2\"}, {\"cell\": \"K26\", \"value\": \"0\"}, {\"cell\": \"M26\", \"value\": \"0\"}]",
+  "table_raw": "SOURCE: Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls\nSHEET: 부지정지(횡단)\n원본 좌표를 유지하며 생략된 행을 인접 행으로 간주하지 않는다.\n값은 원본 XLS의 저장값이다. 확인된 표시형식은 td의 number-format 속성에 기록한다.\nMERGES: A1:N1, A2:A4, B2:B4, C2:H2, C3:D3, E3:F3, G3:H3, I3:J3, M2:N3, M26:N26, K3:L3, K26:L26, I2:L2, C26:D26, E26:F26, G26:H26, I26:J26\n<table>\n<tr row=\"1\"><td cell=\"A1\" number-format=\"unrecorded\">부   지   횡   단   토   공   집   계   표</td></tr>\n<tr row=\"2\"><td cell=\"A2\" number-format=\"unrecorded\">측 점</td><td cell=\"B2\" number-format=\"unrecorded\">거 리</td><td cell=\"C2\" number-format=\"unrecorded\">성     토</td><td cell=\"I2\" number-format=\"unrecorded\">절    토</td><td cell=\"M2\" number-format=\"unrecorded\">되 메 우 기</td></tr>\n<tr row=\"3\"><td cell=\"C3\" number-format=\"unrecorded\">비 다 짐</td><td cell=\"E3\" number-format=\"unrecorded\">노상</td><td cell=\"G3\" number-format=\"unrecorded\">노체</td><td cell=\"I3\" number-format=\"unrecorded\">토       사</td><td cell=\"K3\" number-format=\"unrecorded\">풍   화   암</td></tr>\n<tr row=\"4\"><td cell=\"C4\" number-format=\"unrecorded\">단  면</td><td cell=\"D4\" number-format=\"unrecorded\">체  적</td><td cell=\"E4\" number-format=\"unrecorded\">단  면</td><td cell=\"F4\" number-format=\"unrecorded\">체  적</td><td cell=\"G4\" number-format=\"unrecorded\">단  면</td><td cell=\"H4\" number-format=\"unrecorded\">체  적</td><td cell=\"I4\" number-format=\"unrecorded\">단  면</td><td cell=\"J4\" number-format=\"unrecorded\">체  적(㎥)</td><td cell=\"K4\" number-format=\"unrecorded\">단  면</td><td cell=\"L4\" number-format=\"unrecorded\">체  적(㎥)</td><td cell=\"M4\" number-format=\"unrecorded\">단  면</td><td cell=\"N4\" number-format=\"unrecorded\">체  적</td></tr>\n<tr row=\"6\"><td cell=\"A6\" number-format=\"unrecorded\">-5.20</td><td cell=\"B6\" number-format=\"unrecorded\">0</td><td cell=\"D6\" number-format=\"unrecorded\">0</td><td cell=\"F6\" number-format=\"unrecorded\">0</td><td cell=\"H6\" number-format=\"unrecorded\">0</td><td cell=\"J6\" number-format=\"unrecorded\">0</td><td cell=\"L6\" number-format=\"unrecorded\">0</td><td cell=\"N6\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"7\"><td cell=\"A7\" number-format=\"unrecorded\">NO.0</td><td cell=\"B7\" number-format=\"unrecorded\">5.2</td><td cell=\"D7\" number-format=\"unrecorded\">0</td><td cell=\"E7\" number-format=\"unrecorded\">6</td><td cell=\"F7\" number-format=\"unrecorded\">15.600000000000001</td><td cell=\"G7\" number-format=\"unrecorded\">347.32</td><td cell=\"H7\" number-format=\"unrecorded\">903.032</td><td cell=\"J7\" number-format=\"unrecorded\">0</td><td cell=\"L7\" number-format=\"unrecorded\">0</td><td cell=\"N7\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"8\"><td cell=\"A8\" number-format=\"unrecorded\">NO.1</td><td cell=\"B8\" number-format=\"unrecorded\">20</td><td cell=\"D8\" number-format=\"unrecorded\">0</td><td cell=\"E8\" number-format=\"unrecorded\">6.96</td><td cell=\"F8\" number-format=\"unrecorded\">129.60000000000002</td><td cell=\"G8\" number-format=\"unrecorded\">138.41</td><td cell=\"H8\" number-format=\"unrecorded\">4857.3</td><td cell=\"J8\" number-format=\"unrecorded\">0</td><td cell=\"L8\" number-format=\"unrecorded\">0</td><td cell=\"N8\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"9\"><td cell=\"A9\" number-format=\"unrecorded\">NO.2</td><td cell=\"B9\" number-format=\"unrecorded\">20</td><td cell=\"D9\" number-format=\"unrecorded\">0</td><td cell=\"E9\" number-format=\"unrecorded\">60.83</td><td cell=\"F9\" number-format=\"unrecorded\">677.8999999999999</td><td cell=\"G9\" number-format=\"unrecorded\">98.05</td><td cell=\"H9\" number-format=\"unrecorded\">2364.6</td><td cell=\"J9\" number-format=\"unrecorded\">0</td><td cell=\"L9\" number-format=\"unrecorded\">0</td><td cell=\"N9\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"10\"><td cell=\"A10\" number-format=\"unrecorded\">NO.3</td><td cell=\"B10\" number-format=\"unrecorded\">20</td><td cell=\"D10\" number-format=\"unrecorded\">0</td><td cell=\"E10\" number-format=\"unrecorded\">11.18</td><td cell=\"F10\" number-format=\"unrecorded\">720.0999999999999</td><td cell=\"G10\" number-format=\"unrecorded\">165.64</td><td cell=\"H10\" number-format=\"unrecorded\">2636.9</td><td cell=\"J10\" number-format=\"unrecorded\">0</td><td cell=\"L10\" number-format=\"unrecorded\">0</td><td cell=\"N10\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"11\"><td cell=\"A11\" number-format=\"unrecorded\">NO.4</td><td cell=\"B11\" number-format=\"unrecorded\">20</td><td cell=\"D11\" number-format=\"unrecorded\">0</td><td cell=\"E11\" number-format=\"unrecorded\">2.94</td><td cell=\"F11\" number-format=\"unrecorded\">141.2</td><td cell=\"G11\" number-format=\"unrecorded\">192.13</td><td cell=\"H11\" number-format=\"unrecorded\">3577.7</td><td cell=\"J11\" number-format=\"unrecorded\">0</td><td cell=\"L11\" number-format=\"unrecorded\">0</td><td cell=\"N11\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"12\"><td cell=\"A12\" number-format=\"unrecorded\">NO.5</td><td cell=\"B12\" number-format=\"unrecorded\">20</td><td cell=\"D12\" number-format=\"unrecorded\">0</td><td cell=\"E12\" number-format=\"unrecorded\">8.79</td><td cell=\"F12\" number-format=\"unrecorded\">117.29999999999998</td><td cell=\"G12\" number-format=\"unrecorded\">117.43</td><td cell=\"H12\" number-format=\"unrecorded\">3095.6</td><td cell=\"J12\" number-format=\"unrecorded\">0</td><td cell=\"L12\" number-format=\"unrecorded\">0</td><td cell=\"N12\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"13\"><td cell=\"A13\" number-format=\"unrecorded\">NO.6</td><td cell=\"B13\" number-format=\"unrecorded\">20</td><td cell=\"D13\" number-format=\"unrecorded\">0</td><td cell=\"E13\" number-format=\"unrecorded\">22.49</td><td cell=\"F13\" number-format=\"unrecorded\">312.79999999999995</td><td cell=\"G13\" number-format=\"unrecorded\">95.43</td><td cell=\"H13\" number-format=\"unrecorded\">2128.6000000000004</td><td cell=\"I13\" number-format=\"unrecorded\">9.11</td><td cell=\"J13\" number-format=\"unrecorded\">91.1</td><td cell=\"L13\" number-format=\"unrecorded\">0</td><td cell=\"N13\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"14\"><td cell=\"A14\" number-format=\"unrecorded\">NO.7</td><td cell=\"B14\" number-format=\"unrecorded\">20</td><td cell=\"D14\" number-format=\"unrecorded\">0</td><td cell=\"E14\" number-format=\"unrecorded\">26.76</td><td cell=\"F14\" number-format=\"unrecorded\">492.5</td><td cell=\"G14\" number-format=\"unrecorded\">111.81</td><td cell=\"H14\" number-format=\"unrecorded\">2072.4</td><td cell=\"J14\" number-format=\"unrecorded\">91.1</td><td cell=\"L14\" number-format=\"unrecorded\">0</td><td cell=\"N14\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"15\"><td cell=\"A15\" number-format=\"unrecorded\">NO.8</td><td cell=\"B15\" number-format=\"unrecorded\">20</td><td cell=\"D15\" number-format=\"unrecorded\">0</td><td cell=\"E15\" number-format=\"unrecorded\">5.57</td><td cell=\"F15\" number-format=\"unrecorded\">323.29999999999995</td><td cell=\"G15\" number-format=\"unrecorded\">115.07</td><td cell=\"H15\" number-format=\"unrecorded\">2268.8</td><td cell=\"J15\" number-format=\"unrecorded\">0</td><td cell=\"L15\" number-format=\"unrecorded\">0</td><td cell=\"N15\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"16\"><td cell=\"A16\" number-format=\"unrecorded\">NO.9</td><td cell=\"B16\" number-format=\"unrecorded\">20</td><td cell=\"D16\" number-format=\"unrecorded\">0</td><td cell=\"E16\" number-format=\"unrecorded\">18.38</td><td cell=\"F16\" number-format=\"unrecorded\">239.5</td><td cell=\"G16\" number-format=\"unrecorded\">157.2</td><td cell=\"H16\" number-format=\"unrecorded\">2722.7</td><td cell=\"J16\" number-format=\"unrecorded\">0</td><td cell=\"L16\" number-format=\"unrecorded\">0</td><td cell=\"N16\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"17\"><td cell=\"A17\" number-format=\"unrecorded\">NO.10</td><td cell=\"B17\" number-format=\"unrecorded\">20</td><td cell=\"D17\" number-format=\"unrecorded\">0</td><td cell=\"E17\" number-format=\"unrecorded\">34.36</td><td cell=\"F17\" number-format=\"unrecorded\">527.4</td><td cell=\"G17\" number-format=\"unrecorded\">126.6</td><td cell=\"H17\" number-format=\"unrecorded\">2837.9999999999995</td><td cell=\"J17\" number-format=\"unrecorded\">0</td><td cell=\"L17\" number-format=\"unrecorded\">0</td><td cell=\"N17\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"18\"><td cell=\"A18\" number-format=\"unrecorded\">NO.11</td><td cell=\"B18\" number-format=\"unrecorded\">20</td><td cell=\"D18\" number-format=\"unrecorded\">0</td><td cell=\"F18\" number-format=\"unrecorded\">343.6</td><td cell=\"G18\" number-format=\"unrecorded\">254.84</td><td cell=\"H18\" number-format=\"unrecorded\">3814.4</td><td cell=\"J18\" number-format=\"unrecorded\">0</td><td cell=\"L18\" number-format=\"unrecorded\">0</td><td cell=\"N18\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"19\"><td cell=\"A19\" number-format=\"unrecorded\">+2.20</td><td cell=\"B19\" number-format=\"unrecorded\">2.2</td><td cell=\"D19\" number-format=\"unrecorded\">0</td><td cell=\"F19\" number-format=\"unrecorded\">0</td><td cell=\"H19\" number-format=\"unrecorded\">280.324</td><td cell=\"J19\" number-format=\"unrecorded\">0</td><td cell=\"L19\" number-format=\"unrecorded\">0</td><td cell=\"N19\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"20\"><td cell=\"F20\" number-format=\"unrecorded\">0</td><td cell=\"H20\" number-format=\"unrecorded\">0</td><td cell=\"J20\" number-format=\"unrecorded\">0</td><td cell=\"L20\" number-format=\"unrecorded\">0</td><td cell=\"N20\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"21\"><td cell=\"F21\" number-format=\"unrecorded\">0</td><td cell=\"H21\" number-format=\"unrecorded\">0</td><td cell=\"J21\" number-format=\"unrecorded\">0</td><td cell=\"L21\" number-format=\"unrecorded\">0</td><td cell=\"N21\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"22\"><td cell=\"F22\" number-format=\"unrecorded\">0</td><td cell=\"H22\" number-format=\"unrecorded\">0</td><td cell=\"J22\" number-format=\"unrecorded\">0</td><td cell=\"L22\" number-format=\"unrecorded\">0</td><td cell=\"N22\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"23\"><td cell=\"D23\" number-format=\"unrecorded\">0</td><td cell=\"F23\" number-format=\"unrecorded\">0</td><td cell=\"H23\" number-format=\"unrecorded\">0</td><td cell=\"J23\" number-format=\"unrecorded\">0</td><td cell=\"L23\" number-format=\"unrecorded\">0</td><td cell=\"N23\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"24\"><td cell=\"F24\" number-format=\"unrecorded\">0</td><td cell=\"H24\" number-format=\"unrecorded\">0</td><td cell=\"J24\" number-format=\"unrecorded\">0</td><td cell=\"L24\" number-format=\"unrecorded\">0</td><td cell=\"N24\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"25\"><td cell=\"F25\" number-format=\"unrecorded\">0</td><td cell=\"H25\" number-format=\"unrecorded\">0</td><td cell=\"J25\" number-format=\"unrecorded\">0</td><td cell=\"L25\" number-format=\"unrecorded\">0</td><td cell=\"N25\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"26\"><td cell=\"A26\" number-format=\"unrecorded\">합         계</td><td cell=\"C26\" number-format=\"unrecorded\">0</td><td cell=\"E26\" number-format=\"unrecorded\">4040.8</td><td cell=\"G26\" number-format=\"unrecorded\">33560.356</td><td cell=\"I26\" number-format=\"unrecorded\">182.2</td><td cell=\"K26\" number-format=\"unrecorded\">0</td><td cell=\"M26\" number-format=\"unrecorded\">0</td></tr>\n</table>\nTARGETS: [{\"cell\": \"A6\", \"value\": \"-5.20\"}, {\"cell\": \"B6\", \"value\": \"0\"}, {\"cell\": \"D6\", \"value\": \"0\"}, {\"cell\": \"F6\", \"value\": \"0\"}, {\"cell\": \"H6\", \"value\": \"0\"}, {\"cell\": \"J6\", \"value\": \"0\"}, {\"cell\": \"L6\", \"value\": \"0\"}, {\"cell\": \"N6\", \"value\": \"0\"}, {\"cell\": \"B7\", \"value\": \"5.2\"}, {\"cell\": \"D7\", \"value\": \"0\"}, {\"cell\": \"E7\", \"value\": \"6\"}, {\"cell\": \"F7\", \"value\": \"15.600000000000001\"}, {\"cell\": \"G7\", \"value\": \"347.32\"}, {\"cell\": \"H7\", \"value\": \"903.032\"}, {\"cell\": \"J7\", \"value\": \"0\"}, {\"cell\": \"L7\", \"value\": \"0\"}, {\"cell\": \"N7\", \"value\": \"0\"}, {\"cell\": \"B8\", \"value\": \"20\"}, {\"cell\": \"D8\", \"value\": \"0\"}, {\"cell\": \"E8\", \"value\": \"6.96\"}, {\"cell\": \"F8\", \"value\": \"129.60000000000002\"}, {\"cell\": \"G8\", \"value\": \"138.41\"}, {\"cell\": \"H8\", \"value\": \"4857.3\"}, {\"cell\": \"J8\", \"value\": \"0\"}, {\"cell\": \"L8\", \"value\": \"0\"}, {\"cell\": \"N8\", \"value\": \"0\"}, {\"cell\": \"B9\", \"value\": \"20\"}, {\"cell\": \"D9\", \"value\": \"0\"}, {\"cell\": \"E9\", \"value\": \"60.83\"}, {\"cell\": \"F9\", \"value\": \"677.8999999999999\"}, {\"cell\": \"G9\", \"value\": \"98.05\"}, {\"cell\": \"H9\", \"value\": \"2364.6\"}, {\"cell\": \"J9\", \"value\": \"0\"}, {\"cell\": \"L9\", \"value\": \"0\"}, {\"cell\": \"N9\", \"value\": \"0\"}, {\"cell\": \"B10\", \"value\": \"20\"}, {\"cell\": \"D10\", \"value\": \"0\"}, {\"cell\": \"E10\", \"value\": \"11.18\"}, {\"cell\": \"F10\", \"value\": \"720.0999999999999\"}, {\"cell\": \"G10\", \"value\": \"165.64\"}, {\"cell\": \"H10\", \"value\": \"2636.9\"}, {\"cell\": \"J10\", \"value\": \"0\"}, {\"cell\": \"L10\", \"value\": \"0\"}, {\"cell\": \"N10\", \"value\": \"0\"}, {\"cell\": \"B11\", \"value\": \"20\"}, {\"cell\": \"D11\", \"value\": \"0\"}, {\"cell\": \"E11\", \"value\": \"2.94\"}, {\"cell\": \"F11\", \"value\": \"141.2\"}, {\"cell\": \"G11\", \"value\": \"192.13\"}, {\"cell\": \"H11\", \"value\": \"3577.7\"}, {\"cell\": \"J11\", \"value\": \"0\"}, {\"cell\": \"L11\", \"value\": \"0\"}, {\"cell\": \"N11\", \"value\": \"0\"}, {\"cell\": \"B12\", \"value\": \"20\"}, {\"cell\": \"D12\", \"value\": \"0\"}, {\"cell\": \"E12\", \"value\": \"8.79\"}, {\"cell\": \"F12\", \"value\": \"117.29999999999998\"}, {\"cell\": \"G12\", \"value\": \"117.43\"}, {\"cell\": \"H12\", \"value\": \"3095.6\"}, {\"cell\": \"J12\", \"value\": \"0\"}, {\"cell\": \"L12\", \"value\": \"0\"}, {\"cell\": \"N12\", \"value\": \"0\"}, {\"cell\": \"B13\", \"value\": \"20\"}, {\"cell\": \"D13\", \"value\": \"0\"}, {\"cell\": \"E13\", \"value\": \"22.49\"}, {\"cell\": \"F13\", \"value\": \"312.79999999999995\"}, {\"cell\": \"G13\", \"value\": \"95.43\"}, {\"cell\": \"H13\", \"value\": \"2128.6000000000004\"}, {\"cell\": \"I13\", \"value\": \"9.11\"}, {\"cell\": \"J13\", \"value\": \"91.1\"}, {\"cell\": \"L13\", \"value\": \"0\"}, {\"cell\": \"N13\", \"value\": \"0\"}, {\"cell\": \"B14\", \"value\": \"20\"}, {\"cell\": \"D14\", \"value\": \"0\"}, {\"cell\": \"E14\", \"value\": \"26.76\"}, {\"cell\": \"F14\", \"value\": \"492.5\"}, {\"cell\": \"G14\", \"value\": \"111.81\"}, {\"cell\": \"H14\", \"value\": \"2072.4\"}, {\"cell\": \"J14\", \"value\": \"91.1\"}, {\"cell\": \"L14\", \"value\": \"0\"}, {\"cell\": \"N14\", \"value\": \"0\"}, {\"cell\": \"B15\", \"value\": \"20\"}, {\"cell\": \"D15\", \"value\": \"0\"}, {\"cell\": \"E15\", \"value\": \"5.57\"}, {\"cell\": \"F15\", \"value\": \"323.29999999999995\"}, {\"cell\": \"G15\", \"value\": \"115.07\"}, {\"cell\": \"H15\", \"value\": \"2268.8\"}, {\"cell\": \"J15\", \"value\": \"0\"}, {\"cell\": \"L15\", \"value\": \"0\"}, {\"cell\": \"N15\", \"value\": \"0\"}, {\"cell\": \"B16\", \"value\": \"20\"}, {\"cell\": \"D16\", \"value\": \"0\"}, {\"cell\": \"E16\", \"value\": \"18.38\"}, {\"cell\": \"F16\", \"value\": \"239.5\"}, {\"cell\": \"G16\", \"value\": \"157.2\"}, {\"cell\": \"H16\", \"value\": \"2722.7\"}, {\"cell\": \"J16\", \"value\": \"0\"}, {\"cell\": \"L16\", \"value\": \"0\"}, {\"cell\": \"N16\", \"value\": \"0\"}, {\"cell\": \"B17\", \"value\": \"20\"}, {\"cell\": \"D17\", \"value\": \"0\"}, {\"cell\": \"E17\", \"value\": \"34.36\"}, {\"cell\": \"F17\", \"value\": \"527.4\"}, {\"cell\": \"G17\", \"value\": \"126.6\"}, {\"cell\": \"H17\", \"value\": \"2837.9999999999995\"}, {\"cell\": \"J17\", \"value\": \"0\"}, {\"cell\": \"L17\", \"value\": \"0\"}, {\"cell\": \"N17\", \"value\": \"0\"}, {\"cell\": \"B18\", \"value\": \"20\"}, {\"cell\": \"D18\", \"value\": \"0\"}, {\"cell\": \"F18\", \"value\": \"343.6\"}, {\"cell\": \"G18\", \"value\": \"254.84\"}, {\"cell\": \"H18\", \"value\": \"3814.4\"}, {\"cell\": \"J18\", \"value\": \"0\"}, {\"cell\": \"L18\", \"value\": \"0\"}, {\"cell\": \"N18\", \"value\": \"0\"}, {\"cell\": \"A19\", \"value\": \"+2.20\"}, {\"cell\": \"B19\", \"value\": \"2.2\"}, {\"cell\": \"D19\", \"value\": \"0\"}, {\"cell\": \"F19\", \"value\": \"0\"}, {\"cell\": \"H19\", \"value\": \"280.324\"}, {\"cell\": \"J19\", \"value\": \"0\"}, {\"cell\": \"L19\", \"value\": \"0\"}, {\"cell\": \"N19\", \"value\": \"0\"}, {\"cell\": \"F20\", \"value\": \"0\"}, {\"cell\": \"H20\", \"value\": \"0\"}, {\"cell\": \"J20\", \"value\": \"0\"}, {\"cell\": \"L20\", \"value\": \"0\"}, {\"cell\": \"N20\", \"value\": \"0\"}, {\"cell\": \"F21\", \"value\": \"0\"}, {\"cell\": \"H21\", \"value\": \"0\"}, {\"cell\": \"J21\", \"value\": \"0\"}, {\"cell\": \"L21\", \"value\": \"0\"}, {\"cell\": \"N21\", \"value\": \"0\"}, {\"cell\": \"F22\", \"value\": \"0\"}, {\"cell\": \"H22\", \"value\": \"0\"}, {\"cell\": \"J22\", \"value\": \"0\"}, {\"cell\": \"L22\", \"value\": \"0\"}, {\"cell\": \"N22\", \"value\": \"0\"}, {\"cell\": \"D23\", \"value\": \"0\"}, {\"cell\": \"F23\", \"value\": \"0\"}, {\"cell\": \"H23\", \"value\": \"0\"}, {\"cell\": \"J23\", \"value\": \"0\"}, {\"cell\": \"L23\", \"value\": \"0\"}, {\"cell\": \"N23\", \"value\": \"0\"}, {\"cell\": \"F24\", \"value\": \"0\"}, {\"cell\": \"H24\", \"value\": \"0\"}, {\"cell\": \"J24\", \"value\": \"0\"}, {\"cell\": \"L24\", \"value\": \"0\"}, {\"cell\": \"N24\", \"value\": \"0\"}, {\"cell\": \"F25\", \"value\": \"0\"}, {\"cell\": \"H25\", \"value\": \"0\"}, {\"cell\": \"J25\", \"value\": \"0\"}, {\"cell\": \"L25\", \"value\": \"0\"}, {\"cell\": \"N25\", \"value\": \"0\"}, {\"cell\": \"C26\", \"value\": \"0\"}, {\"cell\": \"E26\", \"value\": \"4040.8\"}, {\"cell\": \"G26\", \"value\": \"33560.356\"}, {\"cell\": \"I26\", \"value\": \"182.2\"}, {\"cell\": \"K26\", \"value\": \"0\"}, {\"cell\": \"M26\", \"value\": \"0\"}]",
+  "cell_list_gold": [],
+  "numeric_cells": [
+    {
+      "cell_value_processed": "-5.20",
+      "cell_value_raw": "-5.20",
+      "cell_index": "A6",
+      "cell_index_num": 0
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "B6",
+      "cell_index_num": 1
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "D6",
+      "cell_index_num": 2
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "F6",
+      "cell_index_num": 3
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "H6",
+      "cell_index_num": 4
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "J6",
+      "cell_index_num": 5
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "L6",
+      "cell_index_num": 6
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "N6",
+      "cell_index_num": 7
+    },
+    {
+      "cell_value_processed": "5.2",
+      "cell_value_raw": 5.2,
+      "cell_index": "B7",
+      "cell_index_num": 8
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "D7",
+      "cell_index_num": 9
+    },
+    {
+      "cell_value_processed": "6",
+      "cell_value_raw": 6.0,
+      "cell_index": "E7",
+      "cell_index_num": 10
+    },
+    {
+      "cell_value_processed": "15.600000000000001",
+      "cell_value_raw": 15.600000000000001,
+      "cell_index": "F7",
+      "cell_index_num": 11
+    },
+    {
+      "cell_value_processed": "347.32",
+      "cell_value_raw": 347.32,
+      "cell_index": "G7",
+      "cell_index_num": 12
+    },
+    {
+      "cell_value_processed": "903.032",
+      "cell_value_raw": 903.032,
+      "cell_index": "H7",
+      "cell_index_num": 13
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "J7",
+      "cell_index_num": 14
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "L7",
+      "cell_index_num": 15
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "N7",
+      "cell_index_num": 16
+    },
+    {
+      "cell_value_processed": "20",
+      "cell_value_raw": 20.0,
+      "cell_index": "B8",
+      "cell_index_num": 17
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "D8",
+      "cell_index_num": 18
+    },
+    {
+      "cell_value_processed": "6.96",
+      "cell_value_raw": 6.96,
+      "cell_index": "E8",
+      "cell_index_num": 19
+    },
+    {
+      "cell_value_processed": "129.60000000000002",
+      "cell_value_raw": 129.60000000000002,
+      "cell_index": "F8",
+      "cell_index_num": 20
+    },
+    {
+      "cell_value_processed": "138.41",
+      "cell_value_raw": 138.41,
+      "cell_index": "G8",
+      "cell_index_num": 21
+    },
+    {
+      "cell_value_processed": "4857.3",
+      "cell_value_raw": 4857.3,
+      "cell_index": "H8",
+      "cell_index_num": 22
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "J8",
+      "cell_index_num": 23
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "L8",
+      "cell_index_num": 24
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "N8",
+      "cell_index_num": 25
+    },
+    {
+      "cell_value_processed": "20",
+      "cell_value_raw": 20.0,
+      "cell_index": "B9",
+      "cell_index_num": 26
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "D9",
+      "cell_index_num": 27
+    },
+    {
+      "cell_value_processed": "60.83",
+      "cell_value_raw": 60.83,
+      "cell_index": "E9",
+      "cell_index_num": 28
+    },
+    {
+      "cell_value_processed": "677.8999999999999",
+      "cell_value_raw": 677.8999999999999,
+      "cell_index": "F9",
+      "cell_index_num": 29
+    },
+    {
+      "cell_value_processed": "98.05",
+      "cell_value_raw": 98.05,
+      "cell_index": "G9",
+      "cell_index_num": 30
+    },
+    {
+      "cell_value_processed": "2364.6",
+      "cell_value_raw": 2364.6,
+      "cell_index": "H9",
+      "cell_index_num": 31
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "J9",
+      "cell_index_num": 32
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "L9",
+      "cell_index_num": 33
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "N9",
+      "cell_index_num": 34
+    },
+    {
+      "cell_value_processed": "20",
+      "cell_value_raw": 20.0,
+      "cell_index": "B10",
+      "cell_index_num": 35
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "D10",
+      "cell_index_num": 36
+    },
+    {
+      "cell_value_processed": "11.18",
+      "cell_value_raw": 11.18,
+      "cell_index": "E10",
+      "cell_index_num": 37
+    },
+    {
+      "cell_value_processed": "720.0999999999999",
+      "cell_value_raw": 720.0999999999999,
+      "cell_index": "F10",
+      "cell_index_num": 38
+    },
+    {
+      "cell_value_processed": "165.64",
+      "cell_value_raw": 165.64,
+      "cell_index": "G10",
+      "cell_index_num": 39
+    },
+    {
+      "cell_value_processed": "2636.9",
+      "cell_value_raw": 2636.9,
+      "cell_index": "H10",
+      "cell_index_num": 40
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "J10",
+      "cell_index_num": 41
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "L10",
+      "cell_index_num": 42
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "N10",
+      "cell_index_num": 43
+    },
+    {
+      "cell_value_processed": "20",
+      "cell_value_raw": 20.0,
+      "cell_index": "B11",
+      "cell_index_num": 44
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "D11",
+      "cell_index_num": 45
+    },
+    {
+      "cell_value_processed": "2.94",
+      "cell_value_raw": 2.94,
+      "cell_index": "E11",
+      "cell_index_num": 46
+    },
+    {
+      "cell_value_processed": "141.2",
+      "cell_value_raw": 141.2,
+      "cell_index": "F11",
+      "cell_index_num": 47
+    },
+    {
+      "cell_value_processed": "192.13",
+      "cell_value_raw": 192.13,
+      "cell_index": "G11",
+      "cell_index_num": 48
+    },
+    {
+      "cell_value_processed": "3577.7",
+      "cell_value_raw": 3577.7,
+      "cell_index": "H11",
+      "cell_index_num": 49
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "J11",
+      "cell_index_num": 50
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "L11",
+      "cell_index_num": 51
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "N11",
+      "cell_index_num": 52
+    },
+    {
+      "cell_value_processed": "20",
+      "cell_value_raw": 20.0,
+      "cell_index": "B12",
+      "cell_index_num": 53
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "D12",
+      "cell_index_num": 54
+    },
+    {
+      "cell_value_processed": "8.79",
+      "cell_value_raw": 8.79,
+      "cell_index": "E12",
+      "cell_index_num": 55
+    },
+    {
+      "cell_value_processed": "117.29999999999998",
+      "cell_value_raw": 117.29999999999998,
+      "cell_index": "F12",
+      "cell_index_num": 56
+    },
+    {
+      "cell_value_processed": "117.43",
+      "cell_value_raw": 117.43,
+      "cell_index": "G12",
+      "cell_index_num": 57
+    },
+    {
+      "cell_value_processed": "3095.6",
+      "cell_value_raw": 3095.6,
+      "cell_index": "H12",
+      "cell_index_num": 58
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "J12",
+      "cell_index_num": 59
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "L12",
+      "cell_index_num": 60
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "N12",
+      "cell_index_num": 61
+    },
+    {
+      "cell_value_processed": "20",
+      "cell_value_raw": 20.0,
+      "cell_index": "B13",
+      "cell_index_num": 62
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "D13",
+      "cell_index_num": 63
+    },
+    {
+      "cell_value_processed": "22.49",
+      "cell_value_raw": 22.49,
+      "cell_index": "E13",
+      "cell_index_num": 64
+    },
+    {
+      "cell_value_processed": "312.79999999999995",
+      "cell_value_raw": 312.79999999999995,
+      "cell_index": "F13",
+      "cell_index_num": 65
+    },
+    {
+      "cell_value_processed": "95.43",
+      "cell_value_raw": 95.43,
+      "cell_index": "G13",
+      "cell_index_num": 66
+    },
+    {
+      "cell_value_processed": "2128.6000000000004",
+      "cell_value_raw": 2128.6000000000004,
+      "cell_index": "H13",
+      "cell_index_num": 67
+    },
+    {
+      "cell_value_processed": "9.11",
+      "cell_value_raw": 9.11,
+      "cell_index": "I13",
+      "cell_index_num": 68
+    },
+    {
+      "cell_value_processed": "91.1",
+      "cell_value_raw": 91.1,
+      "cell_index": "J13",
+      "cell_index_num": 69
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "L13",
+      "cell_index_num": 70
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "N13",
+      "cell_index_num": 71
+    },
+    {
+      "cell_value_processed": "20",
+      "cell_value_raw": 20.0,
+      "cell_index": "B14",
+      "cell_index_num": 72
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "D14",
+      "cell_index_num": 73
+    },
+    {
+      "cell_value_processed": "26.76",
+      "cell_value_raw": 26.76,
+      "cell_index": "E14",
+      "cell_index_num": 74
+    },
+    {
+      "cell_value_processed": "492.5",
+      "cell_value_raw": 492.5,
+      "cell_index": "F14",
+      "cell_index_num": 75
+    },
+    {
+      "cell_value_processed": "111.81",
+      "cell_value_raw": 111.81,
+      "cell_index": "G14",
+      "cell_index_num": 76
+    },
+    {
+      "cell_value_processed": "2072.4",
+      "cell_value_raw": 2072.4,
+      "cell_index": "H14",
+      "cell_index_num": 77
+    },
+    {
+      "cell_value_processed": "91.1",
+      "cell_value_raw": 91.1,
+      "cell_index": "J14",
+      "cell_index_num": 78
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "L14",
+      "cell_index_num": 79
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "N14",
+      "cell_index_num": 80
+    },
+    {
+      "cell_value_processed": "20",
+      "cell_value_raw": 20.0,
+      "cell_index": "B15",
+      "cell_index_num": 81
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "D15",
+      "cell_index_num": 82
+    },
+    {
+      "cell_value_processed": "5.57",
+      "cell_value_raw": 5.57,
+      "cell_index": "E15",
+      "cell_index_num": 83
+    },
+    {
+      "cell_value_processed": "323.29999999999995",
+      "cell_value_raw": 323.29999999999995,
+      "cell_index": "F15",
+      "cell_index_num": 84
+    },
+    {
+      "cell_value_processed": "115.07",
+      "cell_value_raw": 115.07,
+      "cell_index": "G15",
+      "cell_index_num": 85
+    },
+    {
+      "cell_value_processed": "2268.8",
+      "cell_value_raw": 2268.8,
+      "cell_index": "H15",
+      "cell_index_num": 86
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "J15",
+      "cell_index_num": 87
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "L15",
+      "cell_index_num": 88
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "N15",
+      "cell_index_num": 89
+    },
+    {
+      "cell_value_processed": "20",
+      "cell_value_raw": 20.0,
+      "cell_index": "B16",
+      "cell_index_num": 90
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "D16",
+      "cell_index_num": 91
+    },
+    {
+      "cell_value_processed": "18.38",
+      "cell_value_raw": 18.38,
+      "cell_index": "E16",
+      "cell_index_num": 92
+    },
+    {
+      "cell_value_processed": "239.5",
+      "cell_value_raw": 239.5,
+      "cell_index": "F16",
+      "cell_index_num": 93
+    },
+    {
+      "cell_value_processed": "157.2",
+      "cell_value_raw": 157.2,
+      "cell_index": "G16",
+      "cell_index_num": 94
+    },
+    {
+      "cell_value_processed": "2722.7",
+      "cell_value_raw": 2722.7,
+      "cell_index": "H16",
+      "cell_index_num": 95
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "J16",
+      "cell_index_num": 96
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "L16",
+      "cell_index_num": 97
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "N16",
+      "cell_index_num": 98
+    },
+    {
+      "cell_value_processed": "20",
+      "cell_value_raw": 20.0,
+      "cell_index": "B17",
+      "cell_index_num": 99
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "D17",
+      "cell_index_num": 100
+    },
+    {
+      "cell_value_processed": "34.36",
+      "cell_value_raw": 34.36,
+      "cell_index": "E17",
+      "cell_index_num": 101
+    },
+    {
+      "cell_value_processed": "527.4",
+      "cell_value_raw": 527.4,
+      "cell_index": "F17",
+      "cell_index_num": 102
+    },
+    {
+      "cell_value_processed": "126.6",
+      "cell_value_raw": 126.6,
+      "cell_index": "G17",
+      "cell_index_num": 103
+    },
+    {
+      "cell_value_processed": "2837.9999999999995",
+      "cell_value_raw": 2837.9999999999995,
+      "cell_index": "H17",
+      "cell_index_num": 104
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "J17",
+      "cell_index_num": 105
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "L17",
+      "cell_index_num": 106
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "N17",
+      "cell_index_num": 107
+    },
+    {
+      "cell_value_processed": "20",
+      "cell_value_raw": 20.0,
+      "cell_index": "B18",
+      "cell_index_num": 108
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "D18",
+      "cell_index_num": 109
+    },
+    {
+      "cell_value_processed": "343.6",
+      "cell_value_raw": 343.6,
+      "cell_index": "F18",
+      "cell_index_num": 110
+    },
+    {
+      "cell_value_processed": "254.84",
+      "cell_value_raw": 254.84,
+      "cell_index": "G18",
+      "cell_index_num": 111
+    },
+    {
+      "cell_value_processed": "3814.4",
+      "cell_value_raw": 3814.4,
+      "cell_index": "H18",
+      "cell_index_num": 112
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "J18",
+      "cell_index_num": 113
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "L18",
+      "cell_index_num": 114
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "N18",
+      "cell_index_num": 115
+    },
+    {
+      "cell_value_processed": "+2.20",
+      "cell_value_raw": "+2.20",
+      "cell_index": "A19",
+      "cell_index_num": 116
+    },
+    {
+      "cell_value_processed": "2.2",
+      "cell_value_raw": 2.2,
+      "cell_index": "B19",
+      "cell_index_num": 117
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "D19",
+      "cell_index_num": 118
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "F19",
+      "cell_index_num": 119
+    },
+    {
+      "cell_value_processed": "280.324",
+      "cell_value_raw": 280.324,
+      "cell_index": "H19",
+      "cell_index_num": 120
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "J19",
+      "cell_index_num": 121
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "L19",
+      "cell_index_num": 122
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "N19",
+      "cell_index_num": 123
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "F20",
+      "cell_index_num": 124
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "H20",
+      "cell_index_num": 125
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "J20",
+      "cell_index_num": 126
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "L20",
+      "cell_index_num": 127
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "N20",
+      "cell_index_num": 128
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "F21",
+      "cell_index_num": 129
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "H21",
+      "cell_index_num": 130
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "J21",
+      "cell_index_num": 131
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "L21",
+      "cell_index_num": 132
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "N21",
+      "cell_index_num": 133
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "F22",
+      "cell_index_num": 134
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "H22",
+      "cell_index_num": 135
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "J22",
+      "cell_index_num": 136
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "L22",
+      "cell_index_num": 137
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "N22",
+      "cell_index_num": 138
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "D23",
+      "cell_index_num": 139
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "F23",
+      "cell_index_num": 140
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "H23",
+      "cell_index_num": 141
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "J23",
+      "cell_index_num": 142
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "L23",
+      "cell_index_num": 143
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "N23",
+      "cell_index_num": 144
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "F24",
+      "cell_index_num": 145
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "H24",
+      "cell_index_num": 146
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "J24",
+      "cell_index_num": 147
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "L24",
+      "cell_index_num": 148
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "N24",
+      "cell_index_num": 149
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "F25",
+      "cell_index_num": 150
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "H25",
+      "cell_index_num": 151
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "J25",
+      "cell_index_num": 152
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "L25",
+      "cell_index_num": 153
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "N25",
+      "cell_index_num": 154
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "C26",
+      "cell_index_num": 155
+    },
+    {
+      "cell_value_processed": "4040.8",
+      "cell_value_raw": 4040.8,
+      "cell_index": "E26",
+      "cell_index_num": 156
+    },
+    {
+      "cell_value_processed": "33560.356",
+      "cell_value_raw": 33560.356,
+      "cell_index": "G26",
+      "cell_index_num": 157
+    },
+    {
+      "cell_value_processed": "182.2",
+      "cell_value_raw": 182.2,
+      "cell_index": "I26",
+      "cell_index_num": 158
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "K26",
+      "cell_index_num": 159
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "M26",
+      "cell_index_num": 160
+    }
+  ]
+}

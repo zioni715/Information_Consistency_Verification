@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "tag_usage": {
+    "model": "gpt-4.1-mini-2025-04-14",
+    "items": 22,
+    "unique_profiles": 22,
+    "calls_including_rejected": 2,
+    "non_ascii_or_punctuation_attributes": 1,
+    "usage": {
+      "prompt_tokens": 2523,
+      "completion_tokens": 795,
+      "total_tokens": 3318
+    }
+  },
+  "unique_pairs": 117,
+  "model_weights_and_source_hashes_verified": true,
+  "two_retrieval_path_scores_identical": true,
+  "initial_environment_failures": [
+    "태그 생성 sandbox DNS 실패 후 API접근 재실행",
+    "SMUTF sandbox GPU 미인식 후 GPU접근 재실행"
+  ],
+  "note": "기존 코드·가중치·태그 프롬프트·임계값 변경 없음. 정답은 평가에만 사용."
+}

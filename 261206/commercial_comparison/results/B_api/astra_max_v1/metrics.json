@@ -1,0 +1,43 @@
+{
+  "status": "completed",
+  "started_utc": "2026-12-07T11:33:10.111958+00:00",
+  "request_sha256": "75db2f08a08204d6753c98c475c4834035c9422c68d5661ea6bfec2b680f26dd",
+  "model_requested": "gpt-6-astra",
+  "reasoning_requested": {
+    "effort": "max"
+  },
+  "max_output_tokens": 65536,
+  "python": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/s2j/bin/python",
+  "automatic_retries": 0,
+  "tools_requested": [],
+  "http_status": 200,
+  "request_id": "req_a2168849043b4820b7f7070ca0f245b0",
+  "finished_utc": "2026-12-07T11:37:20.174135+00:00",
+  "wall_seconds": 250.06206600600854,
+  "first_output_seconds": 205.30985809583217,
+  "returned_model": "gpt-6-astra",
+  "returned_reasoning": {
+    "effort": "max",
+    "context": "all_turns",
+    "summary": null,
+    "mode": "standard"
+  },
+  "response_id": "resp_0933093b74fcc7e0016b16997685a087d0bdb164e1c448a969",
+  "usage": {
+    "input_tokens": 17315,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 17312,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 17312,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 16256,
+    "output_tokens_details": {
+      "reasoning_tokens": 11912
+    },
+    "total_tokens": 33571
+  },
+  "incomplete_details": null
+}

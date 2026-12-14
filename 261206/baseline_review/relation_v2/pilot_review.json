@@ -1,0 +1,60 @@
+{
+  "status": "four_call_pilot_completed_full_run_held_for_semantic_review",
+  "planned": 171,
+  "completed": 4,
+  "pending": 167,
+  "labels": {
+    "non_correspondence": 4
+  },
+  "structural_valid": 4,
+  "independent_semantic_review": false,
+  "known_reference_conflict": "bill D23 ↔ takeoff C4: predicted non_correspondence, user-reviewed direct quantity correspondence",
+  "rows": [
+    {
+      "pair_id": "item_00001__D23__item_00010__J4",
+      "evidence_ids": [
+        "item_00001__D23",
+        "item_00010__J4"
+      ],
+      "grounding_review": "not_independently_reviewed",
+      "label": "non_correspondence",
+      "reason": "왼쪽은 '흙쌓기' 노상, 오른쪽은 '부지정지토공' 되메우기 기계100%로 서로 다른 공종 및 작업 범위임",
+      "status": "valid"
+    },
+    {
+      "pair_id": "item_00001__D23__item_00011__G4",
+      "evidence_ids": [
+        "item_00001__D23",
+        "item_00011__G4"
+      ],
+      "grounding_review": "not_independently_reviewed",
+      "label": "non_correspondence",
+      "reason": "왼쪽은 '흙쌓기' 노상(토공사), 오른쪽은 '부지정지토공' 터파기 합계로 공종과 작업 범위가 다름",
+      "status": "valid"
+    },
+    {
+      "pair_id": "item_00001__D23__item_00012__C4",
+      "evidence_ids": [
+        "item_00001__D23",
+        "item_00012__C4"
+      ],
+      "grounding_review": "not_independently_reviewed",
+      "label": "non_correspondence",
+      "reason": "왼쪽은 '1-1. 토공사' 내역서의 '흙쌓기 노상' 항목이고, 오른쪽은 '성토' 공종의 '부지정지토공 노상' 합계로, 공종과 역할이 다름",
+      "status": "valid"
+    },
+    {
+      "pair_id": "item_00001__D23__item_00013__D4",
+      "evidence_ids": [
+        "item_00001__D23",
+        "item_00013__D4"
+      ],
+      "grounding_review": "not_independently_reviewed",
+      "label": "non_correspondence",
+      "reason": "왼쪽은 '흙쌓기' 노상(토공사), 오른쪽은 '부지정지토공' 성토 노체로 공종과 명칭이 다름",
+      "status": "valid"
+    }
+  ],
+  "tokens": 4489,
+  "note": "Existing accepted quantity reference unchanged. No overall precision/F1 calculated."
+}

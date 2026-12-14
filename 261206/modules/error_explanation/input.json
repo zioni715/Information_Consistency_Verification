@@ -1,0 +1,340 @@
+{
+  "facts": {
+    "aggregate": {
+      "unique_pairs": 106,
+      "terminal_counts": {
+        "held_different_earthwork_operation": 104,
+        "held_numeric_role_unit_or_multiplicity": 2
+      },
+      "snapshot_formula_cells": 28,
+      "formula_statuses": {
+        "no_explicit_formula": 28
+      },
+      "final_numerical_decision_available": false
+    },
+    "item_00001": {
+      "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+      "sheet": "공종별내역서",
+      "cells": [
+        {
+          "cell": "D23",
+          "value": "4041"
+        }
+      ],
+      "extracted_features": {
+        "item_name": "흙쌓기",
+        "specification": "노상",
+        "quantity_unit": "㎥",
+        "work_category": "1-1. 토공사"
+      },
+      "accepted_candidate_pairs": 13,
+      "terminal_counts": {
+        "held_different_earthwork_operation": 13
+      },
+      "evidence_artifact": "modules/paladin/results/distilbert_pair_results.jsonl",
+      "pair_ids": [
+        "item_00001__item_00010",
+        "item_00001__item_00011",
+        "item_00001__item_00012",
+        "item_00001__item_00013",
+        "item_00001__item_00014",
+        "item_00001__item_00015",
+        "item_00001__item_00016",
+        "item_00001__item_00017",
+        "item_00001__item_00018",
+        "item_00001__item_00019",
+        "item_00001__item_00020",
+        "item_00001__item_00021",
+        "item_00001__item_00022"
+      ],
+      "output_status": "deferred"
+    },
+    "item_00002": {
+      "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+      "sheet": "공종별내역서",
+      "cells": [
+        {
+          "cell": "D24",
+          "value": "33560"
+        }
+      ],
+      "extracted_features": {
+        "item_name": "흙쌓기",
+        "specification": "노체",
+        "quantity_unit": "㎥",
+        "work_category": "1-1. 토공사"
+      },
+      "accepted_candidate_pairs": 13,
+      "terminal_counts": {
+        "held_different_earthwork_operation": 13
+      },
+      "evidence_artifact": "modules/paladin/results/distilbert_pair_results.jsonl",
+      "pair_ids": [
+        "item_00002__item_00010",
+        "item_00002__item_00011",
+        "item_00002__item_00012",
+        "item_00002__item_00013",
+        "item_00002__item_00014",
+        "item_00002__item_00015",
+        "item_00002__item_00016",
+        "item_00002__item_00017",
+        "item_00002__item_00018",
+        "item_00002__item_00019",
+        "item_00002__item_00020",
+        "item_00002__item_00021",
+        "item_00002__item_00022"
+      ],
+      "output_status": "deferred"
+    },
+    "item_00003": {
+      "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+      "sheet": "공종별내역서",
+      "cells": [
+        {
+          "cell": "D26",
+          "value": "182"
+        }
+      ],
+      "extracted_features": {
+        "item_name": "땅깍기(토사)",
+        "specification": "굴삭기 0.7㎥",
+        "quantity_unit": "㎥",
+        "work_category": "1-1. 토공사"
+      },
+      "accepted_candidate_pairs": 13,
+      "terminal_counts": {
+        "held_different_earthwork_operation": 13
+      },
+      "evidence_artifact": "modules/paladin/results/distilbert_pair_results.jsonl",
+      "pair_ids": [
+        "item_00003__item_00010",
+        "item_00003__item_00011",
+        "item_00003__item_00012",
+        "item_00003__item_00013",
+        "item_00003__item_00014",
+        "item_00003__item_00015",
+        "item_00003__item_00016",
+        "item_00003__item_00017",
+        "item_00003__item_00018",
+        "item_00003__item_00019",
+        "item_00003__item_00020",
+        "item_00003__item_00021",
+        "item_00003__item_00022"
+      ],
+      "output_status": "deferred"
+    },
+    "item_00004": {
+      "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+      "sheet": "공종별내역서",
+      "cells": [
+        {
+          "cell": "D28",
+          "value": "16210"
+        }
+      ],
+      "extracted_features": {
+        "item_name": "구조물터파기(토사)",
+        "specification": "기계90%, 인력10%",
+        "quantity_unit": "㎥",
+        "work_category": "1-1. 토공사"
+      },
+      "accepted_candidate_pairs": 9,
+      "terminal_counts": {
+        "held_different_earthwork_operation": 8,
+        "held_numeric_role_unit_or_multiplicity": 1
+      },
+      "evidence_artifact": "modules/paladin/results/distilbert_pair_results.jsonl",
+      "pair_ids": [
+        "item_00004__item_00010",
+        "item_00004__item_00011",
+        "item_00004__item_00015",
+        "item_00004__item_00017",
+        "item_00004__item_00018",
+        "item_00004__item_00019",
+        "item_00004__item_00020",
+        "item_00004__item_00021",
+        "item_00004__item_00022"
+      ],
+      "output_status": "deferred"
+    },
+    "item_00005": {
+      "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+      "sheet": "공종별내역서",
+      "cells": [
+        {
+          "cell": "D29",
+          "value": "83714"
+        }
+      ],
+      "extracted_features": {
+        "item_name": "건축물터파기(토사)",
+        "specification": "기계100%",
+        "quantity_unit": "㎥",
+        "work_category": "1-1. 토공사"
+      },
+      "accepted_candidate_pairs": 13,
+      "terminal_counts": {
+        "held_different_earthwork_operation": 12,
+        "held_numeric_role_unit_or_multiplicity": 1
+      },
+      "evidence_artifact": "modules/paladin/results/distilbert_pair_results.jsonl",
+      "pair_ids": [
+        "item_00005__item_00010",
+        "item_00005__item_00011",
+        "item_00005__item_00012",
+        "item_00005__item_00013",
+        "item_00005__item_00014",
+        "item_00005__item_00015",
+        "item_00005__item_00016",
+        "item_00005__item_00017",
+        "item_00005__item_00018",
+        "item_00005__item_00019",
+        "item_00005__item_00020",
+        "item_00005__item_00021",
+        "item_00005__item_00022"
+      ],
+      "output_status": "deferred"
+    },
+    "item_00006": {
+      "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+      "sheet": "공종별내역서",
+      "cells": [
+        {
+          "cell": "D31",
+          "value": "13106"
+        }
+      ],
+      "extracted_features": {
+        "item_name": "구조물 되메우기및다짐",
+        "specification": "기계90%,인력10%",
+        "quantity_unit": "㎥",
+        "work_category": "1-1. 토공사"
+      },
+      "accepted_candidate_pairs": 9,
+      "terminal_counts": {
+        "held_different_earthwork_operation": 9
+      },
+      "evidence_artifact": "modules/paladin/results/distilbert_pair_results.jsonl",
+      "pair_ids": [
+        "item_00006__item_00010",
+        "item_00006__item_00011",
+        "item_00006__item_00014",
+        "item_00006__item_00017",
+        "item_00006__item_00018",
+        "item_00006__item_00019",
+        "item_00006__item_00020",
+        "item_00006__item_00021",
+        "item_00006__item_00022"
+      ],
+      "output_status": "deferred"
+    },
+    "item_00007": {
+      "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+      "sheet": "공종별내역서",
+      "cells": [
+        {
+          "cell": "D32",
+          "value": "11604"
+        }
+      ],
+      "extracted_features": {
+        "item_name": "건축물 되메우기및다짐",
+        "specification": "래머 80KG",
+        "quantity_unit": "㎥",
+        "work_category": "1-1. 토공사"
+      },
+      "accepted_candidate_pairs": 10,
+      "terminal_counts": {
+        "held_different_earthwork_operation": 10
+      },
+      "evidence_artifact": "modules/paladin/results/distilbert_pair_results.jsonl",
+      "pair_ids": [
+        "item_00007__item_00010",
+        "item_00007__item_00011",
+        "item_00007__item_00014",
+        "item_00007__item_00016",
+        "item_00007__item_00017",
+        "item_00007__item_00018",
+        "item_00007__item_00019",
+        "item_00007__item_00020",
+        "item_00007__item_00021",
+        "item_00007__item_00022"
+      ],
+      "output_status": "deferred"
+    },
+    "item_00008": {
+      "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+      "sheet": "공종별내역서",
+      "cells": [
+        {
+          "cell": "D34",
+          "value": "86819"
+        }
+      ],
+      "extracted_features": {
+        "item_name": "사토(토사)",
+        "specification": "L=20km",
+        "quantity_unit": "㎥",
+        "work_category": "1-1. 토공사"
+      },
+      "accepted_candidate_pairs": 13,
+      "terminal_counts": {
+        "held_different_earthwork_operation": 13
+      },
+      "evidence_artifact": "modules/paladin/results/distilbert_pair_results.jsonl",
+      "pair_ids": [
+        "item_00008__item_00010",
+        "item_00008__item_00011",
+        "item_00008__item_00012",
+        "item_00008__item_00013",
+        "item_00008__item_00014",
+        "item_00008__item_00015",
+        "item_00008__item_00016",
+        "item_00008__item_00017",
+        "item_00008__item_00018",
+        "item_00008__item_00019",
+        "item_00008__item_00020",
+        "item_00008__item_00021",
+        "item_00008__item_00022"
+      ],
+      "output_status": "deferred"
+    },
+    "item_00009": {
+      "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+      "sheet": "공종별내역서",
+      "cells": [
+        {
+          "cell": "D35",
+          "value": "56234"
+        }
+      ],
+      "extracted_features": {
+        "item_name": "순성토(토사)",
+        "specification": "L=20km",
+        "quantity_unit": "㎥",
+        "work_category": "1-1. 토공사"
+      },
+      "accepted_candidate_pairs": 13,
+      "terminal_counts": {
+        "held_different_earthwork_operation": 13
+      },
+      "evidence_artifact": "modules/paladin/results/distilbert_pair_results.jsonl",
+      "pair_ids": [
+        "item_00009__item_00010",
+        "item_00009__item_00011",
+        "item_00009__item_00012",
+        "item_00009__item_00013",
+        "item_00009__item_00014",
+        "item_00009__item_00015",
+        "item_00009__item_00016",
+        "item_00009__item_00017",
+        "item_00009__item_00018",
+        "item_00009__item_00019",
+        "item_00009__item_00020",
+        "item_00009__item_00021",
+        "item_00009__item_00022"
+      ],
+      "output_status": "deferred"
+    }
+  }
+}

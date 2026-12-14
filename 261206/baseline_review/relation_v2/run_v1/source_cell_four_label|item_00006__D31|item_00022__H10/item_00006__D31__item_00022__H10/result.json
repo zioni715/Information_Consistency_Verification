@@ -1,0 +1,1 @@
+{"evidence_ids": ["item_00006__D31", "item_00022__H10"], "grounding_review": "not_independently_reviewed", "label": "non_correspondence", "reason": "왼쪽 항목은 '구조물 되메우기및다짐'(토공사), 오른쪽은 '건축터파기'(터파기)로 서로 다른 공종임 (source_text_evidence)", "status": "valid"}

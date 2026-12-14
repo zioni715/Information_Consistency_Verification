@@ -1,0 +1,22 @@
+{
+  "status": "prepared_not_executed",
+  "model": "gpt-6-astra",
+  "reasoning": {
+    "effort": "max"
+  },
+  "endpoint": "/v1/responses",
+  "temperature": "omitted",
+  "tools": [],
+  "store": false,
+  "stream": true,
+  "max_output_tokens": 65536,
+  "output_budget_basis": "261118 prior main successful configuration; includes reasoning tokens, not only visible text",
+  "auto_retry": false,
+  "input": "inputs/B_structured_source.json",
+  "instructions": "inputs/common_task_prompt.txt",
+  "targets": 9,
+  "gold_provided_to_model": false,
+  "prior_run": "261118/commercial_ai/run_api.py",
+  "reference": "lab_meeting/260921_weekly_progress(Sonjiwon).pdf page19",
+  "official_model_doc": "https://developers.openai.com/api/docs/models/gpt-6-astra"
+}

@@ -1,0 +1,248 @@
+{
+  "status": "completed",
+  "completed": 171,
+  "planned": 171,
+  "label_counts": {
+    "non_correspondence": 152,
+    "direct": 5,
+    "undetermined": 14
+  },
+  "usage": {
+    "completion_tokens": 13819,
+    "prompt_tokens": 181264,
+    "total_tokens": 195083
+  },
+  "models": {
+    "gpt-4.1-mini-2025-04-14": 171
+  },
+  "unique_response_ids": 171,
+  "reference_edges": 17,
+  "available_reference_edges": 15,
+  "known_edges_accepted": 4,
+  "known_edges_typed_correct": 0,
+  "relations_accepted": 0,
+  "relations_typed_correct": 0,
+  "reference_relations": 9,
+  "accepted_unreviewed_pairs": [],
+  "relations": [
+    {
+      "id": "bill_earthwork_r023",
+      "edges": [
+        {
+          "cell": "C4",
+          "right_id": "item_00012__C4",
+          "predicted": "non_correspondence",
+          "expected": "direct",
+          "quantity_relation_accepted": false,
+          "typed_label_correct": false
+        }
+      ],
+      "relation_accepted": false,
+      "typed_relation_correct": false
+    },
+    {
+      "id": "bill_earthwork_r024",
+      "edges": [
+        {
+          "cell": "D4",
+          "right_id": "item_00013__D4",
+          "predicted": "non_correspondence",
+          "expected": "direct",
+          "quantity_relation_accepted": false,
+          "typed_label_correct": false
+        }
+      ],
+      "relation_accepted": false,
+      "typed_relation_correct": false
+    },
+    {
+      "id": "bill_earthwork_r026",
+      "edges": [
+        {
+          "cell": "E4",
+          "right_id": "item_00015__E4",
+          "predicted": "non_correspondence",
+          "expected": "direct",
+          "quantity_relation_accepted": false,
+          "typed_label_correct": false
+        }
+      ],
+      "relation_accepted": false,
+      "typed_relation_correct": false
+    },
+    {
+      "id": "bill_earthwork_r028",
+      "edges": [
+        {
+          "cell": "G5",
+          "right_id": "item_00017__G5",
+          "predicted": "undetermined",
+          "expected": "aggregate_component",
+          "quantity_relation_accepted": false,
+          "typed_label_correct": false
+        },
+        {
+          "cell": "G6",
+          "right_id": "item_00018__G6",
+          "predicted": "direct",
+          "expected": "aggregate_component",
+          "quantity_relation_accepted": true,
+          "typed_label_correct": false
+        },
+        {
+          "cell": "G7",
+          "right_id": "item_00019__G7",
+          "predicted": "undetermined",
+          "expected": "aggregate_component",
+          "quantity_relation_accepted": false,
+          "typed_label_correct": false
+        },
+        {
+          "cell": "G8",
+          "right_id": "item_00020__G8",
+          "predicted": "non_correspondence",
+          "expected": "aggregate_component",
+          "quantity_relation_accepted": false,
+          "typed_label_correct": false
+        },
+        {
+          "cell": "G9",
+          "right_id": "item_00021__G9",
+          "predicted": "direct",
+          "expected": "aggregate_component",
+          "quantity_relation_accepted": true,
+          "typed_label_correct": false
+        }
+      ],
+      "relation_accepted": false,
+      "typed_relation_correct": false
+    },
+    {
+      "id": "bill_earthwork_r029",
+      "edges": [
+        {
+          "cell": "H10",
+          "right_id": "item_00022__H10",
+          "predicted": "undetermined",
+          "expected": "direct",
+          "quantity_relation_accepted": false,
+          "typed_label_correct": false
+        }
+      ],
+      "relation_accepted": false,
+      "typed_relation_correct": false
+    },
+    {
+      "id": "bill_earthwork_r031",
+      "edges": [
+        {
+          "cell": "I5",
+          "right_id": "item_00017__I5",
+          "predicted": "undetermined",
+          "expected": "aggregate_component",
+          "quantity_relation_accepted": false,
+          "typed_label_correct": false
+        },
+        {
+          "cell": "I6",
+          "right_id": "item_00018__I6",
+          "predicted": "direct",
+          "expected": "aggregate_component",
+          "quantity_relation_accepted": true,
+          "typed_label_correct": false
+        },
+        {
+          "cell": "I7",
+          "right_id": "item_00019__I7",
+          "predicted": "undetermined",
+          "expected": "aggregate_component",
+          "quantity_relation_accepted": false,
+          "typed_label_correct": false
+        },
+        {
+          "cell": "I8",
+          "right_id": "item_00020__I8",
+          "predicted": "undetermined",
+          "expected": "aggregate_component",
+          "quantity_relation_accepted": false,
+          "typed_label_correct": false
+        },
+        {
+          "cell": "I9",
+          "right_id": "item_00021__I9",
+          "predicted": "direct",
+          "expected": "aggregate_component",
+          "quantity_relation_accepted": true,
+          "typed_label_correct": false
+        }
+      ],
+      "relation_accepted": false,
+      "typed_relation_correct": false
+    },
+    {
+      "id": "bill_earthwork_r032",
+      "edges": [
+        {
+          "cell": "J10",
+          "right_id": "item_00022__J10",
+          "predicted": "non_correspondence",
+          "expected": "direct",
+          "quantity_relation_accepted": false,
+          "typed_label_correct": false
+        }
+      ],
+      "relation_accepted": false,
+      "typed_relation_correct": false
+    },
+    {
+      "id": "bill_earthwork_r034",
+      "edges": [
+        {
+          "cell": "F16",
+          "right_id": null,
+          "predicted": null,
+          "expected": "direct",
+          "quantity_relation_accepted": false,
+          "typed_label_correct": false
+        }
+      ],
+      "relation_accepted": false,
+      "typed_relation_correct": false
+    },
+    {
+      "id": "bill_earthwork_r035",
+      "edges": [
+        {
+          "cell": "F18",
+          "right_id": null,
+          "predicted": null,
+          "expected": "direct",
+          "quantity_relation_accepted": false,
+          "typed_label_correct": false
+        }
+      ],
+      "relation_accepted": false,
+      "typed_relation_correct": false
+    }
+  ],
+  "precision": null,
+  "macro_f1": null,
+  "limits": [
+    "No term normalization rule added.",
+    "V2 changes input units, source context, labels and output schema together; not a single-factor ablation.",
+    "No independent full 171-pair negative gold.",
+    "No aggregate formula generation or final numeric decision."
+  ],
+  "user_reviewed_negative": {
+    "pair_id": "item_00004__D28__item_00011__G4",
+    "label": "non_correspondence",
+    "reviewer": "user",
+    "scope": "D28 quantity aggregation relation only",
+    "reason": "G4 부지정지토공은 D28 구조물터파기의 집계 대상 우수·오수·상수·부대·구조물공 G5:G9에 포함되지 않음. 공종 계층 및 집계 범위 차이.",
+    "not_reason": "quantity is zero",
+    "does_not_imply": "G4 is semantically unrelated to every excavation item",
+    "prediction": "direct",
+    "prediction_typed_correct": false
+  },
+  "reviewed_negative_predicted_positive": 1
+}

@@ -1,0 +1,1 @@
+{"evidence_ids": ["item_00004__D28", "item_00019__I7"], "grounding_review": "not_independently_reviewed", "label": "non_correspondence", "reason": "왼쪽 항목은 '구조물터파기(토사)'로 토공사 내역서의 터파기 작업이며, 오른쪽 항목은 '되메우기' 공종의 합계 수량으로 서로 다른 공종임 (source_text_evidence 및 column_headers 근거)", "status": "valid"}

@@ -1,0 +1,54 @@
+[
+  {
+    "module": "s2j",
+    "prefix": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/s2j",
+    "cloned_from": "/home/sil-jiwon/Information_Consistency_Verification/261118/environments/s2j",
+    "check_exit_codes": {
+      "conda-explicit.txt": 0,
+      "environment.yml": 0,
+      "pip-freeze.txt": 0,
+      "pip-check.txt": 0,
+      "runtime.json": 0
+    },
+    "python_path_isolated": true
+  },
+  {
+    "module": "sudowoodo",
+    "prefix": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/sudowoodo",
+    "cloned_from": "/home/sil-jiwon/Information_Consistency_Verification/261118/environments/sudowoodo",
+    "check_exit_codes": {
+      "conda-explicit.txt": 0,
+      "environment.yml": 0,
+      "pip-freeze.txt": 0,
+      "pip-check.txt": 0,
+      "runtime.json": 0
+    },
+    "python_path_isolated": true
+  },
+  {
+    "module": "SMUTF",
+    "prefix": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/SMUTF",
+    "cloned_from": "/home/sil-jiwon/Information_Consistency_Verification/261118/environments/SMUTF",
+    "check_exit_codes": {
+      "conda-explicit.txt": 0,
+      "environment.yml": 0,
+      "pip-freeze.txt": 0,
+      "pip-check.txt": 0,
+      "runtime.json": 0
+    },
+    "python_path_isolated": true
+  },
+  {
+    "module": "PALADIN",
+    "prefix": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/PALADIN",
+    "cloned_from": "/home/sil-jiwon/Information_Consistency_Verification/261118/environments/PALADIN",
+    "check_exit_codes": {
+      "conda-explicit.txt": 0,
+      "environment.yml": 0,
+      "pip-freeze.txt": 0,
+      "pip-check.txt": 0,
+      "runtime.json": 0
+    },
+    "python_path_isolated": true
+  }
+]

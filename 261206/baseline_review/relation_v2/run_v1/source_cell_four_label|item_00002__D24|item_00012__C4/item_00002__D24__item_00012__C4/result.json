@@ -1,0 +1,1 @@
+{"evidence_ids": ["item_00002__D24", "item_00012__C4"], "grounding_review": "not_independently_reviewed", "label": "non_correspondence", "reason": "왼쪽 항목은 '흙쌓기' 노체로 토공사 1-1에 속하며, 오른쪽 항목은 '부지정지토공' 노상으로 성토에 해당하여 공종과 역할이 다름", "status": "valid"}

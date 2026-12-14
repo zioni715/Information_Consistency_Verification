@@ -1,0 +1,1 @@
+{"counts": {"P0_original_task:valid": 117, "P1_quantity_task:abstained": 117}, "note": "No quality metrics: gold labels are not loaded by runner.", "planned": 234, "recorded_usage": {"completion_tokens": 234, "prompt_tokens": 43324, "total_tokens": 43558}}

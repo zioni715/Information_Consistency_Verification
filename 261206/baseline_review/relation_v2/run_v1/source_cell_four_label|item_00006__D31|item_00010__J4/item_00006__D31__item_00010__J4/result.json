@@ -1,0 +1,1 @@
+{"evidence_ids": ["item_00006__D31", "item_00010__J4"], "grounding_review": "not_independently_reviewed", "label": "non_correspondence", "reason": "왼쪽은 '구조물 되메우기및다짐' (기계90%,인력10%)이고 오른쪽은 '부지정지토공' (기계100%)으로 명칭과 작업 범위가 다르며, 오른쪽은 합계이고 왼쪽은 수량 항목으로 역할 차이가 있음", "status": "valid"}

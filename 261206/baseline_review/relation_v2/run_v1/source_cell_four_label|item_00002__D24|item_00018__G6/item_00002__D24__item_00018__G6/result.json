@@ -1,0 +1,1 @@
+{"evidence_ids": ["item_00002__D24", "item_00018__G6"], "grounding_review": "not_independently_reviewed", "label": "non_correspondence", "reason": "왼쪽은 '흙쌓기' 노체(토공사), 오른쪽은 '오수공' 터파기 항목으로 공종과 명칭이 다름(item_00002__D24 A24,B24,A21; item_00018__G6 A6,G2)", "status": "valid"}

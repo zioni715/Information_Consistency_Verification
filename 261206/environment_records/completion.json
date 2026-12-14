@@ -1,0 +1,13 @@
+{
+  "status": "completed",
+  "environments": {
+    "s2j": "3.9.12",
+    "sudowoodo": "3.7.10",
+    "SMUTF": "3.8.13",
+    "PALADIN": "3.10.21"
+  },
+  "all_pip_checks_passed": true,
+  "all_runtime_path_checks_passed": true,
+  "source_editable_reference_removed": "s2j schema-to-json only",
+  "model_api_calls_during_setup": 0
+}

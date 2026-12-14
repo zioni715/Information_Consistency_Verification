@@ -1,0 +1,11 @@
+{
+  "pair_id": "item_00004__D28__item_00011__G4",
+  "label": "non_correspondence",
+  "reviewer": "user",
+  "scope": "D28 quantity aggregation relation only",
+  "reason": "G4 부지정지토공은 D28 구조물터파기의 집계 대상 우수·오수·상수·부대·구조물공 G5:G9에 포함되지 않음. 공종 계층 및 집계 범위 차이.",
+  "not_reason": "quantity is zero",
+  "does_not_imply": "G4 is semantically unrelated to every excavation item",
+  "prediction": "direct",
+  "prediction_typed_correct": false
+}

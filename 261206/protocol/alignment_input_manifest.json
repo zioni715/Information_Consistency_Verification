@@ -1,0 +1,19 @@
+{
+  "status": "inputs_ready_alignment_not_run",
+  "files": [
+    {
+      "file": "modules/smutf/input/items.json",
+      "sha256": "d01bc3c584f986582c1f4cb0b01489db3fbaf44b2acfb2d8a21a56f0964d3f01"
+    },
+    {
+      "file": "modules/smutf/input/distilbert/candidates.jsonl",
+      "sha256": "42434dd6ee61d0353d482a7347ff30e6e4c77465bd3018b5249596d6176fc490"
+    },
+    {
+      "file": "modules/smutf/input/distilbert_multilingual/candidates.jsonl",
+      "sha256": "d35050617af84cf8f9298f2c8a185c78c74b09272c0ea003555c4e5915e1f4f3"
+    }
+  ],
+  "candidate_pairs_per_model": 117,
+  "note": "수량 정답과 원문 셀을 이용한 후보 수정 없음."
+}

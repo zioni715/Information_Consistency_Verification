@@ -1,0 +1,13 @@
+{
+  "executable": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/s2j/bin/python",
+  "prefix": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/s2j",
+  "version": "3.9.12 | packaged by conda-forge | (main, Mar 24 2022, 23:22:55) \n[GCC 10.3.0]",
+  "path": [
+    "",
+    "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/s2j/lib/python39.zip",
+    "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/s2j/lib/python3.9",
+    "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/s2j/lib/python3.9/lib-dynload",
+    "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/s2j/lib/python3.9/site-packages"
+  ],
+  "user_site_enabled": false
+}

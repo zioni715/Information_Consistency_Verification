@@ -1,0 +1,15 @@
+{
+  "saved_responses": 234,
+  "unique_response_ids": 234,
+  "actual_models": {
+    "gpt-4.1-mini-2025-04-14": 234
+  },
+  "finish_reasons": {
+    "stop": 234
+  },
+  "usage_total_tokens": 43558,
+  "real_api_failures_after_network_recovery": 0,
+  "sandbox_connection_failure_preserved": true,
+  "credentials_in_request_logs": false,
+  "note": "Reviewed request schema has no auth headers. Raw API response saved; all ids distinct."
+}

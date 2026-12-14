@@ -1,0 +1,21 @@
+{
+  "status": "prepared_no_api",
+  "request_sha256": "99561b6b3222b657129d375ae9f0dd438e22c5d0a33591288ba872cb253081e4",
+  "target_text_bytes": 1807,
+  "original_files": [
+    {
+      "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+      "sha256": "f0611c43f47370618b89dd6797cab216792b065b98d6605e4f66ad22bae8a2f9",
+      "bytes": 1851904
+    },
+    {
+      "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+      "sha256": "6a49bd9aea8b4859f27c5758aa44839a1661794896edf572f416f6c18f08cbaf",
+      "bytes": 69632
+    }
+  ],
+  "model": "gpt-6-astra",
+  "reasoning": {
+    "effort": "max"
+  }
+}

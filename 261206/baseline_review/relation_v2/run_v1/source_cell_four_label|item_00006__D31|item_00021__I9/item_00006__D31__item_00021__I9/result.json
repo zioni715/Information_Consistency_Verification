@@ -1,0 +1,1 @@
+{"evidence_ids": ["item_00006__D31", "item_00021__I9"], "grounding_review": "not_independently_reviewed", "label": "direct", "reason": "왼쪽 내역서 항목 '구조물 되메우기및다짐' (기계90%,인력10%, 단위 ㎥)와 오른쪽 산출서 항목 '구조물공' (되메우기, 기계90%+인력10%, 단위 ㎥)이 명칭과 작업 범위, 단위가 일치하여 직접 비교 가능한 대응 후보임", "status": "valid"}

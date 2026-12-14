@@ -1,0 +1,34 @@
+[
+  {
+    "file": "modules/paladin/input/distilbert/earthwork_pairs.jsonl",
+    "sha256": "6785841d1e6e4aea69caf51465e970a03f15e0082e5d2ae80bbd03d35a9bc274"
+  },
+  {
+    "file": "modules/paladin/input/distilbert/provisional_matches.jsonl",
+    "sha256": "6785841d1e6e4aea69caf51465e970a03f15e0082e5d2ae80bbd03d35a9bc274"
+  },
+  {
+    "file": "modules/paladin/input/distilbert_multilingual/earthwork_pairs.jsonl",
+    "sha256": "a3466d28cef539fe99087b1e93c05bd89fe3ada4def2e75ec10cee5be0fc4f18"
+  },
+  {
+    "file": "modules/paladin/input/distilbert_multilingual/provisional_matches.jsonl",
+    "sha256": "a3466d28cef539fe99087b1e93c05bd89fe3ada4def2e75ec10cee5be0fc4f18"
+  },
+  {
+    "file": "modules/paladin/input/earthwork_items.json",
+    "sha256": "d01bc3c584f986582c1f4cb0b01489db3fbaf44b2acfb2d8a21a56f0964d3f01"
+  },
+  {
+    "file": "modules/paladin/input/prepared/d01_s002.json",
+    "sha256": "2c0272f301ba03d5048e56a2bd52f7a4812d37f5cfa46e01f04c03b10a6fd0d9"
+  },
+  {
+    "file": "modules/paladin/input/prepared/d02_s001.json",
+    "sha256": "62c78a7024ba8258c321c81d554c915f90d095b6575f69e46fd50c6cbeef317e"
+  },
+  {
+    "file": "modules/paladin/input/prepared/d02_s002.json",
+    "sha256": "05efe0da14bc20b6758bfef0221ee97f4558ec8983d45ac1cc648f13b4b6f58b"
+  }
+]

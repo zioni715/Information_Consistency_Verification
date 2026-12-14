@@ -1,0 +1,1 @@
+{"evidence_ids": ["item_00004__D28", "item_00020__G8"], "grounding_review": "not_independently_reviewed", "label": "non_correspondence", "reason": "왼쪽은 '구조물터파기(토사)' 토공사 항목, 오른쪽은 '부대공' 터파기 합계 항목으로 서로 다른 공종 및 역할임 (source_text_evidence)", "status": "valid"}

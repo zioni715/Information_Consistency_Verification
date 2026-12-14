@@ -1,0 +1,1345 @@
+[
+  {
+    "id": "item_00001__D23",
+    "old_item_id": "item_00001",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+    "sheet": "공종별내역서",
+    "cell": "D23",
+    "raw_quantity": 4041.0,
+    "number_format": "General;\\-General\\,\"\";@",
+    "extracted_fields": {
+      "item_name": "흙쌓기",
+      "specification": "노상",
+      "unit": "㎥",
+      "work_category": "1-1. 토공사",
+      "row_role": "item",
+      "cost_component": "수량",
+      "period": "xx"
+    },
+    "same_column_header_cells": [],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A23",
+        "raw_value": " ..흙쌓기",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "specification",
+        "cell": "B23",
+        "raw_value": "노상",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "C23",
+        "raw_value": "㎥",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "work_category",
+        "cell": "A21",
+        "raw_value": "1-1. 토공사",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": true,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00002__D24",
+    "old_item_id": "item_00002",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+    "sheet": "공종별내역서",
+    "cell": "D24",
+    "raw_quantity": 33560.0,
+    "number_format": "General;\\-General\\,\"\";@",
+    "extracted_fields": {
+      "item_name": "흙쌓기",
+      "specification": "노체",
+      "unit": "㎥",
+      "work_category": "1-1. 토공사",
+      "row_role": "item",
+      "cost_component": "수량",
+      "period": "xx"
+    },
+    "same_column_header_cells": [],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A24",
+        "raw_value": " ..흙쌓기",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "specification",
+        "cell": "B24",
+        "raw_value": "노체",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "C24",
+        "raw_value": "㎥",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "work_category",
+        "cell": "A21",
+        "raw_value": "1-1. 토공사",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": true,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00003__D26",
+    "old_item_id": "item_00003",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+    "sheet": "공종별내역서",
+    "cell": "D26",
+    "raw_quantity": 182.0,
+    "number_format": "General;\\-General\\,\"\";@",
+    "extracted_fields": {
+      "item_name": "땅깍기(토사)",
+      "specification": "굴삭기 0.7㎥",
+      "unit": "㎥",
+      "work_category": "1-1. 토공사",
+      "row_role": "item",
+      "cost_component": "수량",
+      "period": "xx"
+    },
+    "same_column_header_cells": [],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A26",
+        "raw_value": " ..땅깍기(토사)",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "specification",
+        "cell": "B26",
+        "raw_value": "굴삭기 0.7㎥",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "C26",
+        "raw_value": "㎥",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "work_category",
+        "cell": "A21",
+        "raw_value": "1-1. 토공사",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": true,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00004__D28",
+    "old_item_id": "item_00004",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+    "sheet": "공종별내역서",
+    "cell": "D28",
+    "raw_quantity": "16210",
+    "number_format": "General;\\-General\\,\"\";@",
+    "extracted_fields": {
+      "item_name": "구조물터파기(토사)",
+      "specification": "기계90%, 인력10%",
+      "unit": "㎥",
+      "work_category": "1-1. 토공사",
+      "row_role": "item",
+      "cost_component": "수량",
+      "period": "xx"
+    },
+    "same_column_header_cells": [],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A28",
+        "raw_value": " ..구조물터파기(토사)",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "specification",
+        "cell": "B28",
+        "raw_value": "기계90%, 인력10%",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "C28",
+        "raw_value": "㎥",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "work_category",
+        "cell": "A21",
+        "raw_value": "1-1. 토공사",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": true,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00005__D29",
+    "old_item_id": "item_00005",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+    "sheet": "공종별내역서",
+    "cell": "D29",
+    "raw_quantity": 83714.0,
+    "number_format": "General;\\-General\\,\"\";@",
+    "extracted_fields": {
+      "item_name": "건축물터파기(토사)",
+      "specification": "기계100%",
+      "unit": "㎥",
+      "work_category": "1-1. 토공사",
+      "row_role": "item",
+      "cost_component": "수량",
+      "period": "xx"
+    },
+    "same_column_header_cells": [],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A29",
+        "raw_value": " ..건축물터파기(토사)",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "specification",
+        "cell": "B29",
+        "raw_value": "기계100%",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "C29",
+        "raw_value": "㎥",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "work_category",
+        "cell": "A21",
+        "raw_value": "1-1. 토공사",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": true,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00006__D31",
+    "old_item_id": "item_00006",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+    "sheet": "공종별내역서",
+    "cell": "D31",
+    "raw_quantity": "13106",
+    "number_format": "General;\\-General\\,\"\";@",
+    "extracted_fields": {
+      "item_name": "구조물 되메우기및다짐",
+      "specification": "기계90%,인력10%",
+      "unit": "㎥",
+      "work_category": "1-1. 토공사",
+      "row_role": "item",
+      "cost_component": "수량",
+      "period": "xx"
+    },
+    "same_column_header_cells": [],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A31",
+        "raw_value": " ..구조물 되메우기및다짐",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "specification",
+        "cell": "B31",
+        "raw_value": "기계90%,인력10%",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "C31",
+        "raw_value": "㎥",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "work_category",
+        "cell": "A21",
+        "raw_value": "1-1. 토공사",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": true,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00007__D32",
+    "old_item_id": "item_00007",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+    "sheet": "공종별내역서",
+    "cell": "D32",
+    "raw_quantity": 11604.0,
+    "number_format": "General;\\-General\\,\"\";@",
+    "extracted_fields": {
+      "item_name": "건축물 되메우기및다짐",
+      "specification": "래머 80KG",
+      "unit": "㎥",
+      "work_category": "1-1. 토공사",
+      "row_role": "item",
+      "cost_component": "수량",
+      "period": "xx"
+    },
+    "same_column_header_cells": [],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A32",
+        "raw_value": " ..건축물 되메우기및다짐",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "specification",
+        "cell": "B32",
+        "raw_value": "래머 80KG",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "C32",
+        "raw_value": "㎥",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "work_category",
+        "cell": "A21",
+        "raw_value": "1-1. 토공사",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": true,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00008__D34",
+    "old_item_id": "item_00008",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+    "sheet": "공종별내역서",
+    "cell": "D34",
+    "raw_quantity": "86819",
+    "number_format": "General;\\-General\\,\"\";@",
+    "extracted_fields": {
+      "item_name": "사토(토사)",
+      "specification": "L=20km",
+      "unit": "㎥",
+      "work_category": "1-1. 토공사",
+      "row_role": "item",
+      "cost_component": "수량",
+      "period": "xx"
+    },
+    "same_column_header_cells": [],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A34",
+        "raw_value": " ..사토(토사)",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "specification",
+        "cell": "B34",
+        "raw_value": "L=20km",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "C34",
+        "raw_value": "㎥",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "work_category",
+        "cell": "A21",
+        "raw_value": "1-1. 토공사",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": true,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00009__D35",
+    "old_item_id": "item_00009",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 내역서.XLS",
+    "sheet": "공종별내역서",
+    "cell": "D35",
+    "raw_quantity": 56234.0,
+    "number_format": "General;\\-General\\,\"\";@",
+    "extracted_fields": {
+      "item_name": "순성토(토사)",
+      "specification": "L=20km",
+      "unit": "㎥",
+      "work_category": "1-1. 토공사",
+      "row_role": "item",
+      "cost_component": "수량",
+      "period": "xx"
+    },
+    "same_column_header_cells": [],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A35",
+        "raw_value": " ..순성토(토사)",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "specification",
+        "cell": "B35",
+        "raw_value": "L=20km",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "C35",
+        "raw_value": "㎥",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "work_category",
+        "cell": "A21",
+        "raw_value": "1-1. 토공사",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": true,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00010__J4",
+    "old_item_id": "item_00010",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+    "sheet": "전체토공집계표",
+    "cell": "J4",
+    "raw_quantity": 0.0,
+    "number_format": null,
+    "extracted_fields": {
+      "item_name": "부지정지토공 기계100%",
+      "specification": "xx",
+      "unit": "㎥",
+      "work_category": "되메우기",
+      "row_role": "item",
+      "cost_component": "합계",
+      "period": "xx"
+    },
+    "same_column_header_cells": [
+      {
+        "cell": "J3",
+        "text": "기계100%"
+      }
+    ],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A4",
+        "raw_value": "부지정지토공",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "J4",
+        "raw_value": 0.0,
+        "source_kind": "number"
+      },
+      {
+        "attribute": "period",
+        "cell": "I2",
+        "raw_value": "되 메 우 기",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": false,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00011__G4",
+    "old_item_id": "item_00011",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+    "sheet": "전체토공집계표",
+    "cell": "G4",
+    "raw_quantity": 0.0,
+    "number_format": null,
+    "extracted_fields": {
+      "item_name": "부지정지토공 기계90%+인력10%",
+      "specification": "xx",
+      "unit": "㎥",
+      "work_category": "터파기",
+      "row_role": "item",
+      "cost_component": "합계",
+      "period": "xx"
+    },
+    "same_column_header_cells": [
+      {
+        "cell": "G2",
+        "text": "터파기"
+      },
+      {
+        "cell": "G3",
+        "text": "기계90%+인력10%"
+      }
+    ],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A4",
+        "raw_value": "부지정지토공",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "G4",
+        "raw_value": 0.0,
+        "source_kind": "number"
+      },
+      {
+        "attribute": "period",
+        "cell": "G2",
+        "raw_value": "터파기",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": false,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00012__C4",
+    "old_item_id": "item_00012",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+    "sheet": "전체토공집계표",
+    "cell": "C4",
+    "raw_quantity": 4040.8,
+    "number_format": "#,##0_);[Red]\\(#,##0\\)",
+    "extracted_fields": {
+      "item_name": "부지정지토공 노상",
+      "specification": "xx",
+      "unit": "㎥",
+      "work_category": "성토",
+      "row_role": "item",
+      "cost_component": "합계",
+      "period": "xx"
+    },
+    "same_column_header_cells": [
+      {
+        "cell": "C3",
+        "text": "노상"
+      }
+    ],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A4",
+        "raw_value": "부지정지토공",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "C4",
+        "raw_value": 4040.8,
+        "source_kind": "number"
+      },
+      {
+        "attribute": "period",
+        "cell": "B2",
+        "raw_value": "성     토",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": false,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00013__D4",
+    "old_item_id": "item_00013",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+    "sheet": "전체토공집계표",
+    "cell": "D4",
+    "raw_quantity": 33560.356,
+    "number_format": "#,##0_);[Red]\\(#,##0\\)",
+    "extracted_fields": {
+      "item_name": "부지정지토공 노체",
+      "specification": "xx",
+      "unit": "㎥",
+      "work_category": "성토",
+      "row_role": "item",
+      "cost_component": "합계",
+      "period": "xx"
+    },
+    "same_column_header_cells": [
+      {
+        "cell": "D3",
+        "text": "노체"
+      }
+    ],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A4",
+        "raw_value": "부지정지토공",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "D4",
+        "raw_value": 33560.356,
+        "source_kind": "number"
+      },
+      {
+        "attribute": "period",
+        "cell": "B2",
+        "raw_value": "성     토",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": false,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00014__B4",
+    "old_item_id": "item_00014",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+    "sheet": "전체토공집계표",
+    "cell": "B4",
+    "raw_quantity": 0.0,
+    "number_format": null,
+    "extracted_fields": {
+      "item_name": "부지정지토공 비다짐",
+      "specification": "xx",
+      "unit": "㎥",
+      "work_category": "성토",
+      "row_role": "item",
+      "cost_component": "합계",
+      "period": "xx"
+    },
+    "same_column_header_cells": [
+      {
+        "cell": "B2",
+        "text": "성     토"
+      },
+      {
+        "cell": "B3",
+        "text": "비다짐"
+      }
+    ],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A4",
+        "raw_value": "부지정지토공",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "B4",
+        "raw_value": 0.0,
+        "source_kind": "number"
+      },
+      {
+        "attribute": "period",
+        "cell": "B2",
+        "raw_value": "성     토",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": false,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00015__E4",
+    "old_item_id": "item_00015",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+    "sheet": "전체토공집계표",
+    "cell": "E4",
+    "raw_quantity": 182.2,
+    "number_format": "#,##0_);[Red]\\(#,##0\\)",
+    "extracted_fields": {
+      "item_name": "부지정지토공 토사",
+      "specification": "xx",
+      "unit": "㎥",
+      "work_category": "절토",
+      "row_role": "item",
+      "cost_component": "합계",
+      "period": "xx"
+    },
+    "same_column_header_cells": [
+      {
+        "cell": "E2",
+        "text": "절        토"
+      },
+      {
+        "cell": "E3",
+        "text": "토  사"
+      }
+    ],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A4",
+        "raw_value": "부지정지토공",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "E4",
+        "raw_value": 182.2,
+        "source_kind": "number"
+      },
+      {
+        "attribute": "period",
+        "cell": "E2",
+        "raw_value": "절        토",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": false,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00016__F4",
+    "old_item_id": "item_00016",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+    "sheet": "전체토공집계표",
+    "cell": "F4",
+    "raw_quantity": 0.0,
+    "number_format": null,
+    "extracted_fields": {
+      "item_name": "부지정지토공 풍화암",
+      "specification": "xx",
+      "unit": "㎥",
+      "work_category": "절토",
+      "row_role": "item",
+      "cost_component": "합계",
+      "period": "xx"
+    },
+    "same_column_header_cells": [
+      {
+        "cell": "F3",
+        "text": "풍 화 암"
+      }
+    ],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A4",
+        "raw_value": "부지정지토공",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "F4",
+        "raw_value": 0.0,
+        "source_kind": "number"
+      },
+      {
+        "attribute": "period",
+        "cell": "E2",
+        "raw_value": "절        토",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": false,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00017__G5",
+    "old_item_id": "item_00017",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+    "sheet": "전체토공집계표",
+    "cell": "G5",
+    "raw_quantity": 11366.28,
+    "number_format": null,
+    "extracted_fields": {
+      "item_name": "우수공 기계90%+인력10%",
+      "specification": "xx",
+      "unit": "㎥",
+      "work_category": "터파기",
+      "row_role": "item",
+      "cost_component": "합계",
+      "period": "xx"
+    },
+    "same_column_header_cells": [
+      {
+        "cell": "G2",
+        "text": "터파기"
+      },
+      {
+        "cell": "G3",
+        "text": "기계90%+인력10%"
+      }
+    ],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A5",
+        "raw_value": "우수공",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "G5",
+        "raw_value": 11366.28,
+        "source_kind": "number"
+      },
+      {
+        "attribute": "period",
+        "cell": "G2",
+        "raw_value": "터파기",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": false,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00017__I5",
+    "old_item_id": "item_00017",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+    "sheet": "전체토공집계표",
+    "cell": "I5",
+    "raw_quantity": 8939.1,
+    "number_format": null,
+    "extracted_fields": {
+      "item_name": "우수공 기계90%+인력10%",
+      "specification": "xx",
+      "unit": "㎥",
+      "work_category": "되메우기",
+      "row_role": "item",
+      "cost_component": "합계",
+      "period": "xx"
+    },
+    "same_column_header_cells": [
+      {
+        "cell": "I2",
+        "text": "되 메 우 기"
+      },
+      {
+        "cell": "I3",
+        "text": "기계90%+인력10%"
+      }
+    ],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A5",
+        "raw_value": "우수공",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "I5",
+        "raw_value": 8939.1,
+        "source_kind": "number"
+      },
+      {
+        "attribute": "period",
+        "cell": "I2",
+        "raw_value": "되 메 우 기",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": false,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00018__G6",
+    "old_item_id": "item_00018",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+    "sheet": "전체토공집계표",
+    "cell": "G6",
+    "raw_quantity": 4242.86,
+    "number_format": null,
+    "extracted_fields": {
+      "item_name": "오수공 기계90%+인력10%",
+      "specification": "xx",
+      "unit": "㎥",
+      "work_category": "터파기",
+      "row_role": "item",
+      "cost_component": "합계",
+      "period": "xx"
+    },
+    "same_column_header_cells": [
+      {
+        "cell": "G2",
+        "text": "터파기"
+      },
+      {
+        "cell": "G3",
+        "text": "기계90%+인력10%"
+      }
+    ],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A6",
+        "raw_value": "오수공",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "G6",
+        "raw_value": 4242.86,
+        "source_kind": "number"
+      },
+      {
+        "attribute": "period",
+        "cell": "G2",
+        "raw_value": "터파기",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": false,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00018__I6",
+    "old_item_id": "item_00018",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+    "sheet": "전체토공집계표",
+    "cell": "I6",
+    "raw_quantity": 3656.41,
+    "number_format": null,
+    "extracted_fields": {
+      "item_name": "오수공 기계90%+인력10%",
+      "specification": "xx",
+      "unit": "㎥",
+      "work_category": "되메우기",
+      "row_role": "item",
+      "cost_component": "합계",
+      "period": "xx"
+    },
+    "same_column_header_cells": [
+      {
+        "cell": "I2",
+        "text": "되 메 우 기"
+      },
+      {
+        "cell": "I3",
+        "text": "기계90%+인력10%"
+      }
+    ],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A6",
+        "raw_value": "오수공",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "I6",
+        "raw_value": 3656.41,
+        "source_kind": "number"
+      },
+      {
+        "attribute": "period",
+        "cell": "I2",
+        "raw_value": "되 메 우 기",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": false,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00019__G7",
+    "old_item_id": "item_00019",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+    "sheet": "전체토공집계표",
+    "cell": "G7",
+    "raw_quantity": 135.79,
+    "number_format": null,
+    "extracted_fields": {
+      "item_name": "상수공 기계90%+인력10%",
+      "specification": "xx",
+      "unit": "㎥",
+      "work_category": "터파기",
+      "row_role": "item",
+      "cost_component": "합계",
+      "period": "xx"
+    },
+    "same_column_header_cells": [
+      {
+        "cell": "G2",
+        "text": "터파기"
+      },
+      {
+        "cell": "G3",
+        "text": "기계90%+인력10%"
+      }
+    ],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A7",
+        "raw_value": "상수공",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "G7",
+        "raw_value": 135.79,
+        "source_kind": "number"
+      },
+      {
+        "attribute": "period",
+        "cell": "G2",
+        "raw_value": "터파기",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": false,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00019__I7",
+    "old_item_id": "item_00019",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+    "sheet": "전체토공집계표",
+    "cell": "I7",
+    "raw_quantity": 101.17,
+    "number_format": null,
+    "extracted_fields": {
+      "item_name": "상수공 기계90%+인력10%",
+      "specification": "xx",
+      "unit": "㎥",
+      "work_category": "되메우기",
+      "row_role": "item",
+      "cost_component": "합계",
+      "period": "xx"
+    },
+    "same_column_header_cells": [
+      {
+        "cell": "I2",
+        "text": "되 메 우 기"
+      },
+      {
+        "cell": "I3",
+        "text": "기계90%+인력10%"
+      }
+    ],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A7",
+        "raw_value": "상수공",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "I7",
+        "raw_value": 101.17,
+        "source_kind": "number"
+      },
+      {
+        "attribute": "period",
+        "cell": "I2",
+        "raw_value": "되 메 우 기",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": false,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00020__G8",
+    "old_item_id": "item_00020",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+    "sheet": "전체토공집계표",
+    "cell": "G8",
+    "raw_quantity": 56.81,
+    "number_format": null,
+    "extracted_fields": {
+      "item_name": "부대공 기계90%+인력10%",
+      "specification": "xx",
+      "unit": "㎥",
+      "work_category": "터파기",
+      "row_role": "item",
+      "cost_component": "합계",
+      "period": "xx"
+    },
+    "same_column_header_cells": [
+      {
+        "cell": "G2",
+        "text": "터파기"
+      },
+      {
+        "cell": "G3",
+        "text": "기계90%+인력10%"
+      }
+    ],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A8",
+        "raw_value": "부대공",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "G8",
+        "raw_value": 56.81,
+        "source_kind": "number"
+      },
+      {
+        "attribute": "period",
+        "cell": "G2",
+        "raw_value": "터파기",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": false,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00020__I8",
+    "old_item_id": "item_00020",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+    "sheet": "전체토공집계표",
+    "cell": "I8",
+    "raw_quantity": 49.28,
+    "number_format": null,
+    "extracted_fields": {
+      "item_name": "부대공 기계90%+인력10%",
+      "specification": "xx",
+      "unit": "㎥",
+      "work_category": "되메우기",
+      "row_role": "item",
+      "cost_component": "합계",
+      "period": "xx"
+    },
+    "same_column_header_cells": [
+      {
+        "cell": "I2",
+        "text": "되 메 우 기"
+      },
+      {
+        "cell": "I3",
+        "text": "기계90%+인력10%"
+      }
+    ],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A8",
+        "raw_value": "부대공",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "I8",
+        "raw_value": 49.28,
+        "source_kind": "number"
+      },
+      {
+        "attribute": "period",
+        "cell": "I2",
+        "raw_value": "되 메 우 기",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": false,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00021__G9",
+    "old_item_id": "item_00021",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+    "sheet": "전체토공집계표",
+    "cell": "G9",
+    "raw_quantity": 408.63,
+    "number_format": null,
+    "extracted_fields": {
+      "item_name": "구조물공 기계90%+인력10%",
+      "specification": "xx",
+      "unit": "㎥",
+      "work_category": "터파기",
+      "row_role": "item",
+      "cost_component": "합계",
+      "period": "xx"
+    },
+    "same_column_header_cells": [
+      {
+        "cell": "G2",
+        "text": "터파기"
+      },
+      {
+        "cell": "G3",
+        "text": "기계90%+인력10%"
+      }
+    ],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A9",
+        "raw_value": "구조물공",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "G9",
+        "raw_value": 408.63,
+        "source_kind": "number"
+      },
+      {
+        "attribute": "period",
+        "cell": "G2",
+        "raw_value": "터파기",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": false,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00021__I9",
+    "old_item_id": "item_00021",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+    "sheet": "전체토공집계표",
+    "cell": "I9",
+    "raw_quantity": 359.59,
+    "number_format": null,
+    "extracted_fields": {
+      "item_name": "구조물공 기계90%+인력10%",
+      "specification": "xx",
+      "unit": "㎥",
+      "work_category": "되메우기",
+      "row_role": "item",
+      "cost_component": "합계",
+      "period": "xx"
+    },
+    "same_column_header_cells": [
+      {
+        "cell": "I2",
+        "text": "되 메 우 기"
+      },
+      {
+        "cell": "I3",
+        "text": "기계90%+인력10%"
+      }
+    ],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A9",
+        "raw_value": "구조물공",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "I9",
+        "raw_value": 359.59,
+        "source_kind": "number"
+      },
+      {
+        "attribute": "period",
+        "cell": "I2",
+        "raw_value": "되 메 우 기",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": false,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00022__H10",
+    "old_item_id": "item_00022",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+    "sheet": "전체토공집계표",
+    "cell": "H10",
+    "raw_quantity": 83714.0,
+    "number_format": "#,##0_);[Red]\\(#,##0\\)",
+    "extracted_fields": {
+      "item_name": "건축터파기 기계100%",
+      "specification": "xx",
+      "unit": "㎥",
+      "work_category": "터파기",
+      "row_role": "item",
+      "cost_component": "합계",
+      "period": "xx"
+    },
+    "same_column_header_cells": [
+      {
+        "cell": "H3",
+        "text": "기계100%"
+      }
+    ],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A10",
+        "raw_value": "건축터파기",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "H10",
+        "raw_value": 83714.0,
+        "source_kind": "number"
+      }
+    ],
+    "unit_evidence_explicit": false,
+    "proposal_only": true
+  },
+  {
+    "id": "item_00022__J10",
+    "old_item_id": "item_00022",
+    "source_file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+    "sheet": "전체토공집계표",
+    "cell": "J10",
+    "raw_quantity": 11604.0,
+    "number_format": "#,##0_);[Red]\\(#,##0\\)",
+    "extracted_fields": {
+      "item_name": "건축터파기 기계100%",
+      "specification": "xx",
+      "unit": "㎥",
+      "work_category": "되메우기",
+      "row_role": "item",
+      "cost_component": "합계",
+      "period": "xx"
+    },
+    "same_column_header_cells": [
+      {
+        "cell": "J3",
+        "text": "기계100%"
+      }
+    ],
+    "evidence_cells": [
+      {
+        "attribute": "item_name",
+        "cell": "A10",
+        "raw_value": "건축터파기",
+        "source_kind": "text"
+      },
+      {
+        "attribute": "unit",
+        "cell": "J10",
+        "raw_value": 11604.0,
+        "source_kind": "number"
+      },
+      {
+        "attribute": "period",
+        "cell": "I2",
+        "raw_value": "되 메 우 기",
+        "source_kind": "text"
+      }
+    ],
+    "unit_evidence_explicit": false,
+    "proposal_only": true
+  }
+]

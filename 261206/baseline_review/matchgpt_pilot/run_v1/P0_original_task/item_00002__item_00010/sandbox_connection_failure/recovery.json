@@ -1,0 +1,1 @@
+{"reason": "Immediate ConnectionError under network-restricted sandbox; preserve attempt and retry with network approval", "automatic_retry": false}

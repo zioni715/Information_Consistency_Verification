@@ -1,0 +1,200 @@
+{
+  "status": "completed",
+  "results": [
+    {
+      "condition": "P0_original_task",
+      "counts": {
+        "valid": 117
+      },
+      "yes_pairs": 0,
+      "known_positive_pairs_yes": 0,
+      "available_known_positive_pairs": 15,
+      "reference_component_edges": 17,
+      "complete_relations_yes": 0,
+      "reference_relations": 9,
+      "yes_unreviewed_pairs": 0,
+      "usage": {
+        "completion_tokens": 117,
+        "prompt_tokens": 14759,
+        "total_tokens": 14876
+      },
+      "sum_request_wall_seconds": 84.02893763128668,
+      "relations": [
+        {
+          "id": "bill_earthwork_r023",
+          "edge_labels": [
+            "No"
+          ],
+          "all_required_edges_yes": false
+        },
+        {
+          "id": "bill_earthwork_r024",
+          "edge_labels": [
+            "No"
+          ],
+          "all_required_edges_yes": false
+        },
+        {
+          "id": "bill_earthwork_r026",
+          "edge_labels": [
+            "No"
+          ],
+          "all_required_edges_yes": false
+        },
+        {
+          "id": "bill_earthwork_r028",
+          "edge_labels": [
+            "No",
+            "No",
+            "No",
+            "No",
+            "No"
+          ],
+          "all_required_edges_yes": false
+        },
+        {
+          "id": "bill_earthwork_r029",
+          "edge_labels": [
+            "No"
+          ],
+          "all_required_edges_yes": false
+        },
+        {
+          "id": "bill_earthwork_r031",
+          "edge_labels": [
+            "No",
+            "No",
+            "No",
+            "No",
+            "No"
+          ],
+          "all_required_edges_yes": false
+        },
+        {
+          "id": "bill_earthwork_r032",
+          "edge_labels": [
+            "No"
+          ],
+          "all_required_edges_yes": false
+        },
+        {
+          "id": "bill_earthwork_r034",
+          "edge_labels": [
+            null
+          ],
+          "all_required_edges_yes": false
+        },
+        {
+          "id": "bill_earthwork_r035",
+          "edge_labels": [
+            null
+          ],
+          "all_required_edges_yes": false
+        }
+      ],
+      "precision": null,
+      "f1": null
+    },
+    {
+      "condition": "P1_quantity_task",
+      "counts": {
+        "abstained": 117
+      },
+      "yes_pairs": 0,
+      "known_positive_pairs_yes": 0,
+      "available_known_positive_pairs": 15,
+      "reference_component_edges": 17,
+      "complete_relations_yes": 0,
+      "reference_relations": 9,
+      "yes_unreviewed_pairs": 0,
+      "usage": {
+        "completion_tokens": 117,
+        "prompt_tokens": 28565,
+        "total_tokens": 28682
+      },
+      "sum_request_wall_seconds": 75.04667963972315,
+      "relations": [
+        {
+          "id": "bill_earthwork_r023",
+          "edge_labels": [
+            "Unknown"
+          ],
+          "all_required_edges_yes": false
+        },
+        {
+          "id": "bill_earthwork_r024",
+          "edge_labels": [
+            "Unknown"
+          ],
+          "all_required_edges_yes": false
+        },
+        {
+          "id": "bill_earthwork_r026",
+          "edge_labels": [
+            "Unknown"
+          ],
+          "all_required_edges_yes": false
+        },
+        {
+          "id": "bill_earthwork_r028",
+          "edge_labels": [
+            "Unknown",
+            "Unknown",
+            "Unknown",
+            "Unknown",
+            "Unknown"
+          ],
+          "all_required_edges_yes": false
+        },
+        {
+          "id": "bill_earthwork_r029",
+          "edge_labels": [
+            "Unknown"
+          ],
+          "all_required_edges_yes": false
+        },
+        {
+          "id": "bill_earthwork_r031",
+          "edge_labels": [
+            "Unknown",
+            "Unknown",
+            "Unknown",
+            "Unknown",
+            "Unknown"
+          ],
+          "all_required_edges_yes": false
+        },
+        {
+          "id": "bill_earthwork_r032",
+          "edge_labels": [
+            "Unknown"
+          ],
+          "all_required_edges_yes": false
+        },
+        {
+          "id": "bill_earthwork_r034",
+          "edge_labels": [
+            null
+          ],
+          "all_required_edges_yes": false
+        },
+        {
+          "id": "bill_earthwork_r035",
+          "edge_labels": [
+            null
+          ],
+          "all_required_edges_yes": false
+        }
+      ],
+      "precision": null,
+      "f1": null
+    }
+  ],
+  "limitations": [
+    "P0 targets entity equivalence, not quantity correspondence; positive acceptance is a diagnostic, not P0 task accuracy.",
+    "P1 changes task and abstention policy together.",
+    "Quantity values omitted; mixed upstream groups preserved.",
+    "Unreviewed pairs are not negative gold; Precision/F1 unavailable.",
+    "No numerical verification or aggregate operation generation performed."
+  ]
+}

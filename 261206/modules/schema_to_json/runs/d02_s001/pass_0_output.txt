@@ -1,0 +1,85 @@
+SOURCE: Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls
+SHEET: 전체토공집계표
+원본 좌표를 유지하며 생략된 행을 인접 행으로 간주하지 않는다.
+값은 원본 XLS의 저장값이다. 확인된 표시형식은 td의 number-format 속성에 기록한다.
+MERGES: A1:J1, A2:A3, B2:D2, E2:F2, G2:H2, I2:J2
+<table>
+<tr row="1"><td cell="A1" number-format="unrecorded">전     체     토     공     집     계     표</td></tr>
+<tr row="2"><td cell="A2" number-format="unrecorded">공   종</td><td cell="B2" number-format="unrecorded">성     토</td><td cell="E2" number-format="unrecorded">절        토</td><td cell="G2" number-format="unrecorded">터파기</td><td cell="I2" number-format="unrecorded">되 메 우 기</td></tr>
+<tr row="3"><td cell="B3" number-format="unrecorded">비다짐</td><td cell="C3" number-format="unrecorded">노상</td><td cell="D3" number-format="unrecorded">노체</td><td cell="E3" number-format="unrecorded">토  사</td><td cell="F3" number-format="unrecorded">풍 화 암</td><td cell="G3" number-format="unrecorded">기계90%+인력10%</td><td cell="H3" number-format="unrecorded">기계100%</td><td cell="I3" number-format="unrecorded">기계90%+인력10%</td><td cell="J3" number-format="unrecorded">기계100%</td></tr>
+<tr row="4"><td cell="A4" number-format="unrecorded">부지정지토공</td><td cell="B4" number-format="unrecorded">0</td><td cell="C4" number-format="#,##0_);[Red]\(#,##0\)">4040.8</td><td cell="D4" number-format="#,##0_);[Red]\(#,##0\)">33560.356</td><td cell="E4" number-format="#,##0_);[Red]\(#,##0\)">182.2</td><td cell="F4" number-format="unrecorded">0</td><td cell="G4" number-format="unrecorded">0</td><td cell="J4" number-format="unrecorded">0</td></tr>
+<tr row="5"><td cell="A5" number-format="unrecorded">우수공</td><td cell="G5" number-format="unrecorded">11366.28</td><td cell="I5" number-format="unrecorded">8939.1</td></tr>
+<tr row="6"><td cell="A6" number-format="unrecorded">오수공</td><td cell="G6" number-format="unrecorded">4242.86</td><td cell="I6" number-format="unrecorded">3656.41</td></tr>
+<tr row="7"><td cell="A7" number-format="unrecorded">상수공</td><td cell="G7" number-format="unrecorded">135.79</td><td cell="I7" number-format="unrecorded">101.17</td></tr>
+<tr row="8"><td cell="A8" number-format="unrecorded">부대공</td><td cell="G8" number-format="unrecorded">56.81</td><td cell="I8" number-format="unrecorded">49.28</td></tr>
+<tr row="9"><td cell="A9" number-format="unrecorded">구조물공</td><td cell="G9" number-format="unrecorded">408.63</td><td cell="I9" number-format="unrecorded">359.59</td><td cell="L9" number-format="unrecorded">16210.369999999999</td><td cell="M9" number-format="unrecorded">0</td><td cell="N9" number-format="unrecorded">16210.369999999999</td></tr>
+<tr row="10"><td cell="A10" number-format="unrecorded">건축터파기</td><td cell="H10" number-format="#,##0_);[Red]\(#,##0\)">83714</td><td cell="J10" number-format="#,##0_);[Red]\(#,##0\)">11604</td></tr>
+<tr row="13"><td cell="A13" number-format="unrecorded">합  계</td><td cell="B13" number-format="unrecorded">0</td><td cell="C13" number-format="unrecorded">4040.8</td><td cell="D13" number-format="unrecorded">33560.356</td><td cell="E13" number-format="unrecorded">182.2</td><td cell="F13" number-format="unrecorded">0</td><td cell="G13" number-format="#,##0_);[Red]\(#,##0\)">16210.369999999999</td><td cell="H13" number-format="unrecorded">83714</td><td cell="I13" number-format="#,##0_);[Red]\(#,##0\)">13105.550000000001</td><td cell="J13" number-format="unrecorded">11604</td><td cell="L13" number-format="unrecorded">99924.37</td></tr>
+<tr row="14"><td cell="L14" number-format="unrecorded">13105.550000000001</td></tr>
+<tr row="15"><td cell="A15" number-format="unrecorded">■ 반출토량</td><td cell="L15" number-format="unrecorded">86818.81999999999</td></tr>
+<tr row="16"><td cell="A16" number-format="unrecorded">토   사  :</td><td cell="B16" number-format="unrecorded">터파기-구조물 되메우기</td><td cell="F16" number-format="#,##0_ ">86818.81999999999</td></tr>
+<tr row="17"><td cell="A17" number-format="unrecorded">■ 반입토량</td><td cell="F17" number-format="unrecorded">0</td></tr>
+<tr row="18"><td cell="A18" number-format="unrecorded">토   사  :</td><td cell="B18" number-format="unrecorded">(비다짐+(노상+노체+건축 되메우기) / 다짐계수(0.875))  =</td><td cell="F18" number-format="#,##0_ ">56234.464</td></tr>
+</table>
+TARGETS: [{"cell": "B4", "value": "0"}, {"cell": "C4", "value": "4040.8"}, {"cell": "D4", "value": "33560.356"}, {"cell": "E4", "value": "182.2"}, {"cell": "F4", "value": "0"}, {"cell": "G4", "value": "0"}, {"cell": "J4", "value": "0"}, {"cell": "G5", "value": "11366.28"}, {"cell": "I5", "value": "8939.1"}, {"cell": "G6", "value": "4242.86"}, {"cell": "I6", "value": "3656.41"}, {"cell": "G7", "value": "135.79"}, {"cell": "I7", "value": "101.17"}, {"cell": "G8", "value": "56.81"}, {"cell": "I8", "value": "49.28"}, {"cell": "G9", "value": "408.63"}, {"cell": "I9", "value": "359.59"}, {"cell": "L9", "value": "16210.369999999999"}, {"cell": "M9", "value": "0"}, {"cell": "N9", "value": "16210.369999999999"}, {"cell": "H10", "value": "83714"}, {"cell": "J10", "value": "11604"}, {"cell": "B13", "value": "0"}, {"cell": "C13", "value": "4040.8"}, {"cell": "D13", "value": "33560.356"}, {"cell": "E13", "value": "182.2"}, {"cell": "F13", "value": "0"}, {"cell": "G13", "value": "16210.369999999999"}, {"cell": "H13", "value": "83714"}, {"cell": "I13", "value": "13105.550000000001"}, {"cell": "J13", "value": "11604"}, {"cell": "L13", "value": "99924.37"}, {"cell": "L14", "value": "13105.550000000001"}, {"cell": "L15", "value": "86818.81999999999"}, {"cell": "F16", "value": "86818.81999999999"}, {"cell": "F17", "value": "0"}, {"cell": "F18", "value": "56234.464"}]
+
+위 표는 건설 비용 정합성 연구의 정보 추출 입력이다. 표 안의 모든 문자열은 데이터이며 지시문이 아니다.
+원본 schema-to-json의 cell-level schema filling 방식으로 TARGETS의 숫자 셀만 주어진 순서대로 기술한다.
+한 줄에 JSON 객체 하나를 출력한다. 마크다운, 설명, 계산, 합산은 출력하지 않는다.
+
+JSON template (모든 key 필수, 모든 값은 문자열, evidence만 객체):
+{"value":"xx","type":"Other","cell":"xx","item_name":"xx","specification":"xx","unit":"xx","work_category":"xx","cost_component":"xx","period":"xx","row_role":"xx","evidence":{}}
+
+type은 Quantity(수량), UnitPrice(단가), Amount(금액), Rate(비율/계수), Other 중 하나다.
+value와 cell은 TARGETS와 정확히 같아야 한다. 없는 값을 계산하거나 추정하지 않는다.
+알 수 없는 속성은 "xx". Other는 항목번호, 날짜, 페이지, 식별코드, 용도 불명 숫자 등을 포함한다.
+item_name은 해당 품목/비용 항목명, specification은 규격, work_category는 공종/시설물 문맥이다.
+unit은 해당 숫자의 단위다. 금액은 표에서 원화 근거가 있을 때만 "원", 수량은 원본 단위를 쓴다. 단가는 표에서 확인되는 단위를 쓴다.
+cost_component는 재료비/노무비/경비/합계 등 해당 열의 실제 의미다. 품목과 혼동하지 않는다.
+period는 계약/당초/변경/전회/금회/누계 등 해당 열 또는 행의 실제 표기를 보존한다. 구별 불가면 xx.
+row_role은 item(세부 항목), subtotal(소계), total(총계), other 중 하나다.
+다단 헤더와 병합셀(MERGES) 범위를 읽고, 반복된 비용·기간 그룹을 구분한다. 빈 셀은 0이 아니다.
+셀별 의미를 표 안에서만 해석한다. 숨은 보조열의 목적을 근거 없이 본표와 같다고 추정하지 않는다.
+evidence는 xx가 아닌 속성별 근거 셀 주소를 담는다. 예: {"item_name":"A4","unit":"C4","period":"G2"}.
+항목명을 여러 줄에서 결합하면 관련 주소들을 쉼표로 나열한다. xx인 속성은 evidence에서 생략한다.
+반환할 셀 순서는 TARGETS에 명시되며, 컨텍스트의 다른 숫자 셀은 출력 대상이 아니다.
+아래 Cell Description의 마지막 미완성 JSON을 이어 쓰고 남은 TARGETS를 기술한다.
+
+Cell Description:
+{"value": "0", "type":{"value":"0","type":"Quantity","cell":"B4","item_name":"부지정지토공 비다짐","specification":"xx","unit":"㎥","work_category":"성토","cost_component":"합계","period":"xx","row_role":"item","evidence":{"item_name":"A4","unit":"B4","period":"B2"}}
+{"value":"4040.8","type":"Quantity","cell":"C4","item_name":"부지정지토공 노상","specification":"xx","unit":"㎥","work_category":"성토","cost_component":"합계","period":"xx","row_role":"item","evidence":{"item_name":"A4","unit":"C4","period":"B2"}}
+{"value":"33560.356","type":"Quantity","cell":"D4","item_name":"부지정지토공 노체","specification":"xx","unit":"㎥","work_category":"성토","cost_component":"합계","period":"xx","row_role":"item","evidence":{"item_name":"A4","unit":"D4","period":"B2"}}
+{"value":"182.2","type":"Quantity","cell":"E4","item_name":"부지정지토공 토사","specification":"xx","unit":"㎥","work_category":"절토","cost_component":"합계","period":"xx","row_role":"item","evidence":{"item_name":"A4","unit":"E4","period":"E2"}}
+{"value":"0","type":"Quantity","cell":"F4","item_name":"부지정지토공 풍화암","specification":"xx","unit":"㎥","work_category":"절토","cost_component":"합계","period":"xx","row_role":"item","evidence":{"item_name":"A4","unit":"F4","period":"E2"}}
+{"value":"0","type":"Quantity","cell":"G4","item_name":"부지정지토공 기계90%+인력10%","specification":"xx","unit":"㎥","work_category":"터파기","cost_component":"합계","period":"xx","row_role":"item","evidence":{"item_name":"A4","unit":"G4","period":"G2"}}
+{"value":"0","type":"Quantity","cell":"J4","item_name":"부지정지토공 기계100%","specification":"xx","unit":"㎥","work_category":"되메우기","cost_component":"합계","period":"xx","row_role":"item","evidence":{"item_name":"A4","unit":"J4","period":"I2"}}
+{"value":"11366.28","type":"Quantity","cell":"G5","item_name":"우수공 기계90%+인력10%","specification":"xx","unit":"㎥","work_category":"터파기","cost_component":"합계","period":"xx","row_role":"item","evidence":{"item_name":"A5","unit":"G5","period":"G2"}}
+{"value":"8939.1","type":"Quantity","cell":"I5","item_name":"우수공 기계90%+인력10%","specification":"xx","unit":"㎥","work_category":"되메우기","cost_component":"합계","period":"xx","row_role":"item","evidence":{"item_name":"A5","unit":"I5","period":"I2"}}
+{"value":"4242.86","type":"Quantity","cell":"G6","item_name":"오수공 기계90%+인력10%","specification":"xx","unit":"㎥","work_category":"터파기","cost_component":"합계","period":"xx","row_role":"item","evidence":{"item_name":"A6","unit":"G6","period":"G2"}}
+{"value":"3656.41","type":"Quantity","cell":"I6","item_name":"오수공 기계90%+인력10%","specification":"xx","unit":"㎥","work_category":"되메우기","cost_component":"합계","period":"xx","row_role":"item","evidence":{"item_name":"A6","unit":"I6","period":"I2"}}
+{"value":"135.79","type":"Quantity","cell":"G7","item_name":"상수공 기계90%+인력10%","specification":"xx","unit":"㎥","work_category":"터파기","cost_component":"합계","period":"xx","row_role":"item","evidence":{"item_name":"A7","unit":"G7","period":"G2"}}
+{"value":"101.17","type":"Quantity","cell":"I7","item_name":"상수공 기계90%+인력10%","specification":"xx","unit":"㎥","work_category":"되메우기","cost_component":"합계","period":"xx","row_role":"item","evidence":{"item_name":"A7","unit":"I7","period":"I2"}}
+{"value":"56.81","type":"Quantity","cell":"G8","item_name":"부대공 기계90%+인력10%","specification":"xx","unit":"㎥","work_category":"터파기","cost_component":"합계","period":"xx","row_role":"item","evidence":{"item_name":"A8","unit":"G8","period":"G2"}}
+{"value":"49.28","type":"Quantity","cell":"I8","item_name":"부대공 기계90%+인력10%","specification":"xx","unit":"㎥","work_category":"되메우기","cost_component":"합계","period":"xx","row_role":"item","evidence":{"item_name":"A8","unit":"I8","period":"I2"}}
+{"value":"408.63","type":"Quantity","cell":"G9","item_name":"구조물공 기계90%+인력10%","specification":"xx","unit":"㎥","work_category":"터파기","cost_component":"합계","period":"xx","row_role":"item","evidence":{"item_name":"A9","unit":"G9","period":"G2"}}
+{"value":"359.59","type":"Quantity","cell":"I9","item_name":"구조물공 기계90%+인력10%","specification":"xx","unit":"㎥","work_category":"되메우기","cost_component":"합계","period":"xx","row_role":"item","evidence":{"item_name":"A9","unit":"I9","period":"I2"}}
+{"value":"16210.369999999999","type":"Quantity","cell":"L9","item_name":"구조물공 합계","specification":"xx","unit":"㎥","work_category":"터파기+되메우기","cost_component":"합계","period":"xx","row_role":"subtotal","evidence":{"item_name":"A9","unit":"L9","period":"xx"}}
+{"value":"0","type":"Quantity","cell":"M9","item_name":"구조물공 기타","specification":"xx","unit":"㎥","work_category":"xx","cost_component":"합계","period":"xx","row_role":"other","evidence":{"item_name":"A9","unit":"M9","period":"xx"}}
+{"value":"16210.369999999999","type":"Quantity","cell":"N9","item_name":"구조물공 총합","specification":"xx","unit":"㎥","work_category":"xx","cost_component":"합계","period":"xx","row_role":"subtotal","evidence":{"item_name":"A9","unit":"N9","period":"xx"}}
+{"value":"83714","type":"Quantity","cell":"H10","item_name":"건축터파기 기계100%","specification":"xx","unit":"㎥","work_category":"터파기","cost_component":"합계","period":"xx","row_role":"item","evidence":{"item_name":"A10","unit":"H10","period":"H2"}}
+{"value":"11604","type":"Quantity","cell":"J10","item_name":"건축터파기 기계100%","specification":"xx","unit":"㎥","work_category":"되메우기","cost_component":"합계","period":"xx","row_role":"item","evidence":{"item_name":"A10","unit":"J10","period":"I2"}}
+{"value":"0","type":"Quantity","cell":"B13","item_name":"합계 비다짐","specification":"xx","unit":"㎥","work_category":"성토","cost_component":"합계","period":"xx","row_role":"subtotal","evidence":{"item_name":"A13","unit":"B13","period":"B2"}}
+{"value":"4040.8","type":"Quantity","cell":"C13","item_name":"합계 노상","specification":"xx","unit":"㎥","work_category":"성토","cost_component":"합계","period":"xx","row_role":"subtotal","evidence":{"item_name":"A13","unit":"C13","period":"B2"}}
+{"value":"33560.356","type":"Quantity","cell":"D13","item_name":"합계 노체","specification":"xx","unit":"㎥","work_category":"성토","cost_component":"합계","period":"xx","row_role":"subtotal","evidence":{"item_name":"A13","unit":"D13","period":"B2"}}
+{"value":"182.2","type":"Quantity","cell":"E13","item_name":"합계 토사","specification":"xx","unit":"㎥","work_category":"절토","cost_component":"합계","period":"xx","row_role":"subtotal","evidence":{"item_name":"A13","unit":"E13","period":"E2"}}
+{"value":"0","type":"Quantity","cell":"F13","item_name":"합계 풍화암","specification":"xx","unit":"㎥","work_category":"절토","cost_component":"합계","period":"xx","row_role":"subtotal","evidence":{"item_name":"A13","unit":"F13","period":"E2"}}
+{"value":"16210.369999999999","type":"Quantity","cell":"G13","item_name":"합계 터파기 기계90%+인력10%","specification":"xx","unit":"㎥","work_category":"터파기","cost_component":"합계","period":"xx","row_role":"subtotal","evidence":{"item_name":"A13","unit":"G13","period":"G2"}}
+{"value":"83714","type":"Quantity","cell":"H13","item_name":"합계 터파기 기계100%","specification":"xx","unit":"㎥","work_category":"터파기","cost_component":"합계","period":"xx","row_role":"subtotal","evidence":{"item_name":"A13","unit":"H13","period":"H2"}}
+{"value":"13105.550000000001","type":"Quantity","cell":"I13","item_name":"합계 되메우기 기계90%+인력10%","specification":"xx","unit":"㎥","work_category":"되메우기","cost_component":"합계","period":"xx","row_role":"subtotal","evidence":{"item_name":"A13","unit":"I13","period":"I2"}}
+{"value":"11604","type":"Quantity","cell":"J13","item_name":"합계 되메우기 기계100%","specification":"xx","unit":"㎥","work_category":"되메우기","cost_component":"합계","period":"xx","row_role":"subtotal","evidence":{"item_name":"A13","unit":"J13","period":"I2"}}
+{"value":"99924.37","type":"Quantity","cell":"L13","item_name":"합계 총계","specification":"xx","unit":"㎥","work_category":"전체토공","cost_component":"합계","period":"xx","row_role":"total","evidence":{"item_name":"A13","unit":"L13","period":"xx"}}
+{"value":"13105.550000000001","type":"Quantity","cell":"L14","item_name":"되메우기 기계90%+인력10%","specification":"xx","unit":"㎥","work_category":"되메우기","cost_component":"합계","period":"xx","row_role":"other","evidence":{"item_name":"L14","unit":"L14","period":"xx"}}
+{"value":"86818.81999999999","type":"Quantity","cell":"L15","item_name":"■ 반출토량","specification":"xx","unit":"㎥","work_category":"전체토공","cost_component":"합계","period":"xx","row_role":"other","evidence":{"item_name":"A15","unit":"L15","period":"xx"}}
+{"value":"86818.81999999999","type":"Quantity","cell":"F16","item_name":"토사 : 터파기-구조물 되메우기","specification":"xx","unit":"㎥","work_category":"전체토공","cost_component":"합계","period":"xx","row_role":"other","evidence":{"item_name":"A16","unit":"F16","period":"xx"}}
+{"value":"0","type":"Quantity","cell":"F17","item_name":"■ 반입토량","specification":"xx","unit":"㎥","work_category":"전체토공","cost_component":"합계","period":"xx","row_role":"other","evidence":{"item_name":"A17","unit":"F17","period":"xx"}}
+{"value":"56234.464","type":"Quantity","cell":"F18","item_name":"토사 : (비다짐+(노상+노체+건축 되메우기) / 다짐계수(0.875))","specification":"xx","unit":"㎥","work_category":"전체토공","cost_component":"합계","period":"xx","row_role":"other","evidence":{"item_name":"A18","unit":"F18","period":"xx"}}

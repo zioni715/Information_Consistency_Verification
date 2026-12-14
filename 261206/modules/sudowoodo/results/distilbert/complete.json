@@ -1,0 +1,6 @@
+{
+  "complete": true,
+  "epochs": 5,
+  "optimizer_steps": 5,
+  "model_checkpoint_sha256": "49c7966e2d98b558eb3a352748e59e4366a8a56def30b587644eb87b6afd96dc"
+}

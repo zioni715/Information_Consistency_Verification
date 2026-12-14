@@ -1,0 +1,79 @@
+{
+  "summary": [
+    {
+      "k": 1,
+      "candidates": 13,
+      "cartesian_pairs": 117,
+      "reduction_ratio": 0.8888888888888888,
+      "exact_text_anchors": 0,
+      "retrieved_anchors": 0,
+      "anchor_retrieval_fraction": null
+    },
+    {
+      "k": 5,
+      "candidates": 65,
+      "cartesian_pairs": 117,
+      "reduction_ratio": 0.4444444444444444,
+      "exact_text_anchors": 0,
+      "retrieved_anchors": 0,
+      "anchor_retrieval_fraction": null
+    },
+    {
+      "k": 10,
+      "candidates": 117,
+      "cartesian_pairs": 117,
+      "reduction_ratio": 0.0,
+      "exact_text_anchors": 0,
+      "retrieved_anchors": 0,
+      "anchor_retrieval_fraction": null
+    },
+    {
+      "k": 20,
+      "candidates": 117,
+      "cartesian_pairs": 117,
+      "reduction_ratio": 0.0,
+      "exact_text_anchors": 0,
+      "retrieved_anchors": 0,
+      "anchor_retrieval_fraction": null
+    }
+  ],
+  "by_document_pair": [
+    {
+      "left_document": "d01",
+      "right_document": "d02",
+      "k": 1,
+      "cartesian_pairs": 117,
+      "candidate_pairs": 13,
+      "reduction_ratio": 0.8888888888888888,
+      "same_document_group": true
+    },
+    {
+      "left_document": "d01",
+      "right_document": "d02",
+      "k": 5,
+      "cartesian_pairs": 117,
+      "candidate_pairs": 65,
+      "reduction_ratio": 0.4444444444444444,
+      "same_document_group": true
+    },
+    {
+      "left_document": "d01",
+      "right_document": "d02",
+      "k": 10,
+      "cartesian_pairs": 117,
+      "candidate_pairs": 117,
+      "reduction_ratio": 0.0,
+      "same_document_group": true
+    },
+    {
+      "left_document": "d01",
+      "right_document": "d02",
+      "k": 20,
+      "cartesian_pairs": 117,
+      "candidate_pairs": 117,
+      "reduction_ratio": 0.0,
+      "same_document_group": true
+    }
+  ],
+  "note": "Exact-text anchors are not gold entity matches. Scores are cosine similarity, not probabilities."
+}

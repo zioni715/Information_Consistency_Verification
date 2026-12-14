@@ -1,0 +1,13 @@
+{
+  "executable": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/SMUTF/bin/python",
+  "prefix": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/SMUTF",
+  "version": "3.8.13 (default, Oct 21 2022, 23:50:54) \n[GCC 11.2.0]",
+  "path": [
+    "",
+    "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/SMUTF/lib/python38.zip",
+    "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/SMUTF/lib/python3.8",
+    "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/SMUTF/lib/python3.8/lib-dynload",
+    "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/SMUTF/lib/python3.8/site-packages"
+  ],
+  "user_site_enabled": false
+}

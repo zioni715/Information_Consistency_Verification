@@ -1,0 +1,1 @@
+{"evidence_ids": ["item_00006__D31", "item_00022__J10"], "grounding_review": "not_independently_reviewed", "label": "non_correspondence", "reason": "왼쪽은 '구조물 되메우기및다짐' (기계90%,인력10%)이고 오른쪽은 '건축터파기' (기계100%)로 공종과 작업 내용이 다름", "status": "valid"}

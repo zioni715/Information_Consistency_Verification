@@ -1,0 +1,1 @@
+{"evidence_ids": ["item_00005__D29", "item_00019__G7"], "grounding_review": "not_independently_reviewed", "label": "non_correspondence", "reason": "왼쪽은 '건축물터파기(토사)' 기계100% 수량, 오른쪽은 '상수공' 터파기 기계90%+인력10% 합계로 공종과 장비 구성 차이 존재", "status": "valid"}

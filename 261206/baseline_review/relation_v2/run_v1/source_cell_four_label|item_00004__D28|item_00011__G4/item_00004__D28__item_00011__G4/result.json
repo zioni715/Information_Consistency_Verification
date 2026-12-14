@@ -1,0 +1,1 @@
+{"evidence_ids": ["item_00004__D28", "item_00011__G4"], "grounding_review": "not_independently_reviewed", "label": "direct", "reason": "왼쪽 내역서 항목 '구조물터파기(토사)'와 오른쪽 산출서 항목 '부지정지토공 기계90%+인력10%' 모두 단위 ㎥, 작업 범위가 터파기 및 기계90%+인력10%로 유사하여 직접 비교 가능한 수량 범위임", "status": "valid"}

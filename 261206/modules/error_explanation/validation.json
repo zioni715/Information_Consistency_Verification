@@ -1,0 +1,73 @@
+{
+  "checks": [
+    {
+      "item_id": "item_00001",
+      "status_preserved": true,
+      "evidence_ids_valid": true,
+      "source_cell_mentioned": true
+    },
+    {
+      "item_id": "item_00002",
+      "status_preserved": true,
+      "evidence_ids_valid": true,
+      "source_cell_mentioned": true
+    },
+    {
+      "item_id": "item_00003",
+      "status_preserved": true,
+      "evidence_ids_valid": true,
+      "source_cell_mentioned": true
+    },
+    {
+      "item_id": "item_00004",
+      "status_preserved": true,
+      "evidence_ids_valid": true,
+      "source_cell_mentioned": true
+    },
+    {
+      "item_id": "item_00005",
+      "status_preserved": true,
+      "evidence_ids_valid": true,
+      "source_cell_mentioned": true
+    },
+    {
+      "item_id": "item_00006",
+      "status_preserved": true,
+      "evidence_ids_valid": true,
+      "source_cell_mentioned": true
+    },
+    {
+      "item_id": "item_00007",
+      "status_preserved": true,
+      "evidence_ids_valid": true,
+      "source_cell_mentioned": true
+    },
+    {
+      "item_id": "item_00008",
+      "status_preserved": true,
+      "evidence_ids_valid": true,
+      "source_cell_mentioned": true
+    },
+    {
+      "item_id": "item_00009",
+      "status_preserved": true,
+      "evidence_ids_valid": true,
+      "source_cell_mentioned": true
+    }
+  ],
+  "automated_checks_passed": true,
+  "semantic_review": {
+    "reviewer": "agent",
+    "status": "no_unsupported_document_error_claim_observed",
+    "checks": [
+      "9건 보류 상태 유지",
+      "항목별 보류 사유가 입력 집계와 일치",
+      "원문 셀 위치가 입력과 일치",
+      "원본 파일의 수식 부재나 정상/오류를 단정하지 않음"
+    ],
+    "independent_human_review": false,
+    "quality_score": null
+  },
+  "quality_score": null,
+  "note": "구조 검사와 근거 내용의 타당성 검토는 별개."
+}

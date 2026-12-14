@@ -1,0 +1,654 @@
+{
+  "id": "d02_s001",
+  "file": "Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls",
+  "sheet": "전체토공집계표",
+  "available_numeric_cells": 37,
+  "context_rows": [
+    {
+      "row": 1,
+      "cells": [
+        {
+          "cell": "A1",
+          "value": "       전     체     토     공     집     계     표",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "row": 2,
+      "cells": [
+        {
+          "cell": "A2",
+          "value": "공   종",
+          "kind": "text"
+        },
+        {
+          "cell": "B2",
+          "value": "성     토",
+          "kind": "text"
+        },
+        {
+          "cell": "E2",
+          "value": "절        토",
+          "kind": "text"
+        },
+        {
+          "cell": "G2",
+          "value": "터파기",
+          "kind": "text"
+        },
+        {
+          "cell": "I2",
+          "value": "되 메 우 기",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "row": 3,
+      "cells": [
+        {
+          "cell": "B3",
+          "value": "비다짐",
+          "kind": "text"
+        },
+        {
+          "cell": "C3",
+          "value": "노상",
+          "kind": "text"
+        },
+        {
+          "cell": "D3",
+          "value": "노체",
+          "kind": "text"
+        },
+        {
+          "cell": "E3",
+          "value": "토  사",
+          "kind": "text"
+        },
+        {
+          "cell": "F3",
+          "value": "풍 화 암",
+          "kind": "text"
+        },
+        {
+          "cell": "G3",
+          "value": "기계90%+인력10%",
+          "kind": "text"
+        },
+        {
+          "cell": "H3",
+          "value": "기계100%",
+          "kind": "text"
+        },
+        {
+          "cell": "I3",
+          "value": "기계90%+인력10%",
+          "kind": "text"
+        },
+        {
+          "cell": "J3",
+          "value": "기계100%",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "row": 4,
+      "cells": [
+        {
+          "cell": "A4",
+          "value": "부지정지토공",
+          "kind": "text"
+        },
+        {
+          "cell": "B4",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "C4",
+          "value": 4040.8,
+          "kind": "number",
+          "number_format": "#,##0_);[Red]\\(#,##0\\)"
+        },
+        {
+          "cell": "D4",
+          "value": 33560.356,
+          "kind": "number",
+          "number_format": "#,##0_);[Red]\\(#,##0\\)"
+        },
+        {
+          "cell": "E4",
+          "value": 182.2,
+          "kind": "number",
+          "number_format": "#,##0_);[Red]\\(#,##0\\)"
+        },
+        {
+          "cell": "F4",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "G4",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "J4",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 5,
+      "cells": [
+        {
+          "cell": "A5",
+          "value": "우수공",
+          "kind": "text"
+        },
+        {
+          "cell": "G5",
+          "value": 11366.28,
+          "kind": "number"
+        },
+        {
+          "cell": "I5",
+          "value": 8939.1,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 6,
+      "cells": [
+        {
+          "cell": "A6",
+          "value": "오수공",
+          "kind": "text"
+        },
+        {
+          "cell": "G6",
+          "value": 4242.86,
+          "kind": "number"
+        },
+        {
+          "cell": "I6",
+          "value": 3656.41,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 7,
+      "cells": [
+        {
+          "cell": "A7",
+          "value": "상수공",
+          "kind": "text"
+        },
+        {
+          "cell": "G7",
+          "value": 135.79,
+          "kind": "number"
+        },
+        {
+          "cell": "I7",
+          "value": 101.17,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 8,
+      "cells": [
+        {
+          "cell": "A8",
+          "value": "부대공",
+          "kind": "text"
+        },
+        {
+          "cell": "G8",
+          "value": 56.81,
+          "kind": "number"
+        },
+        {
+          "cell": "I8",
+          "value": 49.28,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 9,
+      "cells": [
+        {
+          "cell": "A9",
+          "value": "구조물공",
+          "kind": "text"
+        },
+        {
+          "cell": "G9",
+          "value": 408.63,
+          "kind": "number"
+        },
+        {
+          "cell": "I9",
+          "value": 359.59,
+          "kind": "number"
+        },
+        {
+          "cell": "L9",
+          "value": 16210.369999999999,
+          "kind": "number"
+        },
+        {
+          "cell": "M9",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N9",
+          "value": 16210.369999999999,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 10,
+      "cells": [
+        {
+          "cell": "A10",
+          "value": "건축터파기",
+          "kind": "text"
+        },
+        {
+          "cell": "H10",
+          "value": 83714.0,
+          "kind": "number",
+          "number_format": "#,##0_);[Red]\\(#,##0\\)"
+        },
+        {
+          "cell": "J10",
+          "value": 11604.0,
+          "kind": "number",
+          "number_format": "#,##0_);[Red]\\(#,##0\\)"
+        }
+      ]
+    },
+    {
+      "row": 13,
+      "cells": [
+        {
+          "cell": "A13",
+          "value": "합  계",
+          "kind": "text"
+        },
+        {
+          "cell": "B13",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "C13",
+          "value": 4040.8,
+          "kind": "number"
+        },
+        {
+          "cell": "D13",
+          "value": 33560.356,
+          "kind": "number"
+        },
+        {
+          "cell": "E13",
+          "value": 182.2,
+          "kind": "number"
+        },
+        {
+          "cell": "F13",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "G13",
+          "value": 16210.369999999999,
+          "kind": "number",
+          "number_format": "#,##0_);[Red]\\(#,##0\\)"
+        },
+        {
+          "cell": "H13",
+          "value": 83714.0,
+          "kind": "number"
+        },
+        {
+          "cell": "I13",
+          "value": 13105.550000000001,
+          "kind": "number",
+          "number_format": "#,##0_);[Red]\\(#,##0\\)"
+        },
+        {
+          "cell": "J13",
+          "value": 11604.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L13",
+          "value": 99924.37,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 14,
+      "cells": [
+        {
+          "cell": "L14",
+          "value": 13105.550000000001,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 15,
+      "cells": [
+        {
+          "cell": "A15",
+          "value": "■ 반출토량",
+          "kind": "text"
+        },
+        {
+          "cell": "L15",
+          "value": 86818.81999999999,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 16,
+      "cells": [
+        {
+          "cell": "A16",
+          "value": "토   사  :",
+          "kind": "text"
+        },
+        {
+          "cell": "B16",
+          "value": "터파기-구조물 되메우기",
+          "kind": "text"
+        },
+        {
+          "cell": "F16",
+          "value": 86818.81999999999,
+          "kind": "number",
+          "number_format": "#,##0_ "
+        }
+      ]
+    },
+    {
+      "row": 17,
+      "cells": [
+        {
+          "cell": "A17",
+          "value": "■ 반입토량",
+          "kind": "text"
+        },
+        {
+          "cell": "F17",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 18,
+      "cells": [
+        {
+          "cell": "A18",
+          "value": "토   사  :",
+          "kind": "text"
+        },
+        {
+          "cell": "B18",
+          "value": "(비다짐+(노상+노체+건축 되메우기) / 다짐계수(0.875))  =",
+          "kind": "text"
+        },
+        {
+          "cell": "F18",
+          "value": 56234.464,
+          "kind": "number",
+          "number_format": "#,##0_ "
+        }
+      ]
+    }
+  ],
+  "table_processed": "SOURCE: Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls\nSHEET: 전체토공집계표\n원본 좌표를 유지하며 생략된 행을 인접 행으로 간주하지 않는다.\n값은 원본 XLS의 저장값이다. 확인된 표시형식은 td의 number-format 속성에 기록한다.\nMERGES: A1:J1, A2:A3, B2:D2, E2:F2, G2:H2, I2:J2\n<table>\n<tr row=\"1\"><td cell=\"A1\" number-format=\"unrecorded\">전     체     토     공     집     계     표</td></tr>\n<tr row=\"2\"><td cell=\"A2\" number-format=\"unrecorded\">공   종</td><td cell=\"B2\" number-format=\"unrecorded\">성     토</td><td cell=\"E2\" number-format=\"unrecorded\">절        토</td><td cell=\"G2\" number-format=\"unrecorded\">터파기</td><td cell=\"I2\" number-format=\"unrecorded\">되 메 우 기</td></tr>\n<tr row=\"3\"><td cell=\"B3\" number-format=\"unrecorded\">비다짐</td><td cell=\"C3\" number-format=\"unrecorded\">노상</td><td cell=\"D3\" number-format=\"unrecorded\">노체</td><td cell=\"E3\" number-format=\"unrecorded\">토  사</td><td cell=\"F3\" number-format=\"unrecorded\">풍 화 암</td><td cell=\"G3\" number-format=\"unrecorded\">기계90%+인력10%</td><td cell=\"H3\" number-format=\"unrecorded\">기계100%</td><td cell=\"I3\" number-format=\"unrecorded\">기계90%+인력10%</td><td cell=\"J3\" number-format=\"unrecorded\">기계100%</td></tr>\n<tr row=\"4\"><td cell=\"A4\" number-format=\"unrecorded\">부지정지토공</td><td cell=\"B4\" number-format=\"unrecorded\">0</td><td cell=\"C4\" number-format=\"#,##0_);[Red]\\(#,##0\\)\">4040.8</td><td cell=\"D4\" number-format=\"#,##0_);[Red]\\(#,##0\\)\">33560.356</td><td cell=\"E4\" number-format=\"#,##0_);[Red]\\(#,##0\\)\">182.2</td><td cell=\"F4\" number-format=\"unrecorded\">0</td><td cell=\"G4\" number-format=\"unrecorded\">0</td><td cell=\"J4\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"5\"><td cell=\"A5\" number-format=\"unrecorded\">우수공</td><td cell=\"G5\" number-format=\"unrecorded\">11366.28</td><td cell=\"I5\" number-format=\"unrecorded\">8939.1</td></tr>\n<tr row=\"6\"><td cell=\"A6\" number-format=\"unrecorded\">오수공</td><td cell=\"G6\" number-format=\"unrecorded\">4242.86</td><td cell=\"I6\" number-format=\"unrecorded\">3656.41</td></tr>\n<tr row=\"7\"><td cell=\"A7\" number-format=\"unrecorded\">상수공</td><td cell=\"G7\" number-format=\"unrecorded\">135.79</td><td cell=\"I7\" number-format=\"unrecorded\">101.17</td></tr>\n<tr row=\"8\"><td cell=\"A8\" number-format=\"unrecorded\">부대공</td><td cell=\"G8\" number-format=\"unrecorded\">56.81</td><td cell=\"I8\" number-format=\"unrecorded\">49.28</td></tr>\n<tr row=\"9\"><td cell=\"A9\" number-format=\"unrecorded\">구조물공</td><td cell=\"G9\" number-format=\"unrecorded\">408.63</td><td cell=\"I9\" number-format=\"unrecorded\">359.59</td><td cell=\"L9\" number-format=\"unrecorded\">16210.369999999999</td><td cell=\"M9\" number-format=\"unrecorded\">0</td><td cell=\"N9\" number-format=\"unrecorded\">16210.369999999999</td></tr>\n<tr row=\"10\"><td cell=\"A10\" number-format=\"unrecorded\">건축터파기</td><td cell=\"H10\" number-format=\"#,##0_);[Red]\\(#,##0\\)\">83714</td><td cell=\"J10\" number-format=\"#,##0_);[Red]\\(#,##0\\)\">11604</td></tr>\n<tr row=\"13\"><td cell=\"A13\" number-format=\"unrecorded\">합  계</td><td cell=\"B13\" number-format=\"unrecorded\">0</td><td cell=\"C13\" number-format=\"unrecorded\">4040.8</td><td cell=\"D13\" number-format=\"unrecorded\">33560.356</td><td cell=\"E13\" number-format=\"unrecorded\">182.2</td><td cell=\"F13\" number-format=\"unrecorded\">0</td><td cell=\"G13\" number-format=\"#,##0_);[Red]\\(#,##0\\)\">16210.369999999999</td><td cell=\"H13\" number-format=\"unrecorded\">83714</td><td cell=\"I13\" number-format=\"#,##0_);[Red]\\(#,##0\\)\">13105.550000000001</td><td cell=\"J13\" number-format=\"unrecorded\">11604</td><td cell=\"L13\" number-format=\"unrecorded\">99924.37</td></tr>\n<tr row=\"14\"><td cell=\"L14\" number-format=\"unrecorded\">13105.550000000001</td></tr>\n<tr row=\"15\"><td cell=\"A15\" number-format=\"unrecorded\">■ 반출토량</td><td cell=\"L15\" number-format=\"unrecorded\">86818.81999999999</td></tr>\n<tr row=\"16\"><td cell=\"A16\" number-format=\"unrecorded\">토   사  :</td><td cell=\"B16\" number-format=\"unrecorded\">터파기-구조물 되메우기</td><td cell=\"F16\" number-format=\"#,##0_ \">86818.81999999999</td></tr>\n<tr row=\"17\"><td cell=\"A17\" number-format=\"unrecorded\">■ 반입토량</td><td cell=\"F17\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"18\"><td cell=\"A18\" number-format=\"unrecorded\">토   사  :</td><td cell=\"B18\" number-format=\"unrecorded\">(비다짐+(노상+노체+건축 되메우기) / 다짐계수(0.875))  =</td><td cell=\"F18\" number-format=\"#,##0_ \">56234.464</td></tr>\n</table>\nTARGETS: [{\"cell\": \"B4\", \"value\": \"0\"}, {\"cell\": \"C4\", \"value\": \"4040.8\"}, {\"cell\": \"D4\", \"value\": \"33560.356\"}, {\"cell\": \"E4\", \"value\": \"182.2\"}, {\"cell\": \"F4\", \"value\": \"0\"}, {\"cell\": \"G4\", \"value\": \"0\"}, {\"cell\": \"J4\", \"value\": \"0\"}, {\"cell\": \"G5\", \"value\": \"11366.28\"}, {\"cell\": \"I5\", \"value\": \"8939.1\"}, {\"cell\": \"G6\", \"value\": \"4242.86\"}, {\"cell\": \"I6\", \"value\": \"3656.41\"}, {\"cell\": \"G7\", \"value\": \"135.79\"}, {\"cell\": \"I7\", \"value\": \"101.17\"}, {\"cell\": \"G8\", \"value\": \"56.81\"}, {\"cell\": \"I8\", \"value\": \"49.28\"}, {\"cell\": \"G9\", \"value\": \"408.63\"}, {\"cell\": \"I9\", \"value\": \"359.59\"}, {\"cell\": \"L9\", \"value\": \"16210.369999999999\"}, {\"cell\": \"M9\", \"value\": \"0\"}, {\"cell\": \"N9\", \"value\": \"16210.369999999999\"}, {\"cell\": \"H10\", \"value\": \"83714\"}, {\"cell\": \"J10\", \"value\": \"11604\"}, {\"cell\": \"B13\", \"value\": \"0\"}, {\"cell\": \"C13\", \"value\": \"4040.8\"}, {\"cell\": \"D13\", \"value\": \"33560.356\"}, {\"cell\": \"E13\", \"value\": \"182.2\"}, {\"cell\": \"F13\", \"value\": \"0\"}, {\"cell\": \"G13\", \"value\": \"16210.369999999999\"}, {\"cell\": \"H13\", \"value\": \"83714\"}, {\"cell\": \"I13\", \"value\": \"13105.550000000001\"}, {\"cell\": \"J13\", \"value\": \"11604\"}, {\"cell\": \"L13\", \"value\": \"99924.37\"}, {\"cell\": \"L14\", \"value\": \"13105.550000000001\"}, {\"cell\": \"L15\", \"value\": \"86818.81999999999\"}, {\"cell\": \"F16\", \"value\": \"86818.81999999999\"}, {\"cell\": \"F17\", \"value\": \"0\"}, {\"cell\": \"F18\", \"value\": \"56234.464\"}]",
+  "table_raw": "SOURCE: Documents/전주만성지구 A-2BL 공공임대아파트 건설공사 (토목) - 수량산출서_03.토공.xls\nSHEET: 전체토공집계표\n원본 좌표를 유지하며 생략된 행을 인접 행으로 간주하지 않는다.\n값은 원본 XLS의 저장값이다. 확인된 표시형식은 td의 number-format 속성에 기록한다.\nMERGES: A1:J1, A2:A3, B2:D2, E2:F2, G2:H2, I2:J2\n<table>\n<tr row=\"1\"><td cell=\"A1\" number-format=\"unrecorded\">전     체     토     공     집     계     표</td></tr>\n<tr row=\"2\"><td cell=\"A2\" number-format=\"unrecorded\">공   종</td><td cell=\"B2\" number-format=\"unrecorded\">성     토</td><td cell=\"E2\" number-format=\"unrecorded\">절        토</td><td cell=\"G2\" number-format=\"unrecorded\">터파기</td><td cell=\"I2\" number-format=\"unrecorded\">되 메 우 기</td></tr>\n<tr row=\"3\"><td cell=\"B3\" number-format=\"unrecorded\">비다짐</td><td cell=\"C3\" number-format=\"unrecorded\">노상</td><td cell=\"D3\" number-format=\"unrecorded\">노체</td><td cell=\"E3\" number-format=\"unrecorded\">토  사</td><td cell=\"F3\" number-format=\"unrecorded\">풍 화 암</td><td cell=\"G3\" number-format=\"unrecorded\">기계90%+인력10%</td><td cell=\"H3\" number-format=\"unrecorded\">기계100%</td><td cell=\"I3\" number-format=\"unrecorded\">기계90%+인력10%</td><td cell=\"J3\" number-format=\"unrecorded\">기계100%</td></tr>\n<tr row=\"4\"><td cell=\"A4\" number-format=\"unrecorded\">부지정지토공</td><td cell=\"B4\" number-format=\"unrecorded\">0</td><td cell=\"C4\" number-format=\"#,##0_);[Red]\\(#,##0\\)\">4040.8</td><td cell=\"D4\" number-format=\"#,##0_);[Red]\\(#,##0\\)\">33560.356</td><td cell=\"E4\" number-format=\"#,##0_);[Red]\\(#,##0\\)\">182.2</td><td cell=\"F4\" number-format=\"unrecorded\">0</td><td cell=\"G4\" number-format=\"unrecorded\">0</td><td cell=\"J4\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"5\"><td cell=\"A5\" number-format=\"unrecorded\">우수공</td><td cell=\"G5\" number-format=\"unrecorded\">11366.28</td><td cell=\"I5\" number-format=\"unrecorded\">8939.1</td></tr>\n<tr row=\"6\"><td cell=\"A6\" number-format=\"unrecorded\">오수공</td><td cell=\"G6\" number-format=\"unrecorded\">4242.86</td><td cell=\"I6\" number-format=\"unrecorded\">3656.41</td></tr>\n<tr row=\"7\"><td cell=\"A7\" number-format=\"unrecorded\">상수공</td><td cell=\"G7\" number-format=\"unrecorded\">135.79</td><td cell=\"I7\" number-format=\"unrecorded\">101.17</td></tr>\n<tr row=\"8\"><td cell=\"A8\" number-format=\"unrecorded\">부대공</td><td cell=\"G8\" number-format=\"unrecorded\">56.81</td><td cell=\"I8\" number-format=\"unrecorded\">49.28</td></tr>\n<tr row=\"9\"><td cell=\"A9\" number-format=\"unrecorded\">구조물공</td><td cell=\"G9\" number-format=\"unrecorded\">408.63</td><td cell=\"I9\" number-format=\"unrecorded\">359.59</td><td cell=\"L9\" number-format=\"unrecorded\">16210.369999999999</td><td cell=\"M9\" number-format=\"unrecorded\">0</td><td cell=\"N9\" number-format=\"unrecorded\">16210.369999999999</td></tr>\n<tr row=\"10\"><td cell=\"A10\" number-format=\"unrecorded\">건축터파기</td><td cell=\"H10\" number-format=\"#,##0_);[Red]\\(#,##0\\)\">83714</td><td cell=\"J10\" number-format=\"#,##0_);[Red]\\(#,##0\\)\">11604</td></tr>\n<tr row=\"13\"><td cell=\"A13\" number-format=\"unrecorded\">합  계</td><td cell=\"B13\" number-format=\"unrecorded\">0</td><td cell=\"C13\" number-format=\"unrecorded\">4040.8</td><td cell=\"D13\" number-format=\"unrecorded\">33560.356</td><td cell=\"E13\" number-format=\"unrecorded\">182.2</td><td cell=\"F13\" number-format=\"unrecorded\">0</td><td cell=\"G13\" number-format=\"#,##0_);[Red]\\(#,##0\\)\">16210.369999999999</td><td cell=\"H13\" number-format=\"unrecorded\">83714</td><td cell=\"I13\" number-format=\"#,##0_);[Red]\\(#,##0\\)\">13105.550000000001</td><td cell=\"J13\" number-format=\"unrecorded\">11604</td><td cell=\"L13\" number-format=\"unrecorded\">99924.37</td></tr>\n<tr row=\"14\"><td cell=\"L14\" number-format=\"unrecorded\">13105.550000000001</td></tr>\n<tr row=\"15\"><td cell=\"A15\" number-format=\"unrecorded\">■ 반출토량</td><td cell=\"L15\" number-format=\"unrecorded\">86818.81999999999</td></tr>\n<tr row=\"16\"><td cell=\"A16\" number-format=\"unrecorded\">토   사  :</td><td cell=\"B16\" number-format=\"unrecorded\">터파기-구조물 되메우기</td><td cell=\"F16\" number-format=\"#,##0_ \">86818.81999999999</td></tr>\n<tr row=\"17\"><td cell=\"A17\" number-format=\"unrecorded\">■ 반입토량</td><td cell=\"F17\" number-format=\"unrecorded\">0</td></tr>\n<tr row=\"18\"><td cell=\"A18\" number-format=\"unrecorded\">토   사  :</td><td cell=\"B18\" number-format=\"unrecorded\">(비다짐+(노상+노체+건축 되메우기) / 다짐계수(0.875))  =</td><td cell=\"F18\" number-format=\"#,##0_ \">56234.464</td></tr>\n</table>\nTARGETS: [{\"cell\": \"B4\", \"value\": \"0\"}, {\"cell\": \"C4\", \"value\": \"4040.8\"}, {\"cell\": \"D4\", \"value\": \"33560.356\"}, {\"cell\": \"E4\", \"value\": \"182.2\"}, {\"cell\": \"F4\", \"value\": \"0\"}, {\"cell\": \"G4\", \"value\": \"0\"}, {\"cell\": \"J4\", \"value\": \"0\"}, {\"cell\": \"G5\", \"value\": \"11366.28\"}, {\"cell\": \"I5\", \"value\": \"8939.1\"}, {\"cell\": \"G6\", \"value\": \"4242.86\"}, {\"cell\": \"I6\", \"value\": \"3656.41\"}, {\"cell\": \"G7\", \"value\": \"135.79\"}, {\"cell\": \"I7\", \"value\": \"101.17\"}, {\"cell\": \"G8\", \"value\": \"56.81\"}, {\"cell\": \"I8\", \"value\": \"49.28\"}, {\"cell\": \"G9\", \"value\": \"408.63\"}, {\"cell\": \"I9\", \"value\": \"359.59\"}, {\"cell\": \"L9\", \"value\": \"16210.369999999999\"}, {\"cell\": \"M9\", \"value\": \"0\"}, {\"cell\": \"N9\", \"value\": \"16210.369999999999\"}, {\"cell\": \"H10\", \"value\": \"83714\"}, {\"cell\": \"J10\", \"value\": \"11604\"}, {\"cell\": \"B13\", \"value\": \"0\"}, {\"cell\": \"C13\", \"value\": \"4040.8\"}, {\"cell\": \"D13\", \"value\": \"33560.356\"}, {\"cell\": \"E13\", \"value\": \"182.2\"}, {\"cell\": \"F13\", \"value\": \"0\"}, {\"cell\": \"G13\", \"value\": \"16210.369999999999\"}, {\"cell\": \"H13\", \"value\": \"83714\"}, {\"cell\": \"I13\", \"value\": \"13105.550000000001\"}, {\"cell\": \"J13\", \"value\": \"11604\"}, {\"cell\": \"L13\", \"value\": \"99924.37\"}, {\"cell\": \"L14\", \"value\": \"13105.550000000001\"}, {\"cell\": \"L15\", \"value\": \"86818.81999999999\"}, {\"cell\": \"F16\", \"value\": \"86818.81999999999\"}, {\"cell\": \"F17\", \"value\": \"0\"}, {\"cell\": \"F18\", \"value\": \"56234.464\"}]",
+  "cell_list_gold": [],
+  "numeric_cells": [
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "B4",
+      "cell_index_num": 0
+    },
+    {
+      "cell_value_processed": "4040.8",
+      "cell_value_raw": 4040.8,
+      "cell_index": "C4",
+      "cell_index_num": 1
+    },
+    {
+      "cell_value_processed": "33560.356",
+      "cell_value_raw": 33560.356,
+      "cell_index": "D4",
+      "cell_index_num": 2
+    },
+    {
+      "cell_value_processed": "182.2",
+      "cell_value_raw": 182.2,
+      "cell_index": "E4",
+      "cell_index_num": 3
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "F4",
+      "cell_index_num": 4
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "G4",
+      "cell_index_num": 5
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "J4",
+      "cell_index_num": 6
+    },
+    {
+      "cell_value_processed": "11366.28",
+      "cell_value_raw": 11366.28,
+      "cell_index": "G5",
+      "cell_index_num": 7
+    },
+    {
+      "cell_value_processed": "8939.1",
+      "cell_value_raw": 8939.1,
+      "cell_index": "I5",
+      "cell_index_num": 8
+    },
+    {
+      "cell_value_processed": "4242.86",
+      "cell_value_raw": 4242.86,
+      "cell_index": "G6",
+      "cell_index_num": 9
+    },
+    {
+      "cell_value_processed": "3656.41",
+      "cell_value_raw": 3656.41,
+      "cell_index": "I6",
+      "cell_index_num": 10
+    },
+    {
+      "cell_value_processed": "135.79",
+      "cell_value_raw": 135.79,
+      "cell_index": "G7",
+      "cell_index_num": 11
+    },
+    {
+      "cell_value_processed": "101.17",
+      "cell_value_raw": 101.17,
+      "cell_index": "I7",
+      "cell_index_num": 12
+    },
+    {
+      "cell_value_processed": "56.81",
+      "cell_value_raw": 56.81,
+      "cell_index": "G8",
+      "cell_index_num": 13
+    },
+    {
+      "cell_value_processed": "49.28",
+      "cell_value_raw": 49.28,
+      "cell_index": "I8",
+      "cell_index_num": 14
+    },
+    {
+      "cell_value_processed": "408.63",
+      "cell_value_raw": 408.63,
+      "cell_index": "G9",
+      "cell_index_num": 15
+    },
+    {
+      "cell_value_processed": "359.59",
+      "cell_value_raw": 359.59,
+      "cell_index": "I9",
+      "cell_index_num": 16
+    },
+    {
+      "cell_value_processed": "16210.369999999999",
+      "cell_value_raw": 16210.369999999999,
+      "cell_index": "L9",
+      "cell_index_num": 17
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "M9",
+      "cell_index_num": 18
+    },
+    {
+      "cell_value_processed": "16210.369999999999",
+      "cell_value_raw": 16210.369999999999,
+      "cell_index": "N9",
+      "cell_index_num": 19
+    },
+    {
+      "cell_value_processed": "83714",
+      "cell_value_raw": 83714.0,
+      "cell_index": "H10",
+      "cell_index_num": 20
+    },
+    {
+      "cell_value_processed": "11604",
+      "cell_value_raw": 11604.0,
+      "cell_index": "J10",
+      "cell_index_num": 21
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "B13",
+      "cell_index_num": 22
+    },
+    {
+      "cell_value_processed": "4040.8",
+      "cell_value_raw": 4040.8,
+      "cell_index": "C13",
+      "cell_index_num": 23
+    },
+    {
+      "cell_value_processed": "33560.356",
+      "cell_value_raw": 33560.356,
+      "cell_index": "D13",
+      "cell_index_num": 24
+    },
+    {
+      "cell_value_processed": "182.2",
+      "cell_value_raw": 182.2,
+      "cell_index": "E13",
+      "cell_index_num": 25
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "F13",
+      "cell_index_num": 26
+    },
+    {
+      "cell_value_processed": "16210.369999999999",
+      "cell_value_raw": 16210.369999999999,
+      "cell_index": "G13",
+      "cell_index_num": 27
+    },
+    {
+      "cell_value_processed": "83714",
+      "cell_value_raw": 83714.0,
+      "cell_index": "H13",
+      "cell_index_num": 28
+    },
+    {
+      "cell_value_processed": "13105.550000000001",
+      "cell_value_raw": 13105.550000000001,
+      "cell_index": "I13",
+      "cell_index_num": 29
+    },
+    {
+      "cell_value_processed": "11604",
+      "cell_value_raw": 11604.0,
+      "cell_index": "J13",
+      "cell_index_num": 30
+    },
+    {
+      "cell_value_processed": "99924.37",
+      "cell_value_raw": 99924.37,
+      "cell_index": "L13",
+      "cell_index_num": 31
+    },
+    {
+      "cell_value_processed": "13105.550000000001",
+      "cell_value_raw": 13105.550000000001,
+      "cell_index": "L14",
+      "cell_index_num": 32
+    },
+    {
+      "cell_value_processed": "86818.81999999999",
+      "cell_value_raw": 86818.81999999999,
+      "cell_index": "L15",
+      "cell_index_num": 33
+    },
+    {
+      "cell_value_processed": "86818.81999999999",
+      "cell_value_raw": 86818.81999999999,
+      "cell_index": "F16",
+      "cell_index_num": 34
+    },
+    {
+      "cell_value_processed": "0",
+      "cell_value_raw": 0.0,
+      "cell_index": "F17",
+      "cell_index_num": 35
+    },
+    {
+      "cell_value_processed": "56234.464",
+      "cell_value_raw": 56234.464,
+      "cell_index": "F18",
+      "cell_index_num": 36
+    }
+  ]
+}

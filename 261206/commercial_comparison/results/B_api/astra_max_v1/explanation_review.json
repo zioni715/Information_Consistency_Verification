@@ -1,0 +1,15 @@
+{
+  "reviewer": "agent",
+  "independent_human_review": false,
+  "status": "numeric_and_coordinate_checks_pass_explanation_caution_recorded",
+  "cautions": [
+    {
+      "target_id": "bill_earthwork_r028",
+      "issue": "exclusion explanation mentions G4 zero rather than explicitly delimiting project aggregation scope",
+      "user_confirmed_basis": "G4 site-grading earthwork outside D28 G5:G9 aggregation scope",
+      "effect": "returned contributor set G5:G9 is correct; numeric/coordinate score unchanged; evidence depth needs scoped judgment"
+    }
+  ],
+  "no_term_rules_added": true,
+  "no_new_semantic_equivalence_gold": true
+}

@@ -1,0 +1,1 @@
+{"evidence_ids": ["item_00003__D26", "item_00021__G9"], "grounding_review": "not_independently_reviewed", "label": "non_correspondence", "reason": "왼쪽은 '땅깍기(토사)' 토공사 항목, 오른쪽은 '구조물공' 터파기 합계로 서로 다른 공종 및 역할임 (source_text_evidence)", "status": "valid"}

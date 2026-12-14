@@ -1,0 +1,1 @@
+{"evidence_ids": ["item_00004__D28", "item_00015__E4"], "grounding_review": "not_independently_reviewed", "label": "non_correspondence", "reason": "왼쪽은 '구조물터파기(토사)'로 토공사 내역서 항목, 오른쪽은 '부지정지토공 토사'로 절토 집계표 합계 항목으로 서로 다른 공종 및 역할임", "status": "valid"}

@@ -1,0 +1,8 @@
+{
+  "decision": "no_project_terminology_rule_in_current_model_input",
+  "semantic_correspondence_possible": true,
+  "ground_truth_quantity_correspondence": "unchanged",
+  "model_evidence": "original names, hierarchy and source context only",
+  "terminology_normalization": "future separate improvement condition",
+  "execution": "resume unchanged frozen v2 packet; preserve first four responses"
+}

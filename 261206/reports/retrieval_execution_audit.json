@@ -1,0 +1,32 @@
+[
+  {
+    "model": "distilbert",
+    "status": "completed",
+    "complete": {
+      "complete": true,
+      "epochs": 5,
+      "optimizer_steps": 5,
+      "model_checkpoint_sha256": "49c7966e2d98b558eb3a352748e59e4366a8a56def30b587644eb87b6afd96dc"
+    },
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "environment": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/sudowoodo",
+    "checkpoint_hash_verified": true,
+    "overall_wall_seconds": null,
+    "wall_time_note": "전체 실행 타이머는 기록하지 않음. epoch별 seconds는 training.json에 보존."
+  },
+  {
+    "model": "distilbert_multilingual",
+    "status": "completed",
+    "complete": {
+      "complete": true,
+      "epochs": 5,
+      "optimizer_steps": 5,
+      "model_checkpoint_sha256": "628fb55f5a938194c76459412b774c3ba2941883303ea6932ae0efdfac838e89"
+    },
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "environment": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/sudowoodo",
+    "checkpoint_hash_verified": true,
+    "overall_wall_seconds": null,
+    "wall_time_note": "전체 실행 타이머는 기록하지 않음. epoch별 seconds는 training.json에 보존."
+  }
+]

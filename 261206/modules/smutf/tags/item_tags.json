@@ -1,0 +1,189 @@
+{
+  "item_00001": {
+    "tagname": "earth_fill",
+    "attributes": [
+      "roadbed",
+      "volume",
+      "earthwork"
+    ]
+  },
+  "item_00002": {
+    "tagname": "earth_fill",
+    "attributes": [
+      "subgrade",
+      "volume",
+      "earthwork"
+    ]
+  },
+  "item_00003": {
+    "tagname": "earth_excavation",
+    "attributes": [
+      "soil",
+      "excavator_0.7m3",
+      "volume",
+      "earthwork"
+    ]
+  },
+  "item_00004": {
+    "tagname": "structure_excavation",
+    "attributes": [
+      "soil",
+      "machine_90_percent",
+      "labor_10_percent",
+      "volume",
+      "earthwork"
+    ]
+  },
+  "item_00005": {
+    "tagname": "building_excavation",
+    "attributes": [
+      "soil",
+      "machine_100_percent",
+      "volume",
+      "earthwork"
+    ]
+  },
+  "item_00006": {
+    "tagname": "structure_backfill_compaction",
+    "attributes": [
+      "machine_90_percent",
+      "labor_10_percent",
+      "volume",
+      "earthwork"
+    ]
+  },
+  "item_00007": {
+    "tagname": "building_backfill_compaction",
+    "attributes": [
+      "rammer_80kg",
+      "volume",
+      "earthwork"
+    ]
+  },
+  "item_00008": {
+    "tagname": "soil_backfill",
+    "attributes": [
+      "length_20km",
+      "volume",
+      "earthwork"
+    ]
+  },
+  "item_00009": {
+    "tagname": "soil_backfill",
+    "attributes": [
+      "length_20km",
+      "volume",
+      "earthwork"
+    ]
+  },
+  "item_00010": {
+    "tagname": "site_grading",
+    "attributes": [
+      "machine_100_percent",
+      "volume",
+      "backfill"
+    ]
+  },
+  "item_00011": {
+    "tagname": "site_grading",
+    "attributes": [
+      "machine_90_percent",
+      "labor_10_percent",
+      "volume",
+      "excavation"
+    ]
+  },
+  "item_00012": {
+    "tagname": "site_grading",
+    "attributes": [
+      "roadbed",
+      "volume",
+      "fill"
+    ]
+  },
+  "item_00013": {
+    "tagname": "site_grading",
+    "attributes": [
+      "subgrade",
+      "volume",
+      "fill"
+    ]
+  },
+  "item_00014": {
+    "tagname": "site_grading",
+    "attributes": [
+      "uncompacted",
+      "volume",
+      "fill"
+    ]
+  },
+  "item_00015": {
+    "tagname": "earthwork_cut",
+    "attributes": [
+      "soil",
+      "cubic_meter",
+      "cut"
+    ]
+  },
+  "item_00016": {
+    "tagname": "site_grading",
+    "attributes": [
+      "weathered_rock",
+      "volume",
+      "cut"
+    ]
+  },
+  "item_00017": {
+    "tagname": "stormwater_excavation",
+    "attributes": [
+      "machine_90_percent",
+      "labor_10_percent",
+      "volume",
+      "backfill_excavation"
+    ]
+  },
+  "item_00018": {
+    "tagname": "sewage_excavation",
+    "attributes": [
+      "machine_90_percent",
+      "labor_10_percent",
+      "volume",
+      "backfill_excavation"
+    ]
+  },
+  "item_00019": {
+    "tagname": "water_supply_excavation",
+    "attributes": [
+      "machine_90_percent",
+      "labor_10_percent",
+      "volume",
+      "backfill_excavation"
+    ]
+  },
+  "item_00020": {
+    "tagname": "backfill",
+    "attributes": [
+      "machine_90_percent",
+      "labor_10_percent",
+      "cubic_meter",
+      "backfill_excavation"
+    ]
+  },
+  "item_00021": {
+    "tagname": "structure_backfill",
+    "attributes": [
+      "machine_90_percent",
+      "labor_10_percent",
+      "volume",
+      "backfill_excavation"
+    ]
+  },
+  "item_00022": {
+    "tagname": "building_excavation",
+    "attributes": [
+      "machine_100_percent",
+      "volume",
+      "backfill_excavation"
+    ]
+  }
+}

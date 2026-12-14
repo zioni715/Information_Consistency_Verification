@@ -1,0 +1,9 @@
+{
+  "status": "prepared_no_api",
+  "request_sha256": "270434316aabcf06d428e73c6c1114da7795eef1c9f1f7d135686768d3655747",
+  "input_bytes": 74489,
+  "model": "gpt-6-astra",
+  "reasoning": {
+    "effort": "max"
+  }
+}

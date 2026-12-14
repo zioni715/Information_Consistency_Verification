@@ -1,0 +1,2774 @@
+{
+  "status": "retrieval_quantity_relation_evaluation",
+  "retrieval_direction": "산출서 항목별로 내역서 후보를 검색(rank_for_right)",
+  "relation_direction": "내역서 항목 → 대응 산출서 셀/집계 구성 셀",
+  "metric_definition": "집계 2건은 사용자 검토된 5개 구성 셀 각각의 후보 포함과 전체 포함을 평가. 대표 집계 셀은 전처리 생존 진단과 구분.",
+  "limitations": [
+    "수량 관계의 구조적 후보 포함률이며 전체 의미·규격 매칭 성능 아님.",
+    "같은 항목에 서로 다른 작업 셀이 묶여도 셀→항목 매핑으로 후보 포함은 인정. 혼합 그룹 문제는 별도 오류.",
+    "내역서 후보 9개보다 K=20이 커 후보 감축 효과 없음.",
+    "정답 제외 사례도 분모에서 제거하지 않음."
+  ],
+  "results": [
+    {
+      "model": "distilbert",
+      "stage": "pretrained",
+      "metrics": [
+        {
+          "k": 1,
+          "candidate_pair_count": 13,
+          "quantity_source_edge_hits": 1,
+          "quantity_source_edges": 17,
+          "source_edge_recall_at_k": 0.058823529411764705,
+          "complete_relations": 1,
+          "relations": 9,
+          "relation_coverage_at_k": 0.1111111111111111,
+          "items": [
+            {
+              "id": "bill_earthwork_r023",
+              "left_id": "item_00001",
+              "representative_cell": "C4",
+              "required_source_cells": [
+                "C4"
+              ],
+              "target_item_ids": [
+                "item_00012"
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r024",
+              "left_id": "item_00002",
+              "representative_cell": "D4",
+              "required_source_cells": [
+                "D4"
+              ],
+              "target_item_ids": [
+                "item_00013"
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r026",
+              "left_id": "item_00003",
+              "representative_cell": "E4",
+              "required_source_cells": [
+                "E4"
+              ],
+              "target_item_ids": [
+                "item_00015"
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r028",
+              "left_id": "item_00004",
+              "representative_cell": "G13",
+              "required_source_cells": [
+                "G5",
+                "G6",
+                "G7",
+                "G8",
+                "G9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r029",
+              "left_id": "item_00005",
+              "representative_cell": "H10",
+              "required_source_cells": [
+                "H10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r031",
+              "left_id": "item_00006",
+              "representative_cell": "I13",
+              "required_source_cells": [
+                "I5",
+                "I6",
+                "I7",
+                "I8",
+                "I9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r032",
+              "left_id": "item_00007",
+              "representative_cell": "J10",
+              "required_source_cells": [
+                "J10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r034",
+              "left_id": "item_00008",
+              "representative_cell": "F16",
+              "required_source_cells": [
+                "F16"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r035",
+              "left_id": "item_00009",
+              "representative_cell": "F18",
+              "required_source_cells": [
+                "F18"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            }
+          ]
+        },
+        {
+          "k": 5,
+          "candidate_pair_count": 65,
+          "quantity_source_edge_hits": 8,
+          "quantity_source_edges": 17,
+          "source_edge_recall_at_k": 0.47058823529411764,
+          "complete_relations": 4,
+          "relations": 9,
+          "relation_coverage_at_k": 0.4444444444444444,
+          "items": [
+            {
+              "id": "bill_earthwork_r023",
+              "left_id": "item_00001",
+              "representative_cell": "C4",
+              "required_source_cells": [
+                "C4"
+              ],
+              "target_item_ids": [
+                "item_00012"
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r024",
+              "left_id": "item_00002",
+              "representative_cell": "D4",
+              "required_source_cells": [
+                "D4"
+              ],
+              "target_item_ids": [
+                "item_00013"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r026",
+              "left_id": "item_00003",
+              "representative_cell": "E4",
+              "required_source_cells": [
+                "E4"
+              ],
+              "target_item_ids": [
+                "item_00015"
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r028",
+              "left_id": "item_00004",
+              "representative_cell": "G13",
+              "required_source_cells": [
+                "G5",
+                "G6",
+                "G7",
+                "G8",
+                "G9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r029",
+              "left_id": "item_00005",
+              "representative_cell": "H10",
+              "required_source_cells": [
+                "H10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r031",
+              "left_id": "item_00006",
+              "representative_cell": "I13",
+              "required_source_cells": [
+                "I5",
+                "I6",
+                "I7",
+                "I8",
+                "I9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r032",
+              "left_id": "item_00007",
+              "representative_cell": "J10",
+              "required_source_cells": [
+                "J10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r034",
+              "left_id": "item_00008",
+              "representative_cell": "F16",
+              "required_source_cells": [
+                "F16"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r035",
+              "left_id": "item_00009",
+              "representative_cell": "F18",
+              "required_source_cells": [
+                "F18"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            }
+          ]
+        },
+        {
+          "k": 10,
+          "candidate_pair_count": 117,
+          "quantity_source_edge_hits": 15,
+          "quantity_source_edges": 17,
+          "source_edge_recall_at_k": 0.8823529411764706,
+          "complete_relations": 7,
+          "relations": 9,
+          "relation_coverage_at_k": 0.7777777777777778,
+          "items": [
+            {
+              "id": "bill_earthwork_r023",
+              "left_id": "item_00001",
+              "representative_cell": "C4",
+              "required_source_cells": [
+                "C4"
+              ],
+              "target_item_ids": [
+                "item_00012"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r024",
+              "left_id": "item_00002",
+              "representative_cell": "D4",
+              "required_source_cells": [
+                "D4"
+              ],
+              "target_item_ids": [
+                "item_00013"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r026",
+              "left_id": "item_00003",
+              "representative_cell": "E4",
+              "required_source_cells": [
+                "E4"
+              ],
+              "target_item_ids": [
+                "item_00015"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r028",
+              "left_id": "item_00004",
+              "representative_cell": "G13",
+              "required_source_cells": [
+                "G5",
+                "G6",
+                "G7",
+                "G8",
+                "G9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r029",
+              "left_id": "item_00005",
+              "representative_cell": "H10",
+              "required_source_cells": [
+                "H10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r031",
+              "left_id": "item_00006",
+              "representative_cell": "I13",
+              "required_source_cells": [
+                "I5",
+                "I6",
+                "I7",
+                "I8",
+                "I9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r032",
+              "left_id": "item_00007",
+              "representative_cell": "J10",
+              "required_source_cells": [
+                "J10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r034",
+              "left_id": "item_00008",
+              "representative_cell": "F16",
+              "required_source_cells": [
+                "F16"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r035",
+              "left_id": "item_00009",
+              "representative_cell": "F18",
+              "required_source_cells": [
+                "F18"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            }
+          ]
+        },
+        {
+          "k": 20,
+          "candidate_pair_count": 117,
+          "quantity_source_edge_hits": 15,
+          "quantity_source_edges": 17,
+          "source_edge_recall_at_k": 0.8823529411764706,
+          "complete_relations": 7,
+          "relations": 9,
+          "relation_coverage_at_k": 0.7777777777777778,
+          "items": [
+            {
+              "id": "bill_earthwork_r023",
+              "left_id": "item_00001",
+              "representative_cell": "C4",
+              "required_source_cells": [
+                "C4"
+              ],
+              "target_item_ids": [
+                "item_00012"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r024",
+              "left_id": "item_00002",
+              "representative_cell": "D4",
+              "required_source_cells": [
+                "D4"
+              ],
+              "target_item_ids": [
+                "item_00013"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r026",
+              "left_id": "item_00003",
+              "representative_cell": "E4",
+              "required_source_cells": [
+                "E4"
+              ],
+              "target_item_ids": [
+                "item_00015"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r028",
+              "left_id": "item_00004",
+              "representative_cell": "G13",
+              "required_source_cells": [
+                "G5",
+                "G6",
+                "G7",
+                "G8",
+                "G9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r029",
+              "left_id": "item_00005",
+              "representative_cell": "H10",
+              "required_source_cells": [
+                "H10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r031",
+              "left_id": "item_00006",
+              "representative_cell": "I13",
+              "required_source_cells": [
+                "I5",
+                "I6",
+                "I7",
+                "I8",
+                "I9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r032",
+              "left_id": "item_00007",
+              "representative_cell": "J10",
+              "required_source_cells": [
+                "J10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r034",
+              "left_id": "item_00008",
+              "representative_cell": "F16",
+              "required_source_cells": [
+                "F16"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r035",
+              "left_id": "item_00009",
+              "representative_cell": "F18",
+              "required_source_cells": [
+                "F18"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "distilbert",
+      "stage": "ssl",
+      "metrics": [
+        {
+          "k": 1,
+          "candidate_pair_count": 13,
+          "quantity_source_edge_hits": 1,
+          "quantity_source_edges": 17,
+          "source_edge_recall_at_k": 0.058823529411764705,
+          "complete_relations": 1,
+          "relations": 9,
+          "relation_coverage_at_k": 0.1111111111111111,
+          "items": [
+            {
+              "id": "bill_earthwork_r023",
+              "left_id": "item_00001",
+              "representative_cell": "C4",
+              "required_source_cells": [
+                "C4"
+              ],
+              "target_item_ids": [
+                "item_00012"
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r024",
+              "left_id": "item_00002",
+              "representative_cell": "D4",
+              "required_source_cells": [
+                "D4"
+              ],
+              "target_item_ids": [
+                "item_00013"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r026",
+              "left_id": "item_00003",
+              "representative_cell": "E4",
+              "required_source_cells": [
+                "E4"
+              ],
+              "target_item_ids": [
+                "item_00015"
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r028",
+              "left_id": "item_00004",
+              "representative_cell": "G13",
+              "required_source_cells": [
+                "G5",
+                "G6",
+                "G7",
+                "G8",
+                "G9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r029",
+              "left_id": "item_00005",
+              "representative_cell": "H10",
+              "required_source_cells": [
+                "H10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r031",
+              "left_id": "item_00006",
+              "representative_cell": "I13",
+              "required_source_cells": [
+                "I5",
+                "I6",
+                "I7",
+                "I8",
+                "I9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r032",
+              "left_id": "item_00007",
+              "representative_cell": "J10",
+              "required_source_cells": [
+                "J10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r034",
+              "left_id": "item_00008",
+              "representative_cell": "F16",
+              "required_source_cells": [
+                "F16"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r035",
+              "left_id": "item_00009",
+              "representative_cell": "F18",
+              "required_source_cells": [
+                "F18"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            }
+          ]
+        },
+        {
+          "k": 5,
+          "candidate_pair_count": 65,
+          "quantity_source_edge_hits": 3,
+          "quantity_source_edges": 17,
+          "source_edge_recall_at_k": 0.17647058823529413,
+          "complete_relations": 3,
+          "relations": 9,
+          "relation_coverage_at_k": 0.3333333333333333,
+          "items": [
+            {
+              "id": "bill_earthwork_r023",
+              "left_id": "item_00001",
+              "representative_cell": "C4",
+              "required_source_cells": [
+                "C4"
+              ],
+              "target_item_ids": [
+                "item_00012"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r024",
+              "left_id": "item_00002",
+              "representative_cell": "D4",
+              "required_source_cells": [
+                "D4"
+              ],
+              "target_item_ids": [
+                "item_00013"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r026",
+              "left_id": "item_00003",
+              "representative_cell": "E4",
+              "required_source_cells": [
+                "E4"
+              ],
+              "target_item_ids": [
+                "item_00015"
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r028",
+              "left_id": "item_00004",
+              "representative_cell": "G13",
+              "required_source_cells": [
+                "G5",
+                "G6",
+                "G7",
+                "G8",
+                "G9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r029",
+              "left_id": "item_00005",
+              "representative_cell": "H10",
+              "required_source_cells": [
+                "H10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r031",
+              "left_id": "item_00006",
+              "representative_cell": "I13",
+              "required_source_cells": [
+                "I5",
+                "I6",
+                "I7",
+                "I8",
+                "I9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r032",
+              "left_id": "item_00007",
+              "representative_cell": "J10",
+              "required_source_cells": [
+                "J10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r034",
+              "left_id": "item_00008",
+              "representative_cell": "F16",
+              "required_source_cells": [
+                "F16"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r035",
+              "left_id": "item_00009",
+              "representative_cell": "F18",
+              "required_source_cells": [
+                "F18"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            }
+          ]
+        },
+        {
+          "k": 10,
+          "candidate_pair_count": 117,
+          "quantity_source_edge_hits": 15,
+          "quantity_source_edges": 17,
+          "source_edge_recall_at_k": 0.8823529411764706,
+          "complete_relations": 7,
+          "relations": 9,
+          "relation_coverage_at_k": 0.7777777777777778,
+          "items": [
+            {
+              "id": "bill_earthwork_r023",
+              "left_id": "item_00001",
+              "representative_cell": "C4",
+              "required_source_cells": [
+                "C4"
+              ],
+              "target_item_ids": [
+                "item_00012"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r024",
+              "left_id": "item_00002",
+              "representative_cell": "D4",
+              "required_source_cells": [
+                "D4"
+              ],
+              "target_item_ids": [
+                "item_00013"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r026",
+              "left_id": "item_00003",
+              "representative_cell": "E4",
+              "required_source_cells": [
+                "E4"
+              ],
+              "target_item_ids": [
+                "item_00015"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r028",
+              "left_id": "item_00004",
+              "representative_cell": "G13",
+              "required_source_cells": [
+                "G5",
+                "G6",
+                "G7",
+                "G8",
+                "G9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r029",
+              "left_id": "item_00005",
+              "representative_cell": "H10",
+              "required_source_cells": [
+                "H10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r031",
+              "left_id": "item_00006",
+              "representative_cell": "I13",
+              "required_source_cells": [
+                "I5",
+                "I6",
+                "I7",
+                "I8",
+                "I9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r032",
+              "left_id": "item_00007",
+              "representative_cell": "J10",
+              "required_source_cells": [
+                "J10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r034",
+              "left_id": "item_00008",
+              "representative_cell": "F16",
+              "required_source_cells": [
+                "F16"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r035",
+              "left_id": "item_00009",
+              "representative_cell": "F18",
+              "required_source_cells": [
+                "F18"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            }
+          ]
+        },
+        {
+          "k": 20,
+          "candidate_pair_count": 117,
+          "quantity_source_edge_hits": 15,
+          "quantity_source_edges": 17,
+          "source_edge_recall_at_k": 0.8823529411764706,
+          "complete_relations": 7,
+          "relations": 9,
+          "relation_coverage_at_k": 0.7777777777777778,
+          "items": [
+            {
+              "id": "bill_earthwork_r023",
+              "left_id": "item_00001",
+              "representative_cell": "C4",
+              "required_source_cells": [
+                "C4"
+              ],
+              "target_item_ids": [
+                "item_00012"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r024",
+              "left_id": "item_00002",
+              "representative_cell": "D4",
+              "required_source_cells": [
+                "D4"
+              ],
+              "target_item_ids": [
+                "item_00013"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r026",
+              "left_id": "item_00003",
+              "representative_cell": "E4",
+              "required_source_cells": [
+                "E4"
+              ],
+              "target_item_ids": [
+                "item_00015"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r028",
+              "left_id": "item_00004",
+              "representative_cell": "G13",
+              "required_source_cells": [
+                "G5",
+                "G6",
+                "G7",
+                "G8",
+                "G9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r029",
+              "left_id": "item_00005",
+              "representative_cell": "H10",
+              "required_source_cells": [
+                "H10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r031",
+              "left_id": "item_00006",
+              "representative_cell": "I13",
+              "required_source_cells": [
+                "I5",
+                "I6",
+                "I7",
+                "I8",
+                "I9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r032",
+              "left_id": "item_00007",
+              "representative_cell": "J10",
+              "required_source_cells": [
+                "J10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r034",
+              "left_id": "item_00008",
+              "representative_cell": "F16",
+              "required_source_cells": [
+                "F16"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r035",
+              "left_id": "item_00009",
+              "representative_cell": "F18",
+              "required_source_cells": [
+                "F18"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "distilbert_multilingual",
+      "stage": "pretrained",
+      "metrics": [
+        {
+          "k": 1,
+          "candidate_pair_count": 13,
+          "quantity_source_edge_hits": 7,
+          "quantity_source_edges": 17,
+          "source_edge_recall_at_k": 0.4117647058823529,
+          "complete_relations": 2,
+          "relations": 9,
+          "relation_coverage_at_k": 0.2222222222222222,
+          "items": [
+            {
+              "id": "bill_earthwork_r023",
+              "left_id": "item_00001",
+              "representative_cell": "C4",
+              "required_source_cells": [
+                "C4"
+              ],
+              "target_item_ids": [
+                "item_00012"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r024",
+              "left_id": "item_00002",
+              "representative_cell": "D4",
+              "required_source_cells": [
+                "D4"
+              ],
+              "target_item_ids": [
+                "item_00013"
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r026",
+              "left_id": "item_00003",
+              "representative_cell": "E4",
+              "required_source_cells": [
+                "E4"
+              ],
+              "target_item_ids": [
+                "item_00015"
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r028",
+              "left_id": "item_00004",
+              "representative_cell": "G13",
+              "required_source_cells": [
+                "G5",
+                "G6",
+                "G7",
+                "G8",
+                "G9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                false,
+                false,
+                true,
+                false,
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r029",
+              "left_id": "item_00005",
+              "representative_cell": "H10",
+              "required_source_cells": [
+                "H10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r031",
+              "left_id": "item_00006",
+              "representative_cell": "I13",
+              "required_source_cells": [
+                "I5",
+                "I6",
+                "I7",
+                "I8",
+                "I9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                true,
+                true,
+                false,
+                true,
+                true
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r032",
+              "left_id": "item_00007",
+              "representative_cell": "J10",
+              "required_source_cells": [
+                "J10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r034",
+              "left_id": "item_00008",
+              "representative_cell": "F16",
+              "required_source_cells": [
+                "F16"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r035",
+              "left_id": "item_00009",
+              "representative_cell": "F18",
+              "required_source_cells": [
+                "F18"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            }
+          ]
+        },
+        {
+          "k": 5,
+          "candidate_pair_count": 65,
+          "quantity_source_edge_hits": 14,
+          "quantity_source_edges": 17,
+          "source_edge_recall_at_k": 0.8235294117647058,
+          "complete_relations": 6,
+          "relations": 9,
+          "relation_coverage_at_k": 0.6666666666666666,
+          "items": [
+            {
+              "id": "bill_earthwork_r023",
+              "left_id": "item_00001",
+              "representative_cell": "C4",
+              "required_source_cells": [
+                "C4"
+              ],
+              "target_item_ids": [
+                "item_00012"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r024",
+              "left_id": "item_00002",
+              "representative_cell": "D4",
+              "required_source_cells": [
+                "D4"
+              ],
+              "target_item_ids": [
+                "item_00013"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r026",
+              "left_id": "item_00003",
+              "representative_cell": "E4",
+              "required_source_cells": [
+                "E4"
+              ],
+              "target_item_ids": [
+                "item_00015"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r028",
+              "left_id": "item_00004",
+              "representative_cell": "G13",
+              "required_source_cells": [
+                "G5",
+                "G6",
+                "G7",
+                "G8",
+                "G9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r029",
+              "left_id": "item_00005",
+              "representative_cell": "H10",
+              "required_source_cells": [
+                "H10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r031",
+              "left_id": "item_00006",
+              "representative_cell": "I13",
+              "required_source_cells": [
+                "I5",
+                "I6",
+                "I7",
+                "I8",
+                "I9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r032",
+              "left_id": "item_00007",
+              "representative_cell": "J10",
+              "required_source_cells": [
+                "J10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r034",
+              "left_id": "item_00008",
+              "representative_cell": "F16",
+              "required_source_cells": [
+                "F16"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r035",
+              "left_id": "item_00009",
+              "representative_cell": "F18",
+              "required_source_cells": [
+                "F18"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            }
+          ]
+        },
+        {
+          "k": 10,
+          "candidate_pair_count": 117,
+          "quantity_source_edge_hits": 15,
+          "quantity_source_edges": 17,
+          "source_edge_recall_at_k": 0.8823529411764706,
+          "complete_relations": 7,
+          "relations": 9,
+          "relation_coverage_at_k": 0.7777777777777778,
+          "items": [
+            {
+              "id": "bill_earthwork_r023",
+              "left_id": "item_00001",
+              "representative_cell": "C4",
+              "required_source_cells": [
+                "C4"
+              ],
+              "target_item_ids": [
+                "item_00012"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r024",
+              "left_id": "item_00002",
+              "representative_cell": "D4",
+              "required_source_cells": [
+                "D4"
+              ],
+              "target_item_ids": [
+                "item_00013"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r026",
+              "left_id": "item_00003",
+              "representative_cell": "E4",
+              "required_source_cells": [
+                "E4"
+              ],
+              "target_item_ids": [
+                "item_00015"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r028",
+              "left_id": "item_00004",
+              "representative_cell": "G13",
+              "required_source_cells": [
+                "G5",
+                "G6",
+                "G7",
+                "G8",
+                "G9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r029",
+              "left_id": "item_00005",
+              "representative_cell": "H10",
+              "required_source_cells": [
+                "H10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r031",
+              "left_id": "item_00006",
+              "representative_cell": "I13",
+              "required_source_cells": [
+                "I5",
+                "I6",
+                "I7",
+                "I8",
+                "I9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r032",
+              "left_id": "item_00007",
+              "representative_cell": "J10",
+              "required_source_cells": [
+                "J10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r034",
+              "left_id": "item_00008",
+              "representative_cell": "F16",
+              "required_source_cells": [
+                "F16"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r035",
+              "left_id": "item_00009",
+              "representative_cell": "F18",
+              "required_source_cells": [
+                "F18"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            }
+          ]
+        },
+        {
+          "k": 20,
+          "candidate_pair_count": 117,
+          "quantity_source_edge_hits": 15,
+          "quantity_source_edges": 17,
+          "source_edge_recall_at_k": 0.8823529411764706,
+          "complete_relations": 7,
+          "relations": 9,
+          "relation_coverage_at_k": 0.7777777777777778,
+          "items": [
+            {
+              "id": "bill_earthwork_r023",
+              "left_id": "item_00001",
+              "representative_cell": "C4",
+              "required_source_cells": [
+                "C4"
+              ],
+              "target_item_ids": [
+                "item_00012"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r024",
+              "left_id": "item_00002",
+              "representative_cell": "D4",
+              "required_source_cells": [
+                "D4"
+              ],
+              "target_item_ids": [
+                "item_00013"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r026",
+              "left_id": "item_00003",
+              "representative_cell": "E4",
+              "required_source_cells": [
+                "E4"
+              ],
+              "target_item_ids": [
+                "item_00015"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r028",
+              "left_id": "item_00004",
+              "representative_cell": "G13",
+              "required_source_cells": [
+                "G5",
+                "G6",
+                "G7",
+                "G8",
+                "G9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r029",
+              "left_id": "item_00005",
+              "representative_cell": "H10",
+              "required_source_cells": [
+                "H10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r031",
+              "left_id": "item_00006",
+              "representative_cell": "I13",
+              "required_source_cells": [
+                "I5",
+                "I6",
+                "I7",
+                "I8",
+                "I9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r032",
+              "left_id": "item_00007",
+              "representative_cell": "J10",
+              "required_source_cells": [
+                "J10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r034",
+              "left_id": "item_00008",
+              "representative_cell": "F16",
+              "required_source_cells": [
+                "F16"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r035",
+              "left_id": "item_00009",
+              "representative_cell": "F18",
+              "required_source_cells": [
+                "F18"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "distilbert_multilingual",
+      "stage": "ssl",
+      "metrics": [
+        {
+          "k": 1,
+          "candidate_pair_count": 13,
+          "quantity_source_edge_hits": 2,
+          "quantity_source_edges": 17,
+          "source_edge_recall_at_k": 0.11764705882352941,
+          "complete_relations": 1,
+          "relations": 9,
+          "relation_coverage_at_k": 0.1111111111111111,
+          "items": [
+            {
+              "id": "bill_earthwork_r023",
+              "left_id": "item_00001",
+              "representative_cell": "C4",
+              "required_source_cells": [
+                "C4"
+              ],
+              "target_item_ids": [
+                "item_00012"
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r024",
+              "left_id": "item_00002",
+              "representative_cell": "D4",
+              "required_source_cells": [
+                "D4"
+              ],
+              "target_item_ids": [
+                "item_00013"
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r026",
+              "left_id": "item_00003",
+              "representative_cell": "E4",
+              "required_source_cells": [
+                "E4"
+              ],
+              "target_item_ids": [
+                "item_00015"
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r028",
+              "left_id": "item_00004",
+              "representative_cell": "G13",
+              "required_source_cells": [
+                "G5",
+                "G6",
+                "G7",
+                "G8",
+                "G9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r029",
+              "left_id": "item_00005",
+              "representative_cell": "H10",
+              "required_source_cells": [
+                "H10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r031",
+              "left_id": "item_00006",
+              "representative_cell": "I13",
+              "required_source_cells": [
+                "I5",
+                "I6",
+                "I7",
+                "I8",
+                "I9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r032",
+              "left_id": "item_00007",
+              "representative_cell": "J10",
+              "required_source_cells": [
+                "J10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r034",
+              "left_id": "item_00008",
+              "representative_cell": "F16",
+              "required_source_cells": [
+                "F16"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r035",
+              "left_id": "item_00009",
+              "representative_cell": "F18",
+              "required_source_cells": [
+                "F18"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            }
+          ]
+        },
+        {
+          "k": 5,
+          "candidate_pair_count": 65,
+          "quantity_source_edge_hits": 14,
+          "quantity_source_edges": 17,
+          "source_edge_recall_at_k": 0.8235294117647058,
+          "complete_relations": 6,
+          "relations": 9,
+          "relation_coverage_at_k": 0.6666666666666666,
+          "items": [
+            {
+              "id": "bill_earthwork_r023",
+              "left_id": "item_00001",
+              "representative_cell": "C4",
+              "required_source_cells": [
+                "C4"
+              ],
+              "target_item_ids": [
+                "item_00012"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r024",
+              "left_id": "item_00002",
+              "representative_cell": "D4",
+              "required_source_cells": [
+                "D4"
+              ],
+              "target_item_ids": [
+                "item_00013"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r026",
+              "left_id": "item_00003",
+              "representative_cell": "E4",
+              "required_source_cells": [
+                "E4"
+              ],
+              "target_item_ids": [
+                "item_00015"
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r028",
+              "left_id": "item_00004",
+              "representative_cell": "G13",
+              "required_source_cells": [
+                "G5",
+                "G6",
+                "G7",
+                "G8",
+                "G9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r029",
+              "left_id": "item_00005",
+              "representative_cell": "H10",
+              "required_source_cells": [
+                "H10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r031",
+              "left_id": "item_00006",
+              "representative_cell": "I13",
+              "required_source_cells": [
+                "I5",
+                "I6",
+                "I7",
+                "I8",
+                "I9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r032",
+              "left_id": "item_00007",
+              "representative_cell": "J10",
+              "required_source_cells": [
+                "J10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r034",
+              "left_id": "item_00008",
+              "representative_cell": "F16",
+              "required_source_cells": [
+                "F16"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r035",
+              "left_id": "item_00009",
+              "representative_cell": "F18",
+              "required_source_cells": [
+                "F18"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            }
+          ]
+        },
+        {
+          "k": 10,
+          "candidate_pair_count": 117,
+          "quantity_source_edge_hits": 15,
+          "quantity_source_edges": 17,
+          "source_edge_recall_at_k": 0.8823529411764706,
+          "complete_relations": 7,
+          "relations": 9,
+          "relation_coverage_at_k": 0.7777777777777778,
+          "items": [
+            {
+              "id": "bill_earthwork_r023",
+              "left_id": "item_00001",
+              "representative_cell": "C4",
+              "required_source_cells": [
+                "C4"
+              ],
+              "target_item_ids": [
+                "item_00012"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r024",
+              "left_id": "item_00002",
+              "representative_cell": "D4",
+              "required_source_cells": [
+                "D4"
+              ],
+              "target_item_ids": [
+                "item_00013"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r026",
+              "left_id": "item_00003",
+              "representative_cell": "E4",
+              "required_source_cells": [
+                "E4"
+              ],
+              "target_item_ids": [
+                "item_00015"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r028",
+              "left_id": "item_00004",
+              "representative_cell": "G13",
+              "required_source_cells": [
+                "G5",
+                "G6",
+                "G7",
+                "G8",
+                "G9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r029",
+              "left_id": "item_00005",
+              "representative_cell": "H10",
+              "required_source_cells": [
+                "H10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r031",
+              "left_id": "item_00006",
+              "representative_cell": "I13",
+              "required_source_cells": [
+                "I5",
+                "I6",
+                "I7",
+                "I8",
+                "I9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r032",
+              "left_id": "item_00007",
+              "representative_cell": "J10",
+              "required_source_cells": [
+                "J10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r034",
+              "left_id": "item_00008",
+              "representative_cell": "F16",
+              "required_source_cells": [
+                "F16"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r035",
+              "left_id": "item_00009",
+              "representative_cell": "F18",
+              "required_source_cells": [
+                "F18"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            }
+          ]
+        },
+        {
+          "k": 20,
+          "candidate_pair_count": 117,
+          "quantity_source_edge_hits": 15,
+          "quantity_source_edges": 17,
+          "source_edge_recall_at_k": 0.8823529411764706,
+          "complete_relations": 7,
+          "relations": 9,
+          "relation_coverage_at_k": 0.7777777777777778,
+          "items": [
+            {
+              "id": "bill_earthwork_r023",
+              "left_id": "item_00001",
+              "representative_cell": "C4",
+              "required_source_cells": [
+                "C4"
+              ],
+              "target_item_ids": [
+                "item_00012"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r024",
+              "left_id": "item_00002",
+              "representative_cell": "D4",
+              "required_source_cells": [
+                "D4"
+              ],
+              "target_item_ids": [
+                "item_00013"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r026",
+              "left_id": "item_00003",
+              "representative_cell": "E4",
+              "required_source_cells": [
+                "E4"
+              ],
+              "target_item_ids": [
+                "item_00015"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r028",
+              "left_id": "item_00004",
+              "representative_cell": "G13",
+              "required_source_cells": [
+                "G5",
+                "G6",
+                "G7",
+                "G8",
+                "G9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r029",
+              "left_id": "item_00005",
+              "representative_cell": "H10",
+              "required_source_cells": [
+                "H10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r031",
+              "left_id": "item_00006",
+              "representative_cell": "I13",
+              "required_source_cells": [
+                "I5",
+                "I6",
+                "I7",
+                "I8",
+                "I9"
+              ],
+              "target_item_ids": [
+                "item_00017",
+                "item_00018",
+                "item_00019",
+                "item_00020",
+                "item_00021"
+              ],
+              "source_edge_hits": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r032",
+              "left_id": "item_00007",
+              "representative_cell": "J10",
+              "required_source_cells": [
+                "J10"
+              ],
+              "target_item_ids": [
+                "item_00022"
+              ],
+              "source_edge_hits": [
+                true
+              ],
+              "complete_relation_covered": true
+            },
+            {
+              "id": "bill_earthwork_r034",
+              "left_id": "item_00008",
+              "representative_cell": "F16",
+              "required_source_cells": [
+                "F16"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            },
+            {
+              "id": "bill_earthwork_r035",
+              "left_id": "item_00009",
+              "representative_cell": "F18",
+              "required_source_cells": [
+                "F18"
+              ],
+              "target_item_ids": [
+                null
+              ],
+              "source_edge_hits": [
+                false
+              ],
+              "complete_relation_covered": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

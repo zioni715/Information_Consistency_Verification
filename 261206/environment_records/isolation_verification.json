@@ -1,0 +1,42 @@
+[
+  {
+    "module": "s2j",
+    "status": "passed",
+    "external_repository_paths": [],
+    "checks": {
+      "pip-freeze.txt": 0,
+      "pip-check.txt": 0,
+      "runtime.json": 0
+    }
+  },
+  {
+    "module": "sudowoodo",
+    "status": "passed",
+    "external_repository_paths": [],
+    "checks": {
+      "pip-freeze.txt": 0,
+      "pip-check.txt": 0,
+      "runtime.json": 0
+    }
+  },
+  {
+    "module": "SMUTF",
+    "status": "passed",
+    "external_repository_paths": [],
+    "checks": {
+      "pip-freeze.txt": 0,
+      "pip-check.txt": 0,
+      "runtime.json": 0
+    }
+  },
+  {
+    "module": "PALADIN",
+    "status": "passed",
+    "external_repository_paths": [],
+    "checks": {
+      "pip-freeze.txt": 0,
+      "pip-check.txt": 0,
+      "runtime.json": 0
+    }
+  }
+]

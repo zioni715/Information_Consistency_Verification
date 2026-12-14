@@ -1,0 +1,18 @@
+{
+  "status": "client_or_api_error_uncertain_no_retry",
+  "started_utc": "2026-12-07T11:32:00.336538+00:00",
+  "request_sha256": "270434316aabcf06d428e73c6c1114da7795eef1c9f1f7d135686768d3655747",
+  "model_requested": "gpt-6-astra",
+  "reasoning_requested": {
+    "effort": "max"
+  },
+  "max_output_tokens": 65536,
+  "python": "/home/sil-jiwon/Information_Consistency_Verification/261206/environments/s2j/bin/python",
+  "automatic_retries": 0,
+  "tools_requested": [],
+  "http_status": 200,
+  "request_id": "req_7f3233e3df4f4f9fba309aeaa764ae4a",
+  "error_type": "RuntimeError",
+  "wall_seconds": 1.883794369874522,
+  "finished_utc": "2026-12-07T11:32:02.220463+00:00"
+}

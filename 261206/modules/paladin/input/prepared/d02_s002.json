@@ -1,0 +1,1139 @@
+{
+  "sheet": "부지정지(횡단)",
+  "hidden": false,
+  "rows": [
+    {
+      "row": 1,
+      "cells": [
+        {
+          "cell": "A1",
+          "value": "부   지   횡   단   토   공   집   계   표 ",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "row": 2,
+      "cells": [
+        {
+          "cell": "A2",
+          "value": "측 점",
+          "kind": "text"
+        },
+        {
+          "cell": "B2",
+          "value": "거 리",
+          "kind": "text"
+        },
+        {
+          "cell": "C2",
+          "value": "성     토",
+          "kind": "text"
+        },
+        {
+          "cell": "I2",
+          "value": "절    토",
+          "kind": "text"
+        },
+        {
+          "cell": "M2",
+          "value": "되 메 우 기",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "row": 3,
+      "cells": [
+        {
+          "cell": "C3",
+          "value": "비 다 짐",
+          "kind": "text"
+        },
+        {
+          "cell": "E3",
+          "value": "노상",
+          "kind": "text"
+        },
+        {
+          "cell": "G3",
+          "value": "노체",
+          "kind": "text"
+        },
+        {
+          "cell": "I3",
+          "value": "토       사",
+          "kind": "text"
+        },
+        {
+          "cell": "K3",
+          "value": "풍   화   암",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "row": 4,
+      "cells": [
+        {
+          "cell": "C4",
+          "value": "단  면",
+          "kind": "text"
+        },
+        {
+          "cell": "D4",
+          "value": "체  적",
+          "kind": "text"
+        },
+        {
+          "cell": "E4",
+          "value": "단  면",
+          "kind": "text"
+        },
+        {
+          "cell": "F4",
+          "value": "체  적",
+          "kind": "text"
+        },
+        {
+          "cell": "G4",
+          "value": "단  면",
+          "kind": "text"
+        },
+        {
+          "cell": "H4",
+          "value": "체  적",
+          "kind": "text"
+        },
+        {
+          "cell": "I4",
+          "value": "단  면",
+          "kind": "text"
+        },
+        {
+          "cell": "J4",
+          "value": "체  적(㎥)",
+          "kind": "text"
+        },
+        {
+          "cell": "K4",
+          "value": "단  면",
+          "kind": "text"
+        },
+        {
+          "cell": "L4",
+          "value": "체  적(㎥)",
+          "kind": "text"
+        },
+        {
+          "cell": "M4",
+          "value": "단  면",
+          "kind": "text"
+        },
+        {
+          "cell": "N4",
+          "value": "체  적",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "row": 6,
+      "cells": [
+        {
+          "cell": "A6",
+          "value": "-5.20",
+          "kind": "text"
+        },
+        {
+          "cell": "B6",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D6",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "F6",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "H6",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "J6",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L6",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N6",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 7,
+      "cells": [
+        {
+          "cell": "A7",
+          "value": "NO.0",
+          "kind": "text"
+        },
+        {
+          "cell": "B7",
+          "value": 5.2,
+          "kind": "number"
+        },
+        {
+          "cell": "D7",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E7",
+          "value": 6.0,
+          "kind": "number"
+        },
+        {
+          "cell": "F7",
+          "value": 15.600000000000001,
+          "kind": "number"
+        },
+        {
+          "cell": "G7",
+          "value": 347.32,
+          "kind": "number"
+        },
+        {
+          "cell": "H7",
+          "value": 903.032,
+          "kind": "number"
+        },
+        {
+          "cell": "J7",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L7",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N7",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 8,
+      "cells": [
+        {
+          "cell": "A8",
+          "value": "NO.1",
+          "kind": "text"
+        },
+        {
+          "cell": "B8",
+          "value": 20.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D8",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E8",
+          "value": 6.96,
+          "kind": "number"
+        },
+        {
+          "cell": "F8",
+          "value": 129.60000000000002,
+          "kind": "number"
+        },
+        {
+          "cell": "G8",
+          "value": 138.41,
+          "kind": "number"
+        },
+        {
+          "cell": "H8",
+          "value": 4857.3,
+          "kind": "number"
+        },
+        {
+          "cell": "J8",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L8",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N8",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 9,
+      "cells": [
+        {
+          "cell": "A9",
+          "value": "NO.2",
+          "kind": "text"
+        },
+        {
+          "cell": "B9",
+          "value": 20.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D9",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E9",
+          "value": 60.83,
+          "kind": "number"
+        },
+        {
+          "cell": "F9",
+          "value": 677.8999999999999,
+          "kind": "number"
+        },
+        {
+          "cell": "G9",
+          "value": 98.05,
+          "kind": "number"
+        },
+        {
+          "cell": "H9",
+          "value": 2364.6,
+          "kind": "number"
+        },
+        {
+          "cell": "J9",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L9",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N9",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 10,
+      "cells": [
+        {
+          "cell": "A10",
+          "value": "NO.3",
+          "kind": "text"
+        },
+        {
+          "cell": "B10",
+          "value": 20.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D10",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E10",
+          "value": 11.18,
+          "kind": "number"
+        },
+        {
+          "cell": "F10",
+          "value": 720.0999999999999,
+          "kind": "number"
+        },
+        {
+          "cell": "G10",
+          "value": 165.64,
+          "kind": "number"
+        },
+        {
+          "cell": "H10",
+          "value": 2636.9,
+          "kind": "number"
+        },
+        {
+          "cell": "J10",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L10",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N10",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 11,
+      "cells": [
+        {
+          "cell": "A11",
+          "value": "NO.4",
+          "kind": "text"
+        },
+        {
+          "cell": "B11",
+          "value": 20.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D11",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E11",
+          "value": 2.94,
+          "kind": "number"
+        },
+        {
+          "cell": "F11",
+          "value": 141.2,
+          "kind": "number"
+        },
+        {
+          "cell": "G11",
+          "value": 192.13,
+          "kind": "number"
+        },
+        {
+          "cell": "H11",
+          "value": 3577.7,
+          "kind": "number"
+        },
+        {
+          "cell": "J11",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L11",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N11",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 12,
+      "cells": [
+        {
+          "cell": "A12",
+          "value": "NO.5",
+          "kind": "text"
+        },
+        {
+          "cell": "B12",
+          "value": 20.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D12",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E12",
+          "value": 8.79,
+          "kind": "number"
+        },
+        {
+          "cell": "F12",
+          "value": 117.29999999999998,
+          "kind": "number"
+        },
+        {
+          "cell": "G12",
+          "value": 117.43,
+          "kind": "number"
+        },
+        {
+          "cell": "H12",
+          "value": 3095.6,
+          "kind": "number"
+        },
+        {
+          "cell": "J12",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L12",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N12",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 13,
+      "cells": [
+        {
+          "cell": "A13",
+          "value": "NO.6",
+          "kind": "text"
+        },
+        {
+          "cell": "B13",
+          "value": 20.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D13",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E13",
+          "value": 22.49,
+          "kind": "number"
+        },
+        {
+          "cell": "F13",
+          "value": 312.79999999999995,
+          "kind": "number"
+        },
+        {
+          "cell": "G13",
+          "value": 95.43,
+          "kind": "number"
+        },
+        {
+          "cell": "H13",
+          "value": 2128.6000000000004,
+          "kind": "number"
+        },
+        {
+          "cell": "I13",
+          "value": 9.11,
+          "kind": "number"
+        },
+        {
+          "cell": "J13",
+          "value": 91.1,
+          "kind": "number"
+        },
+        {
+          "cell": "L13",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N13",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 14,
+      "cells": [
+        {
+          "cell": "A14",
+          "value": "NO.7",
+          "kind": "text"
+        },
+        {
+          "cell": "B14",
+          "value": 20.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D14",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E14",
+          "value": 26.76,
+          "kind": "number"
+        },
+        {
+          "cell": "F14",
+          "value": 492.5,
+          "kind": "number"
+        },
+        {
+          "cell": "G14",
+          "value": 111.81,
+          "kind": "number"
+        },
+        {
+          "cell": "H14",
+          "value": 2072.4,
+          "kind": "number"
+        },
+        {
+          "cell": "J14",
+          "value": 91.1,
+          "kind": "number"
+        },
+        {
+          "cell": "L14",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N14",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 15,
+      "cells": [
+        {
+          "cell": "A15",
+          "value": "NO.8",
+          "kind": "text"
+        },
+        {
+          "cell": "B15",
+          "value": 20.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D15",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E15",
+          "value": 5.57,
+          "kind": "number"
+        },
+        {
+          "cell": "F15",
+          "value": 323.29999999999995,
+          "kind": "number"
+        },
+        {
+          "cell": "G15",
+          "value": 115.07,
+          "kind": "number"
+        },
+        {
+          "cell": "H15",
+          "value": 2268.8,
+          "kind": "number"
+        },
+        {
+          "cell": "J15",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L15",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N15",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 16,
+      "cells": [
+        {
+          "cell": "A16",
+          "value": "NO.9",
+          "kind": "text"
+        },
+        {
+          "cell": "B16",
+          "value": 20.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D16",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E16",
+          "value": 18.38,
+          "kind": "number"
+        },
+        {
+          "cell": "F16",
+          "value": 239.5,
+          "kind": "number"
+        },
+        {
+          "cell": "G16",
+          "value": 157.2,
+          "kind": "number"
+        },
+        {
+          "cell": "H16",
+          "value": 2722.7,
+          "kind": "number"
+        },
+        {
+          "cell": "J16",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L16",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N16",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 17,
+      "cells": [
+        {
+          "cell": "A17",
+          "value": "NO.10",
+          "kind": "text"
+        },
+        {
+          "cell": "B17",
+          "value": 20.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D17",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E17",
+          "value": 34.36,
+          "kind": "number"
+        },
+        {
+          "cell": "F17",
+          "value": 527.4,
+          "kind": "number"
+        },
+        {
+          "cell": "G17",
+          "value": 126.6,
+          "kind": "number"
+        },
+        {
+          "cell": "H17",
+          "value": 2837.9999999999995,
+          "kind": "number"
+        },
+        {
+          "cell": "J17",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L17",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N17",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 18,
+      "cells": [
+        {
+          "cell": "A18",
+          "value": "NO.11",
+          "kind": "text"
+        },
+        {
+          "cell": "B18",
+          "value": 20.0,
+          "kind": "number"
+        },
+        {
+          "cell": "D18",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "F18",
+          "value": 343.6,
+          "kind": "number"
+        },
+        {
+          "cell": "G18",
+          "value": 254.84,
+          "kind": "number"
+        },
+        {
+          "cell": "H18",
+          "value": 3814.4,
+          "kind": "number"
+        },
+        {
+          "cell": "J18",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L18",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N18",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 19,
+      "cells": [
+        {
+          "cell": "A19",
+          "value": "+2.20",
+          "kind": "text"
+        },
+        {
+          "cell": "B19",
+          "value": 2.2,
+          "kind": "number"
+        },
+        {
+          "cell": "D19",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "F19",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "H19",
+          "value": 280.324,
+          "kind": "number"
+        },
+        {
+          "cell": "J19",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L19",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N19",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 20,
+      "cells": [
+        {
+          "cell": "F20",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "H20",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "J20",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L20",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N20",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 21,
+      "cells": [
+        {
+          "cell": "F21",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "H21",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "J21",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L21",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N21",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 22,
+      "cells": [
+        {
+          "cell": "F22",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "H22",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "J22",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L22",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N22",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 23,
+      "cells": [
+        {
+          "cell": "D23",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "F23",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "H23",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "J23",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L23",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N23",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 24,
+      "cells": [
+        {
+          "cell": "F24",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "H24",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "J24",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L24",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N24",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 25,
+      "cells": [
+        {
+          "cell": "F25",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "H25",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "J25",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "L25",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "N25",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "row": 26,
+      "cells": [
+        {
+          "cell": "A26",
+          "value": "합         계",
+          "kind": "text"
+        },
+        {
+          "cell": "C26",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "E26",
+          "value": 4040.8,
+          "kind": "number"
+        },
+        {
+          "cell": "G26",
+          "value": 33560.356,
+          "kind": "number"
+        },
+        {
+          "cell": "I26",
+          "value": 182.2,
+          "kind": "number"
+        },
+        {
+          "cell": "K26",
+          "value": 0.0,
+          "kind": "number"
+        },
+        {
+          "cell": "M26",
+          "value": 0.0,
+          "kind": "number"
+        }
+      ]
+    }
+  ],
+  "merges": [
+    "A1:N1",
+    "A2:A4",
+    "B2:B4",
+    "C2:H2",
+    "C3:D3",
+    "E3:F3",
+    "G3:H3",
+    "I3:J3",
+    "M2:N3",
+    "M26:N26",
+    "K3:L3",
+    "K26:L26",
+    "I2:L2",
+    "C26:D26",
+    "E26:F26",
+    "G26:H26",
+    "I26:J26"
+  ],
+  "reader_warnings": [],
+  "formula_note": "XLS values are saved calculation results; xlrd does not expose formulas.",
+  "id": "d02_s002",
+  "document_id": "d02"
+}

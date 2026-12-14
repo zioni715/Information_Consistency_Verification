@@ -1,0 +1,1 @@
+{"evidence_ids": ["item_00004__D28", "item_00014__B4"], "grounding_review": "not_independently_reviewed", "label": "non_correspondence", "reason": "왼쪽 항목은 '구조물터파기(토사)'로 토공사에 속하며, 오른쪽 항목은 '부지정지토공 비다짐'으로 성토에 속하여 공종과 작업 범위가 다름", "status": "valid"}

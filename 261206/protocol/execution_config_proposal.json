@@ -1,0 +1,21 @@
+{
+  "status": "proposed_not_executed",
+  "extraction_model": "gpt-4.1-mini-2025-04-14",
+  "model_basis": "261118 기존 실행 모델 유지안",
+  "max_passes": 8,
+  "max_tokens": 7000,
+  "workers": 2,
+  "jobs_directory": "input/jobs",
+  "output_root": "261206",
+  "target_policy": "명시적 207셀; 내역서 주 평가 수량 9셀 포함",
+  "retrieval_k": 20,
+  "retrieval_note": "기존 설정 유지안. 후보 수 이하 유효 K와 Recall@1/5/10/20 별도 보고 예정.",
+  "explanation": "앞 단계 API 재사용 계획. 정량 핵심 평가와 분리.",
+  "no_run_yet_reasons": [
+    "기존 실행 코드가 261118에 결과를 쓰므로 261206 전용 실행 어댑터 필요",
+    "수량 대응 과업에 맞는 검색·매칭 채점 단위 확정 필요",
+    "원본과 별도의 합성 불일치 진단 범위 결정 필요"
+  ],
+  "environment_launcher": "python3 261206/run_in_environment.py",
+  "extraction_environment": "261206/environments/s2j"
+}

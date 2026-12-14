@@ -1,0 +1,39 @@
+[
+  {
+    "condition": "original_XLS_API_primary",
+    "status": "completed",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "max",
+    "wall_seconds": 246.33827180997469,
+    "usage": {
+      "input_tokens": 172042,
+      "input_tokens_details": {
+        "cache_write_tokens": 172039,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 172039
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 15773,
+      "output_tokens_details": {
+        "reasoning_tokens": 11625
+      },
+      "total_tokens": 187815
+    },
+    "relation_correct": 9,
+    "numeric_correct": 9,
+    "independent_human_review": false,
+    "report": "results/original_files/astra_max_v1/comparison_summary.txt"
+  },
+  {
+    "condition": "structured_source_API_auxiliary",
+    "status": "completed",
+    "report": "results/B_api/astra_max_v1/comparison_summary.txt"
+  },
+  {
+    "condition": "general_service_UI",
+    "status": "out_of_scope_per_user_clarification",
+    "required": false
+  }
+]

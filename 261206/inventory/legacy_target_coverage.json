@@ -1,0 +1,53 @@
+{
+  "scope": "legacy d01_s002 primary bill quantity target selection only; not full extraction quality",
+  "candidate_count": 9,
+  "selected_quantity_count": 1,
+  "items": [
+    {
+      "item_id": "bill_earthwork_r023",
+      "quantity_cell": "D23",
+      "selected_in_261118": false
+    },
+    {
+      "item_id": "bill_earthwork_r024",
+      "quantity_cell": "D24",
+      "selected_in_261118": false
+    },
+    {
+      "item_id": "bill_earthwork_r026",
+      "quantity_cell": "D26",
+      "selected_in_261118": false
+    },
+    {
+      "item_id": "bill_earthwork_r028",
+      "quantity_cell": "D28",
+      "selected_in_261118": false
+    },
+    {
+      "item_id": "bill_earthwork_r029",
+      "quantity_cell": "D29",
+      "selected_in_261118": false
+    },
+    {
+      "item_id": "bill_earthwork_r031",
+      "quantity_cell": "D31",
+      "selected_in_261118": true
+    },
+    {
+      "item_id": "bill_earthwork_r032",
+      "quantity_cell": "D32",
+      "selected_in_261118": false
+    },
+    {
+      "item_id": "bill_earthwork_r034",
+      "quantity_cell": "D34",
+      "selected_in_261118": false
+    },
+    {
+      "item_id": "bill_earthwork_r035",
+      "quantity_cell": "D35",
+      "selected_in_261118": false
+    }
+  ],
+  "decision": "이번 261206 실험에서는 세부 9항목 수량 셀 전부를 명시적 추출 대상으로 구성해야 함."
+}

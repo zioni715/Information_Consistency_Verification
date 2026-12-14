@@ -1,0 +1,144 @@
+{
+  "status": "saved_measurements_aggregated_no_new_execution",
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Information Extraction",
+      "overall_wall_seconds": null,
+      "measured_job_seconds_sum": 189.83426235592924,
+      "jobs": [
+        {
+          "job": "d01_s002",
+          "wall_seconds": 11.53461766988039,
+          "calls": 1,
+          "usage": {
+            "prompt_tokens": 5335,
+            "completion_tokens": 845,
+            "total_tokens": 6180
+          },
+          "started": "2026-12-07T06:27:46.644242+00:00",
+          "finished": "2026-12-07T06:27:58.178859+00:00"
+        },
+        {
+          "job": "d02_s001",
+          "wall_seconds": 39.29377427510917,
+          "calls": 1,
+          "usage": {
+            "prompt_tokens": 2858,
+            "completion_tokens": 3039,
+            "total_tokens": 5897
+          },
+          "started": "2026-12-07T06:30:58.152073+00:00",
+          "finished": "2026-12-07T06:31:37.445846+00:00"
+        },
+        {
+          "job": "d02_s002",
+          "wall_seconds": 139.00587041093968,
+          "calls": 2,
+          "usage": {
+            "prompt_tokens": 25941,
+            "completion_tokens": 10828,
+            "total_tokens": 36769
+          },
+          "started": "2026-12-07T06:30:58.152335+00:00",
+          "finished": "2026-12-07T06:33:17.158203+00:00"
+        }
+      ],
+      "api_responses": 4,
+      "input_tokens": 34134,
+      "output_tokens": 14712,
+      "total_tokens": 48846,
+      "boundary": "Per-job wall includes job retries; partial parallelism and separate pilot. Sum is work-duration sum, NOT stage elapsed."
+    },
+    {
+      "stage": 2,
+      "name": "Semantic Candidate Retrieval",
+      "overall_wall_seconds": null,
+      "training_only": [
+        {
+          "model": "distilbert",
+          "epochs": 5,
+          "training_epoch_seconds_sum": 5.944923400878906
+        },
+        {
+          "model": "distilbert_multilingual",
+          "epochs": 5,
+          "training_epoch_seconds_sum": 1.013274908065796
+        }
+      ],
+      "api_responses": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "token_status": "not_applicable_local_models",
+      "boundary": "Epoch training only; excludes model loading, embedding, candidate ranking and file IO outside epoch timer."
+    },
+    {
+      "stage": 3,
+      "name": "Cross-document Item Alignment",
+      "overall_wall_seconds": null,
+      "local_computation_seconds": 2.2019801139831543,
+      "tag_api_wall_seconds": null,
+      "api_responses": 2,
+      "input_tokens": 2523,
+      "output_tokens": 795,
+      "total_tokens": 3318,
+      "boundary": "Local main-block timer includes embedding/features/classifiers for both candidate paths and variants. Module imports/model loading and separately generated tag API are excluded."
+    },
+    {
+      "stage": 4,
+      "name": "Numerical Consistency Verification",
+      "overall_wall_seconds": null,
+      "engine_seconds": 0.17358756065368652,
+      "api_responses": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "token_status": "not_applicable_no_api",
+      "boundary": "Recorded engine interval only, not source adapter, process startup or full stage."
+    },
+    {
+      "stage": 5,
+      "name": "Error Explanation",
+      "overall_wall_seconds": null,
+      "api_request_seconds": 15.768832087051123,
+      "api_responses": 1,
+      "input_tokens": 3643,
+      "output_tokens": 642,
+      "total_tokens": 4285,
+      "boundary": "One successful request wall time, before/after output parsing not full stage."
+    }
+  ],
+  "main_pipeline_reported_usage": {
+    "input_tokens": 40300,
+    "output_tokens": 16149,
+    "total_tokens": 56449
+  },
+  "main_pipeline_api_responses": 7,
+  "whole_pipeline_wall_seconds": null,
+  "whole_pipeline_time_status": "not_measured_do_not_sum_mixed_or_parallel_intervals",
+  "commercial_api_runs": [
+    {
+      "condition": "original_XLS_primary",
+      "wall_seconds": 246.33827180997469,
+      "first_output_seconds": 206.01567876711488,
+      "input_tokens": 172042,
+      "output_tokens": 15773,
+      "reasoning_tokens_included_in_output": 11625,
+      "total_tokens": 187815,
+      "boundary": "Single successful HTTP request to terminal streamed response/output saving; no preparation time; model max reasoning."
+    },
+    {
+      "condition": "structured_JSON_auxiliary",
+      "wall_seconds": 250.06206600600854,
+      "first_output_seconds": 205.30985809583217,
+      "input_tokens": 17315,
+      "output_tokens": 16256,
+      "reasoning_tokens_included_in_output": 11912,
+      "total_tokens": 33571,
+      "boundary": "Single successful HTTP request to terminal streamed response/output saving; no preparation time; model max reasoning."
+    }
+  ],
+  "unknown_usage_failures": "Do not treat network/format failures without usage as zero billed tokens. Successful persisted responses include extraction length-truncated pass.",
+  "excluded_from_main_pipeline_usage": "MatchGPT/4-label development pilots, Astra comparisons, document preparation and environment setup."
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "source": "261118/modules/sudowoodo/run_experiment.py",
+    "copy": "261206/modules/sudowoodo/run_experiment.py",
+    "sha256": "8d5c0d570714d2d1b497143b765f1f4be3547022e32dd69d69c831bde3b1e1ae"
+  },
+  {
+    "source": "261118/modules/sudowoodo/source/blocking.py",
+    "copy": "261206/modules/sudowoodo/source/blocking.py",
+    "sha256": "12ead278aa2ff43b602822e3fa60c61d6b01756fabb89fff341b9a4cdf679c3b"
+  },
+  {
+    "source": "261118/modules/sudowoodo/source/selfsl/__init__.py",
+    "copy": "261206/modules/sudowoodo/source/selfsl/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source": "261118/modules/sudowoodo/source/selfsl/augment.py",
+    "copy": "261206/modules/sudowoodo/source/selfsl/augment.py",
+    "sha256": "8abfaf56f3a1b543848002563c514a2e08bb54032959dacca1d7b3497b4eb0b2"
+  },
+  {
+    "source": "261118/modules/sudowoodo/source/selfsl/barlow_twins_simclr.py",
+    "copy": "261206/modules/sudowoodo/source/selfsl/barlow_twins_simclr.py",
+    "sha256": "c63842b57d3b77d8f92eac09de05d4704731eb54925d687a39252b8e81251b51"
+  },
+  {
+    "source": "261118/modules/sudowoodo/source/selfsl/block.py",
+    "copy": "261206/modules/sudowoodo/source/selfsl/block.py",
+    "sha256": "0f46f4887d7417000b710deaba84449db31ccaea259e7b96c66d726d4b21d1bf"
+  },
+  {
+    "source": "261118/modules/sudowoodo/source/selfsl/bootstrap.py",
+    "copy": "261206/modules/sudowoodo/source/selfsl/bootstrap.py",
+    "sha256": "65f7ae7698140c478936543616f7f8dac5fd39b4d7b2e6a31b7d067e6a46416f"
+  },
+  {
+    "source": "261118/modules/sudowoodo/source/selfsl/bt_dataset.py",
+    "copy": "261206/modules/sudowoodo/source/selfsl/bt_dataset.py",
+    "sha256": "962193bdbd00d12578fd046bba0597bc4608c730d17b87bbc2d99747fd3b2a5a"
+  },
+  {
+    "source": "261118/modules/sudowoodo/source/selfsl/dataset.py",
+    "copy": "261206/modules/sudowoodo/source/selfsl/dataset.py",
+    "sha256": "81484db6f8024b9f7516e742599dcb55dd22237e3e44fbcc40ce080cf5cbd208"
+  },
+  {
+    "source": "261118/modules/sudowoodo/source/selfsl/dm.py",
+    "copy": "261206/modules/sudowoodo/source/selfsl/dm.py",
+    "sha256": "fbfb1620af9996dc78f0e6cfebfb30607525980dbfda46211118650d46212944"
+  },
+  {
+    "source": "261118/modules/sudowoodo/source/selfsl/model.py",
+    "copy": "261206/modules/sudowoodo/source/selfsl/model.py",
+    "sha256": "bc5a9d33818ac1c8961842b6566d63d4c539f6d8ffc7d5c9a28ce458d32a14f9"
+  },
+  {
+    "source": "261118/modules/sudowoodo/source/selfsl/utils.py",
+    "copy": "261206/modules/sudowoodo/source/selfsl/utils.py",
+    "sha256": "514324cd995e91297fc302f6f7c04eaf6cbc361531a4669f76b42dcc45ef8b5c"
+  },
+  {
+    "source": "261118/modules/sudowoodo/source/train_bt.py",
+    "copy": "261206/modules/sudowoodo/source/train_bt.py",
+    "sha256": "1731e13923bf0cd7736b0161e050b7eebde8004eb833ea4d334a4ab379bc58d0"
+  }
+]
